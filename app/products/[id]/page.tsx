@@ -7,10 +7,8 @@ export default async function ProductDetail({
 }: { 
   params: Promise<{ id: string }>
 }) {
-  // Await the params promise first
   const { id } = await params;
   
-  // Fetch product data
   const { data: product, error } = await supabase
     .from('products')
     .select('*')
@@ -24,18 +22,16 @@ export default async function ProductDetail({
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Back button */}
         <div className="mb-8">
           <Link
             href="/products"
             className="text-[#e26139] hover:text-[#d4532e] transition-colors inline-flex items-center gap-2"
           >
-            ← B← Back to All Products
+            ← Back to All Products
           </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Image Column */}
           <div className="bg-[#463737] rounded-xl p-6">
             {product.image_url ? (
               <img
@@ -50,7 +46,6 @@ export default async function ProductDetail({
             )}
           </div>
 
-          {/* Details Column */}
           <div className="space-y-6">
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
             
@@ -61,7 +56,6 @@ export default async function ProductDetail({
               </div>
             )}
 
-            {/* Product Info */}
             <div className="bg-[#463737] rounded-xl p-6">
               <h2 className="text-2xl font-semibold mb-4">Product Information</h2>
               
@@ -89,7 +83,6 @@ export default async function ProductDetail({
               </div>
             </div>
 
-            {/* Affiliate Links */}
             {product.affiliate_links && product.affiliate_links.length > 0 && (
               <div className="bg-[#463737] rounded-xl p-6">
                 <h2 className="text-2xl font-semibold mb-4">Where to Buy</h2>
@@ -114,6 +107,3 @@ export default async function ProductDetail({
     </div>
   )
 }
-
-
-
