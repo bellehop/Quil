@@ -1,24 +1,17 @@
-"use client"
-
+﻿"use client"
 import { useRouter } from 'next/navigation'
 
 export default function ButtonGroup() {
   const router = useRouter()
-
+  
   const handleBrowseProducts = () => {
-    localStorage.setItem('browseMode', 'browse')
-    localStorage.setItem('globalSearchInput', '')
-    localStorage.setItem('selectedProductTypes', JSON.stringify([]))
     router.push('/products')
   }
-
+  
   const handleRecentProducts = () => {
-    localStorage.setItem('browseMode', 'recent')
-    localStorage.setItem('globalSearchInput', '')
-    localStorage.setItem('selectedProductTypes', JSON.stringify([]))
     router.push('/products')
   }
-
+  
   return (
     <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
       <button

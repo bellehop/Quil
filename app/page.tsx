@@ -1,10 +1,13 @@
-import Logo from "./components/Logo"
-import SearchBar from "./components/SearchBar"
-import ProductTypeFilter from "./components/ProductTypeFilter"
+﻿import Logo from "./components/Logo"
+import HomeForm from "./components/HomeForm"
 import ButtonGroup from "./components/ButtonGroup"
 import PrivacyPolicyButton from "./components/PrivacyPolicyButton"
+import { getProductTypes } from '@/lib/product-types'
 
-export default function Home() {
+export default async function Home() {
+  // Fetch product types from Supabase (same as products page)
+  const productTypes = await getProductTypes()
+
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       {/* Main Container */}
@@ -17,19 +20,14 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Search Section */}
+        {/* HomeForm (combines search and filter) */}
         <div className="mb-12">
-          <SearchBar />
+          <HomeForm productTypes={productTypes} />
         </div>
 
         {/* Browse Options */}
         <div className="mb-12">
           <ButtonGroup />
-        </div>
-
-        {/* Product Type Filter */}
-        <div className="mb-12">
-          <ProductTypeFilter />
         </div>
 
         {/* Privacy Policy */}

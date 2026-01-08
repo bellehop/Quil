@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function SearchBar() {
@@ -20,17 +20,15 @@ export default function SearchBar() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      // In your Appsmith, this stores in globalSearchInput and navigates
-      // We'll implement navigation to /products later
-      console.log("Searching for:", searchTerm);
-      // For now, just log it
+      // ✅ FIXED: Now actually navigates to products page with search
+      router.push(`/products?q=${encodeURIComponent(searchTerm.trim())}`);
     }
   };
 
   const handleReset = () => {
     setSearchTerm("");
-    // In your Appsmith, this resets the input and runs fetchProducts
-    console.log("Reset search");
+    // Reset could also navigate to products without search
+    router.push('/products');
   };
 
   return (
@@ -70,7 +68,7 @@ export default function SearchBar() {
         </form>
       </div>
       
-      {/* Debug: Show debounced term */}
+      {/* Debug: Show debounced term (optional - can remove) */}
       <div className="text-sm text-gray-400 mt-2 text-center">
         {debouncedTerm && `Will search for: "${debouncedTerm}"`}
       </div>

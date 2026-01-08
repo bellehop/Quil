@@ -1,41 +1,69 @@
-﻿import { supabase } from "@/lib/supabase"
+import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import BackButton from "./components/BackButton"
+import SizeSelector from "../components/SizeSelector"
+import ProductTabs from "../components/ProductTabs"
 
-export default async function ProductDetail({ 
-  params 
-}: { 
+export default async function ProductDetail({
+  params,
+  searchParams
+}: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ specId?: string }>
 }) {
-  const { id } = await params;
-  
-  const { data: product, error } = await supabase
-    .from('products')
+  const { id } = await params
+  const { specId } = await searchParams
+
+  let finalSpecId = specId
+  if (!finalSpecId) {
+    const { data: productListing } = await supabase
+      .from('product_listings_view')
+      .select('primary_spec_id')
+      .eq('id', id)
+      .single()
+
+    if (!productListing?.primary_spec_id) {
+      notFound()
+    }
+    finalSpecId = productListing.primary_spec_id
+  }
+
+  const { data: product } = await supabase
+    .from('product_details_view')
     .select('*')
-    .eq('id', id)
+    .eq('product_id', id)
+    .eq('spec_id', finalSpecId)
     .single()
 
-  if (error || !product) {
+  if (!product) {
     notFound()
   }
+
+  const { data: ingredients } = await supabase
+    .from('product_ingredients')
+    .select('*')
+    .or(`spec_id.eq.${finalSpecId},and(spec_id.is.null,product_id.eq.${id})`)
+    .order('display_order')
+
+  const { data: alternatives } = await supabase
+    .from('product_details_view')
+    .select('*')
+    .eq('product_id', id)
+    .neq('spec_id', finalSpecId)
+    .order('size_clean')
 
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <Link
-            href="/products"
-            className="text-[#e26139] hover:text-[#d4532e] transition-colors inline-flex items-center gap-2"
-          >
-            ← Back to All Products
-          </Link>
+          <BackButton />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="bg-[#463737] rounded-xl p-6">
-            {product.image_url ? (
+            {product.display_image_url ? (
               <img
-                src={product.image_url}
+                src={product.display_image_url}
                 alt={product.title}
                 className="w-full h-auto rounded-lg max-h-[500px] object-contain"
               />
@@ -48,59 +76,19 @@ export default async function ProductDetail({
 
           <div className="space-y-6">
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
-            
-            {product.description && (
-              <div className="bg-[#463737] rounded-xl p-6">
-                <h2 className="text-2xl font-semibold mb-4">Description</h2>
-                <p className="text-[#FDEDD6]/90 leading-relaxed">{product.description}</p>
-              </div>
-            )}
 
-            <div className="bg-[#463737] rounded-xl p-6">
-              <h2 className="text-2xl font-semibold mb-4">Product Information</h2>
-              
-              <div className="space-y-4">
-                {product.hair_type && (
-                  <div className="flex justify-between items-center border-b border-[#5a4848] pb-3">
-                    <span className="font-medium">Hair Type:</span>
-                    <span className="text-[#FDEDD6]/90">{product.hair_type}</span>
-                  </div>
-                )}
+            <SizeSelector
+              productId={id}
+              currentSpecId={finalSpecId}
+              availableSizes={product.available_sizes}
+              brandName={product.brand_name}
+            />
 
-                {product.brand_id && (
-                  <div className="flex justify-between items-center border-b border-[#5a4848] pb-3">
-                    <span className="font-medium">Brand ID:</span>
-                    <span className="text-[#FDEDD6]/90">{product.brand_id}</span>
-                  </div>
-                )}
-
-                {product.category_id && (
-                  <div className="flex justify-between items-center border-b border-[#5a4848] pb-3">
-                    <span className="font-medium">Category ID:</span>
-                    <span className="text-[#FDEDD6]/90">{product.category_id}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {product.affiliate_links && product.affiliate_links.length > 0 && (
-              <div className="bg-[#463737] rounded-xl p-6">
-                <h2 className="text-2xl font-semibold mb-4">Where to Buy</h2>
-                <div className="flex flex-wrap gap-3">
-                  {product.affiliate_links.map((link: string, index: number) => (
-                    <a
-                      key={index}
-                      href={link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-[#e26139] hover:bg-[#d4532e] text-white font-medium py-3 px-6 rounded-lg transition-colors"
-                    >
-                      Buy Now
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
+            <ProductTabs
+              product={product}
+              ingredients={ingredients || []}
+              alternatives={alternatives || []}
+            />
           </div>
         </div>
       </div>
