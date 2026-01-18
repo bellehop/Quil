@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase"
+﻿import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
 import BackButton from "./components/BackButton"
 import SizeSelector from "../components/SizeSelector"
@@ -9,10 +9,13 @@ export default async function ProductDetail({
   searchParams
 }: {
   params: Promise<{ id: string }>
-  searchParams: Promise<{ specId?: string }>
+  searchParams: Promise<{ specId?: string; q?: string; type?: string | string[] }>
 }) {
   const { id } = await params
-  const { specId } = await searchParams
+  const { specId, q, type } = await searchParams
+
+  // Convert type to array if it's a string
+  const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
 
   let finalSpecId = specId
   if (!finalSpecId) {
@@ -45,18 +48,60 @@ export default async function ProductDetail({
     .or(`spec_id.eq.${finalSpecId},and(spec_id.is.null,product_id.eq.${id})`)
     .order('display_order')
 
-  const { data: alternatives } = await supabase
+  const { data: sizeAlternatives } = await supabase
     .from('product_details_view')
     .select('*')
     .eq('product_id', id)
     .neq('spec_id', finalSpecId)
     .order('size_clean')
 
+  let whiteLabelAlternatives: any[] = []
+
+  try {
+    const { data: rpcAlternatives, error: rpcError } = await supabase
+      .rpc('get_white_label_alternatives', {
+        current_product_id: id
+      })
+
+    if (rpcError) {
+      console.error("RPC Full Error:", rpcError)
+    }
+
+    if (rpcAlternatives && !rpcError) {
+      const mapped = rpcAlternatives.map(item => ({
+        id: item.product_id,
+        title: item.title,
+        brand_name: item.brand_name,
+        image_url: item.display_image_url,
+        primary_spec_id: item.spec_id,
+        size: item.size,
+        size_clean: item.size_clean,
+        size_unit: item.size_unit
+      }))
+
+      const uniqueIds = new Set()
+      whiteLabelAlternatives = mapped.filter(item => {
+        if (item.id === id) return false
+        if (uniqueIds.has(item.id)) return false
+        uniqueIds.add(item.id)
+        return true
+      })
+    }
+  } catch (error) {
+    console.error("Failed to call RPC function:", error)
+  }
+
+  console.log('Product Detail Debug:', {
+    productId: id,
+    specId: finalSpecId,
+    whiteLabelAlternativesFound: whiteLabelAlternatives.length
+  })
+
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <BackButton />
+          <BackButton q={q} type={typeArray} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -87,7 +132,9 @@ export default async function ProductDetail({
             <ProductTabs
               product={product}
               ingredients={ingredients || []}
-              alternatives={alternatives || []}
+              whiteLabelAlternatives={whiteLabelAlternatives}
+              q={q}
+              type={typeArray}
             />
           </div>
         </div>

@@ -1,0 +1,153 @@
+﻿'use client'
+
+interface ProductSpecsTableProps {
+  product: {
+    category_path?: string
+    size?: string
+    size_unit?: string
+    brand_name?: string
+    brand_website?: string
+    application?: string
+    affiliate_links?: string[]
+  }
+}
+
+export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
+  // Helper: Just get the category name (e.g. "Shampoo"), drop the path
+  const getCategoryName = () => {
+    if (!product.category_path) return 'N/A'
+    return product.category_path.split('>').pop()?.trim() || 'N/A'
+  }
+
+  // Helper: Clean up Size text to prevent "100mL mL" duplication
+  const getDisplaySize = () => {
+    if (!product.size) return 'Standard'
+    const sizeStr = product.size.trim()
+    
+    if (product.size_unit) {
+      const unit = product.size_unit.trim()
+      if (sizeStr.toLowerCase().endsWith(unit.toLowerCase())) {
+        return sizeStr
+      }
+      if (sizeStr.toLowerCase().includes(unit.toLowerCase())) {
+        return sizeStr
+      }
+      return `${sizeStr} ${unit}`
+    }
+    return sizeStr
+  }
+
+  // Helper: Clean domain name for display
+  const getCleanDomain = (url: string) => {
+    if (!url) return 'Store'
+    try {
+      let domain = new URL(url).hostname
+        .replace('www.', '')
+        .replace('s.click.', '') 
+        .replace('amzn.to', 'amazon.com')
+      
+      // Extract just the main domain (remove subdomains)
+      const parts = domain.split('.')
+      if (parts.length > 2) {
+        domain = parts.slice(-2).join('.')
+      }
+      
+      // Capitalize first letter
+      return domain.charAt(0).toUpperCase() + domain.slice(1)
+    } catch {
+      return 'Store'
+    }
+  }
+
+  // Clean attributes
+  const attributes = [
+    { key: 'Type', value: getCategoryName() },
+    { key: 'Size', value: getDisplaySize() },
+    { 
+      key: 'Brand', 
+      value: product.brand_name || 'N/A',
+      isLink: product.brand_website,
+      href: product.brand_website
+    },
+    { 
+      key: 'Application', 
+      value: product.application || 'See packaging' 
+    },
+  ]
+
+  return (
+    <div className="space-y-8">
+      {/* Product Specifications Table */}
+      <div>
+        <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Product Details</h3>
+        <div className="bg-[#5a4848] rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#6a5858]">
+            {attributes.map((attr, idx) => (
+              <div key={attr.key} className="flex p-5 hover:bg-[#6a5858]/30 transition-colors">
+                <div className="w-2/5 font-semibold text-[#FDEDD6]">
+                  {attr.key}
+                </div>
+                <div className="w-3/5 text-[#FDEDD6]/90">
+                  {attr.isLink && attr.href ? (
+                    <a 
+                      href={attr.href} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-[#e26139] hover:text-[#d4532e] hover:underline font-medium"
+                    >
+                      {attr.value}
+                    </a>
+                  ) : (
+                    <span className="font-medium">{attr.value}</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* SEPARATE AFFILIATE LINKS SECTION - VERTICAL STACK */}
+      {product.affiliate_links && 
+       Array.isArray(product.affiliate_links) && 
+       product.affiliate_links.length > 0 && (
+        <div className="mt-10">
+          <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Where to Buy</h3>
+          <div className="space-y-3">
+            {product.affiliate_links.map((link: string, idx: number) => {
+              const domain = getCleanDomain(link)
+              return (
+                <a
+                  key={idx}
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 bg-[#5a4848] hover:bg-[#6a5858] rounded-xl transition-colors group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-[#e26139]/20 flex items-center justify-center">
+                      <span className="text-[#e26139] font-bold text-lg">
+                        {idx + 1}
+                      </span>
+                    </div>
+                    <div>
+                      <div className="font-medium text-[#FDEDD6]">
+                        {domain}
+                      </div>
+                      <div className="text-sm text-[#FDEDD6]/60">
+                        Click to visit store
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-[#e26139] group-hover:text-[#d4532e] font-semibold">
+                    Shop Now →
+                  </div>
+                </a>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
