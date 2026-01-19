@@ -1,20 +1,14 @@
 ﻿import { supabase } from '@/lib/supabase'
 
 export async function getProductTypes() {
-  const { data: allSpecs } = await supabase
-    .from('specs')
-    .select('category_path')
-    .not('category_path', 'is', null)
-    .limit(100)
+  // Get all product_types arrays from the view
+  const { data: products } = await supabase
+    .from('product_listings_view')
+    .select('product_types')
 
-  const uniqueTypes = [...new Set(
-    allSpecs
-      ?.map(spec => {
-        const path = spec.category_path as string
-        return path?.split('>')?.pop()?.trim()
-      })
-      .filter(Boolean)
-  )].sort()
+  // Flatten and deduplicate
+  const allTypes = products?.flatMap(p => p.product_types || []) || []
+  const uniqueTypes = [...new Set(allTypes)].sort()
 
   return uniqueTypes
 }

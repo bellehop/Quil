@@ -9,6 +9,10 @@ interface ProductSpecsTableProps {
     brand_website?: string
     application?: string
     affiliate_links?: string[]
+    // NEW: Add special filter fields
+    fragrance_free?: boolean
+    sulfate_free?: boolean
+    silicone_free?: boolean
   }
 }
 
@@ -23,7 +27,7 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
   const getDisplaySize = () => {
     if (!product.size) return 'Standard'
     const sizeStr = product.size.trim()
-    
+
     if (product.size_unit) {
       const unit = product.size_unit.trim()
       if (sizeStr.toLowerCase().endsWith(unit.toLowerCase())) {
@@ -43,15 +47,15 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
     try {
       let domain = new URL(url).hostname
         .replace('www.', '')
-        .replace('s.click.', '') 
+        .replace('s.click.', '')
         .replace('amzn.to', 'amazon.com')
-      
+
       // Extract just the main domain (remove subdomains)
       const parts = domain.split('.')
       if (parts.length > 2) {
         domain = parts.slice(-2).join('.')
       }
-      
+
       // Capitalize first letter
       return domain.charAt(0).toUpperCase() + domain.slice(1)
     } catch {
@@ -59,24 +63,48 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
     }
   }
 
+  // NEW: Special filter badges
+  const hasSpecialFilters = product.fragrance_free || product.sulfate_free || product.silicone_free
+
   // Clean attributes
   const attributes = [
     { key: 'Type', value: getCategoryName() },
     { key: 'Size', value: getDisplaySize() },
-    { 
-      key: 'Brand', 
+    {
+      key: 'Brand',
       value: product.brand_name || 'N/A',
       isLink: product.brand_website,
       href: product.brand_website
     },
-    { 
-      key: 'Application', 
-      value: product.application || 'See packaging' 
+    {
+      key: 'Application',
+      value: product.application || 'See packaging'
     },
   ]
 
   return (
     <div className="space-y-8">
+      {/* NEW: Special Filter Badges */}
+      {hasSpecialFilters && (
+        <div className="flex flex-wrap gap-2 mb-4">
+          {product.fragrance_free && (
+            <span className="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
+              Fragrance-Free
+            </span>
+          )}
+          {product.sulfate_free && (
+            <span className="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
+              Sulfate-Free
+            </span>
+          )}
+          {product.silicone_free && (
+            <span className="text-xs bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
+              Silicone-Free
+            </span>
+          )}
+        </div>
+      )}
+
       {/* Product Specifications Table */}
       <div>
         <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Product Details</h3>
@@ -89,9 +117,9 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
                 </div>
                 <div className="w-3/5 text-[#FDEDD6]/90">
                   {attr.isLink && attr.href ? (
-                    <a 
-                      href={attr.href} 
-                      target="_blank" 
+                    <a
+                      href={attr.href}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#e26139] hover:text-[#d4532e] hover:underline font-medium"
                     >
@@ -108,8 +136,8 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
       </div>
 
       {/* SEPARATE AFFILIATE LINKS SECTION - VERTICAL STACK */}
-      {product.affiliate_links && 
-       Array.isArray(product.affiliate_links) && 
+      {product.affiliate_links &&
+       Array.isArray(product.affiliate_links) &&
        product.affiliate_links.length > 0 && (
         <div className="mt-10">
           <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Where to Buy</h3>

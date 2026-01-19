@@ -24,6 +24,9 @@ interface ProductTabsProps {
   whiteLabelAlternatives?: WhiteLabelItem[]
   q?: string
   type?: string[]
+  fragranceFree?: boolean
+  sulfateFree?: boolean
+  siliconeFree?: boolean
 }
 
 export default function ProductTabs({
@@ -31,7 +34,10 @@ export default function ProductTabs({
   ingredients,
   whiteLabelAlternatives = [],
   q,
-  type
+  type,
+  fragranceFree,
+  sulfateFree,
+  siliconeFree
 }: ProductTabsProps) {
   const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'similar'>('description')
 
@@ -79,7 +85,12 @@ export default function ProductTabs({
             )}
 
             {/* Clean Specs Table + Affiliate Links */}
-            <ProductSpecsTable product={product} />
+            <ProductSpecsTable 
+              product={product}
+              fragranceFree={fragranceFree}
+              sulfateFree={sulfateFree}
+              siliconeFree={siliconeFree}
+            />
           </div>
         )}
 
@@ -115,13 +126,18 @@ export default function ProductTabs({
                 if (type && type.length > 0) {
                   type.forEach(t => params.append('type', t))
                 }
+                // NEW: Add special filters
+                if (fragranceFree) params.set('fragranceFree', 'true')
+                if (sulfateFree) params.set('sulfateFree', 'true')
+                if (siliconeFree) params.set('siliconeFree', 'true')
+                
                 const queryString = params.toString()
                 const href = `/products/${item.id}${queryString ? `?${queryString}` : ''}`
                 return (
                   <div key={item.id} className="flex gap-4 p-4 bg-[#5a4848] rounded-lg hover:bg-[#6a5858] transition-colors">
                     {item.image_url ? (
-                      <img 
-                        src={item.image_url} 
+                      <img
+                        src={item.image_url}
                         alt={item.title}
                         className="w-20 h-20 object-cover rounded"
                       />

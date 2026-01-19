@@ -2,17 +2,24 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
 import { Search, X } from 'lucide-react'
+import SpecialFilters from './SpecialFilters'
 
 interface SearchAndFilterProps {
   initialSearch?: string
   initialTypes?: string[]
   availableTypes: string[]
+  specialFilterCounts?: {
+    fragranceFree: number
+    sulfateFree: number
+    siliconeFree: number
+  }
 }
 
 export default function SearchAndFilter({
   initialSearch = '',
   initialTypes = [],
-  availableTypes
+  availableTypes,
+  specialFilterCounts
 }: SearchAndFilterProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -30,16 +37,16 @@ export default function SearchAndFilter({
   // URL update helper
   const updateURL = useCallback((newQuery: string, newTypes: string[]) => {
     const params = new URLSearchParams(searchParams.toString())
-    
+
     if (newQuery) {
       params.set('q', newQuery)
     } else {
       params.delete('q')
     }
-    
+
     params.delete('type')
     newTypes.forEach(type => params.append('type', type))
-    
+
     router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }, [searchParams, pathname, router])
 
@@ -54,19 +61,17 @@ export default function SearchAndFilter({
     const newTypes = selectedTypes.includes(type)
       ? selectedTypes.filter(t => t !== type)
       : [...selectedTypes, type]
-    
+
     setSelectedTypes(newTypes)
-    
-    // FIX: Use the COMMITTED search from URL, not local unsent query
-    const currentSearchFromURL = searchParams.get('q') || ''
-    updateURL(currentSearchFromURL, newTypes)
+    updateURL(query, newTypes)
   }
 
   // Clear all filters
   const handleClearAll = () => {
     setQuery('')
     setSelectedTypes([])
-    updateURL('', [])
+    // Navigate to base path to clear Special Filters managed by URL
+    router.push(pathname, { scroll: false })
   }
 
   // Clear search only
@@ -75,12 +80,17 @@ export default function SearchAndFilter({
     // Don't update URL until search button is clicked
   }
 
+  // Read special filters from URL for "Active Filters" display
+  const fragranceFree = searchParams.get('fragranceFree') === 'true'
+  const sulfateFree = searchParams.get('sulfateFree') === 'true'
+  const siliconeFree = searchParams.get('siliconeFree') === 'true'
+  const hasSpecialFilters = fragranceFree || sulfateFree || siliconeFree
+
   return (
     <div className="bg-[#463737] rounded-lg p-6 mb-8">
-      {/* We use a form to handle "Enter" key natively */}
+      {/* Search Form */}
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 mb-6">
-          {/* Search Input */}
           <div className="relative">
             <label className="block text-sm font-medium text-[#FDEDD6] mb-2">
               Search Products
@@ -105,7 +115,6 @@ export default function SearchAndFilter({
               )}
             </div>
           </div>
-          {/* Search Button */}
           <div className="flex items-end">
             <button
               type="submit"
@@ -116,8 +125,8 @@ export default function SearchAndFilter({
           </div>
         </div>
       </form>
-      
-      {/* Product Type Filter (Auto-apply when clicked) */}
+
+      {/* Product Type Filter */}
       <div>
         <label className="block text-sm font-medium text-[#FDEDD6] mb-2">
           Filter by Type (Auto-apply when clicked)
@@ -138,19 +147,16 @@ export default function SearchAndFilter({
             </button>
           ))}
         </div>
-        <p className="text-xs text-[#FDEDD6]/50 mt-1">
-          Type filters apply immediately when clicked
-        </p>
-        <p className="text-xs text-[#FDEDD6]/30 mt-1">
-          Note: Filters use the last submitted search query, not unsaved text
-        </p>
       </div>
 
+      {/* Special Filters Component (Stateless + Counts) */}
+      <SpecialFilters counts={specialFilterCounts} />
+
       {/* Active Filters Display */}
-      {(query || selectedTypes.length > 0) && (
+      {(query || selectedTypes.length > 0 || hasSpecialFilters) && (
         <div className="mt-6 pt-4 border-t border-[#5a4848] flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-[#FDEDD6]/70">Active filters:</span>
+          <div className="flex flex-wrap gap-2 text-sm">
+            <span className="text-[#FDEDD6]/70">Active:</span>
             {query && (
               <span className="bg-[#5a4848] px-2 py-1 rounded">
                 Search: "{query}"
@@ -161,6 +167,21 @@ export default function SearchAndFilter({
                 {type}
               </span>
             ))}
+            {fragranceFree && (
+              <span className="bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
+                Fragrance-Free
+              </span>
+            )}
+            {sulfateFree && (
+              <span className="bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
+                Sulfate-Free
+              </span>
+            )}
+            {siliconeFree && (
+              <span className="bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
+                Silicone-Free
+              </span>
+            )}
           </div>
           <button
             type="button"

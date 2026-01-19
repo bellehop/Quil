@@ -9,13 +9,25 @@ export default async function ProductDetail({
   searchParams
 }: {
   params: Promise<{ id: string }>
-  searchParams: Promise<{ specId?: string; q?: string; type?: string | string[] }>
+  searchParams: Promise<{ 
+    specId?: string; 
+    q?: string; 
+    type?: string | string[];
+    fragranceFree?: string;
+    sulfateFree?: string;
+    siliconeFree?: string;
+  }>
 }) {
   const { id } = await params
-  const { specId, q, type } = await searchParams
+  const { specId, q, type, fragranceFree, sulfateFree, siliconeFree } = await searchParams
 
   // Convert type to array if it's a string
   const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
+
+  // Convert special filter strings to booleans
+  const fragranceFreeBool = fragranceFree === 'true'
+  const sulfateFreeBool = sulfateFree === 'true'
+  const siliconeFreeBool = siliconeFree === 'true'
 
   let finalSpecId = specId
   if (!finalSpecId) {
@@ -101,7 +113,13 @@ export default async function ProductDetail({
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <BackButton q={q} type={typeArray} />
+          <BackButton 
+            q={q} 
+            type={typeArray} 
+            fragranceFree={fragranceFreeBool}
+            sulfateFree={sulfateFreeBool}
+            siliconeFree={siliconeFreeBool}
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -127,6 +145,11 @@ export default async function ProductDetail({
               currentSpecId={finalSpecId}
               availableSizes={product.available_sizes}
               brandName={product.brand_name}
+              q={q}
+              type={typeArray}
+              fragranceFree={fragranceFreeBool}
+              sulfateFree={sulfateFreeBool}
+              siliconeFree={siliconeFreeBool}
             />
 
             <ProductTabs
@@ -135,6 +158,9 @@ export default async function ProductDetail({
               whiteLabelAlternatives={whiteLabelAlternatives}
               q={q}
               type={typeArray}
+              fragranceFree={fragranceFreeBool}
+              sulfateFree={sulfateFreeBool}
+              siliconeFree={siliconeFreeBool}
             />
           </div>
         </div>
