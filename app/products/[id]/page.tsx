@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import BackButton from "./components/BackButton"
 import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
+import UnitToggle from "../components/UnitToggle"  // We'll create this
 
 export default async function ProductDetail({
   params,
@@ -16,18 +17,22 @@ export default async function ProductDetail({
     fragranceFree?: string;
     sulfateFree?: string;
     siliconeFree?: string;
+    unit?: 'metric' | 'imperial';  // NEW: Unit parameter
   }>
 }) {
   const { id } = await params
-  const { specId, q, type, fragranceFree, sulfateFree, siliconeFree } = await searchParams
+  const { specId, q, type, fragranceFree, sulfateFree, siliconeFree, unit } = await searchParams
 
   // Convert type to array if it's a string
   const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
-
-  // Convert special filter strings to booleans
+  
+  // Convert special filters to boolean
   const fragranceFreeBool = fragranceFree === 'true'
   const sulfateFreeBool = sulfateFree === 'true'
   const siliconeFreeBool = siliconeFree === 'true'
+  
+  // Default to metric if not specified
+  const unitSystem = unit === 'imperial' ? 'imperial' : 'metric'
 
   let finalSpecId = specId
   if (!finalSpecId) {
@@ -119,6 +124,7 @@ export default async function ProductDetail({
             fragranceFree={fragranceFreeBool}
             sulfateFree={sulfateFreeBool}
             siliconeFree={siliconeFreeBool}
+            unit={unitSystem}  // Pass unit
           />
         </div>
 
@@ -135,6 +141,11 @@ export default async function ProductDetail({
                 <span className="text-[#FDEDD6]/50 text-lg">No Image Available</span>
               </div>
             )}
+            
+            {/* NEW: Unit Toggle */}
+            <div className="mt-6">
+              <UnitToggle currentUnit={unitSystem} />
+            </div>
           </div>
 
           <div className="space-y-6">
@@ -150,6 +161,7 @@ export default async function ProductDetail({
               fragranceFree={fragranceFreeBool}
               sulfateFree={sulfateFreeBool}
               siliconeFree={siliconeFreeBool}
+              unit={unitSystem}  // Pass unit
             />
 
             <ProductTabs
@@ -161,6 +173,7 @@ export default async function ProductDetail({
               fragranceFree={fragranceFreeBool}
               sulfateFree={sulfateFreeBool}
               siliconeFree={siliconeFreeBool}
+              unit={unitSystem}  // Pass unit
             />
           </div>
         </div>

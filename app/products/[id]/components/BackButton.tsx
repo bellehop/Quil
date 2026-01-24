@@ -7,14 +7,16 @@ interface BackButtonProps {
   fragranceFree?: boolean
   sulfateFree?: boolean
   siliconeFree?: boolean
+  unit?: 'metric' | 'imperial'  // NEW: Add unit prop
 }
 
-export default function BackButton({ 
-  q, 
-  type, 
+export default function BackButton({
+  q,
+  type,
   fragranceFree,
   sulfateFree,
-  siliconeFree 
+  siliconeFree,
+  unit
 }: BackButtonProps) {
   const router = useRouter()
 
@@ -28,10 +30,13 @@ export default function BackButton({
       type.forEach(t => params.append('type', t))
     }
 
-    // NEW: Add the three special filters
+    // Add the three special filters
     if (fragranceFree) params.set('fragranceFree', 'true')
     if (sulfateFree) params.set('sulfateFree', 'true')
     if (siliconeFree) params.set('siliconeFree', 'true')
+    
+    // NEW: Add unit parameter
+    if (unit && unit === 'imperial') params.set('unit', 'imperial')
 
     const queryString = params.toString()
     const destination = queryString ? `/products?${queryString}` : '/products'

@@ -27,6 +27,7 @@ interface ProductTabsProps {
   fragranceFree?: boolean
   sulfateFree?: boolean
   siliconeFree?: boolean
+  unit?: 'metric' | 'imperial'  // Add unit prop
 }
 
 export default function ProductTabs({
@@ -37,7 +38,8 @@ export default function ProductTabs({
   type,
   fragranceFree,
   sulfateFree,
-  siliconeFree
+  siliconeFree,
+  unit = 'metric'  // Default to metric
 }: ProductTabsProps) {
   const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'similar'>('description')
 
@@ -87,9 +89,7 @@ export default function ProductTabs({
             {/* Clean Specs Table + Affiliate Links */}
             <ProductSpecsTable 
               product={product}
-              fragranceFree={fragranceFree}
-              sulfateFree={sulfateFree}
-              siliconeFree={siliconeFree}
+              unit={unit}  // Pass unit prop here
             />
           </div>
         )}
@@ -126,10 +126,12 @@ export default function ProductTabs({
                 if (type && type.length > 0) {
                   type.forEach(t => params.append('type', t))
                 }
-                // NEW: Add special filters
+                // Add special filters
                 if (fragranceFree) params.set('fragranceFree', 'true')
                 if (sulfateFree) params.set('sulfateFree', 'true')
                 if (siliconeFree) params.set('siliconeFree', 'true')
+                // Add unit
+                if (unit === 'imperial') params.set('unit', 'imperial')
                 
                 const queryString = params.toString()
                 const href = `/products/${item.id}${queryString ? `?${queryString}` : ''}`

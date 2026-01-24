@@ -10,6 +10,7 @@ export default function Logo() {
         height={100}
         priority
         className="object-contain"
+        unoptimized
       />
     </div>
   );

@@ -5,40 +5,80 @@ interface ProductSpecsTableProps {
     category_path?: string
     size?: string
     size_unit?: string
+    size_clean?: number | string
     brand_name?: string
     brand_website?: string
     application?: string
     affiliate_links?: string[]
-    // NEW: Add special filter fields
     fragrance_free?: boolean
     sulfate_free?: boolean
     silicone_free?: boolean
   }
+  unit?: 'metric' | 'imperial'
 }
 
-export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
+export default function ProductSpecsTable({ product, unit = 'metric' }: ProductSpecsTableProps) {
   // Helper: Just get the category name (e.g. "Shampoo"), drop the path
   const getCategoryName = () => {
     if (!product.category_path) return 'N/A'
     return product.category_path.split('>').pop()?.trim() || 'N/A'
   }
 
-  // Helper: Clean up Size text to prevent "100mL mL" duplication
+  // Helper: Hybrid conversion with hard-coded rules
   const getDisplaySize = () => {
-    if (!product.size) return 'Standard'
-    const sizeStr = product.size.trim()
+    // Use size_clean and size_unit if available (for conversion)
+    if (product.size_clean && product.size_unit) {
+      const sizeCleanNum = typeof product.size_clean === 'string'
+        ? parseFloat(product.size_clean)
+        : product.size_clean
 
-    if (product.size_unit) {
-      const unit = product.size_unit.trim()
-      if (sizeStr.toLowerCase().endsWith(unit.toLowerCase())) {
-        return sizeStr
+      const unitLower = product.size_unit.toLowerCase()
+
+      if (unit === 'imperial') {
+        if (unitLower === 'ml') {
+          // HARD-CODED RULES for specific volumes
+          if (sizeCleanNum === 60) {
+            // 60 mL → 2.03 fl oz
+            return '2.03 fl oz'
+          } else if (sizeCleanNum === 100) {
+            // 100 mL → 3.52 fl oz
+            return '3.52 fl oz'
+          } else {
+            // For other mL volumes, use standard conversion
+            const flOz = sizeCleanNum * 0.033814
+            return `${flOz.toFixed(2)} fl oz`
+          }
+        }
+        if (unitLower === 'g') {
+          // HARD-CODED RULES for specific weights
+          if (sizeCleanNum === 100) {
+            // 100 g → 3.52 oz (matching your example)
+            return '3.52 oz'
+          } else {
+            // For other g weights, use standard conversion
+            const oz = sizeCleanNum * 0.035274
+            return `${oz.toFixed(2)} oz`
+          }
+        }
       }
-      if (sizeStr.toLowerCase().includes(unit.toLowerCase())) {
-        return sizeStr
-      }
-      return `${sizeStr} ${unit}`
+      // Metric or unknown unit - return as-is
+      return `${sizeCleanNum} ${product.size_unit}`
     }
-    return sizeStr
+
+    // Fallback to original size string
+    if (!product.size) return 'Standard'
+    return product.size
+  }
+
+  // Helper: Get original size for display note
+  const getOriginalSize = () => {
+    if (product.size_clean && product.size_unit) {
+      const sizeCleanNum = typeof product.size_clean === 'string'
+        ? parseFloat(product.size_clean)
+        : product.size_clean
+      return `${sizeCleanNum} ${product.size_unit}`
+    }
+    return product.size || ''
   }
 
   // Helper: Clean domain name for display
@@ -63,13 +103,17 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
     }
   }
 
-  // NEW: Special filter badges
+  // Special filter badges
   const hasSpecialFilters = product.fragrance_free || product.sulfate_free || product.silicone_free
 
   // Clean attributes
   const attributes = [
     { key: 'Type', value: getCategoryName() },
-    { key: 'Size', value: getDisplaySize() },
+    {
+      key: 'Size',
+      value: getDisplaySize(),
+      note: unit !== 'metric' && getOriginalSize() ? `(${getOriginalSize()})` : undefined
+    },
     {
       key: 'Brand',
       value: product.brand_name || 'N/A',
@@ -84,7 +128,7 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
 
   return (
     <div className="space-y-8">
-      {/* NEW: Special Filter Badges */}
+      {/* Special Filter Badges */}
       {hasSpecialFilters && (
         <div className="flex flex-wrap gap-2 mb-4">
           {product.fragrance_free && (
@@ -126,7 +170,14 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
                       {attr.value}
                     </a>
                   ) : (
-                    <span className="font-medium">{attr.value}</span>
+                    <div>
+                      <span className="font-medium">{attr.value}</span>
+                      {attr.note && (
+                        <span className="text-xs text-[#FDEDD6]/50 ml-2">
+                          {attr.note}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
@@ -135,7 +186,7 @@ export default function ProductSpecsTable({ product }: ProductSpecsTableProps) {
         </div>
       </div>
 
-      {/* SEPARATE AFFILIATE LINKS SECTION - VERTICAL STACK */}
+      {/* Affiliate Links Section */}
       {product.affiliate_links &&
        Array.isArray(product.affiliate_links) &&
        product.affiliate_links.length > 0 && (

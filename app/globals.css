@@ -1,3 +1,8 @@
 @tailwind base; 
 @tailwind components; 
 @tailwind utilities; 
+
+/* Safe area for iPhone notches */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

@@ -20,6 +20,7 @@ interface SizeSelectorProps {
   fragranceFree?: boolean
   sulfateFree?: boolean
   siliconeFree?: boolean
+  unit?: 'metric' | 'imperial'
 }
 
 export default function SizeSelector({
@@ -31,7 +32,8 @@ export default function SizeSelector({
   type,
   fragranceFree,
   sulfateFree,
-  siliconeFree
+  siliconeFree,
+  unit = 'metric'
 }: SizeSelectorProps) {
   const router = useRouter()
 
@@ -39,21 +41,92 @@ export default function SizeSelector({
     return null
   }
 
+  // Hybrid conversion with hard-coded rules
+  const convertSize = (sizeClean: number, sizeUnit: string): { 
+    value: number; 
+    unit: string; 
+    original: string;
+    displayValue: string;
+  } => {
+    const cleanUnit = sizeUnit.toLowerCase().trim()
+
+    if (unit === 'imperial') {
+      if (cleanUnit === 'ml') {
+        // HARD-CODED RULES for specific volumes
+        if (sizeClean === 60) {
+          // 60 mL → 2.03 fl oz
+          return {
+            value: 2.03,
+            unit: 'fl oz',
+            original: `${sizeClean} ${sizeUnit}`,
+            displayValue: '2.03'
+          }
+        } else if (sizeClean === 100) {
+          // 100 mL → 3.52 fl oz
+          return {
+            value: 3.52,
+            unit: 'fl oz',
+            original: `${sizeClean} ${sizeUnit}`,
+            displayValue: '3.52'
+          }
+        } else {
+          // For other mL volumes, use standard conversion
+          const value = sizeClean * 0.033814
+          return {
+            value,
+            unit: 'fl oz',
+            original: `${sizeClean} ${sizeUnit}`,
+            displayValue: value.toFixed(2)
+          }
+        }
+      }
+      if (cleanUnit === 'g') {
+        // HARD-CODED RULES for specific weights
+        if (sizeClean === 100) {
+          // 100 g → 3.52 oz
+          return {
+            value: 3.52,
+            unit: 'oz',
+            original: `${sizeClean} ${sizeUnit}`,
+            displayValue: '3.52'
+          }
+        } else {
+          // For other g weights, use standard conversion
+          const value = sizeClean * 0.035274
+          return {
+            value,
+            unit: 'oz',
+            original: `${sizeClean} ${sizeUnit}`,
+            displayValue: value.toFixed(2)
+          }
+        }
+      }
+    }
+
+    // Default: return as-is (metric)
+    return {
+      value: sizeClean,
+      unit: sizeUnit,
+      original: `${sizeClean} ${sizeUnit}`,
+      displayValue: sizeClean.toString()
+    }
+  }
+
   const handleSizeChange = (specId: string) => {
-    // Build URL with ALL preserved filters
     const params = new URLSearchParams()
     params.set('specId', specId)
-    
+
     if (q) params.set('q', q)
-    
+
     if (type && type.length > 0) {
       type.forEach(t => params.append('type', t))
     }
-    
+
     if (fragranceFree) params.set('fragranceFree', 'true')
     if (sulfateFree) params.set('sulfateFree', 'true')
     if (siliconeFree) params.set('siliconeFree', 'true')
-    
+    if (unit === 'imperial') params.set('unit', 'imperial')
+
     router.push(`/products/${productId}?${params.toString()}`, { scroll: false })
   }
 
@@ -62,26 +135,33 @@ export default function SizeSelector({
       <h3 className="text-xl font-semibold mb-4">Select Variant</h3>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-        {availableSizes.map((size) => (
-          <button
-            key={size.spec_id}
-            onClick={() => handleSizeChange(size.spec_id)}
-            className={`p-4 rounded-lg transition-all ${
-              size.spec_id === currentSpecId
-                ? 'bg-[#e26139] text-white ring-2 ring-[#e26139] ring-offset-2 ring-offset-[#463737]'
-                : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
-            }`}
-          >
-            <div className="text-center">
-              <div className="font-medium">{size.display_size}</div>
-              {size.size_clean && size.size_unit && (
-                <div className="text-sm opacity-80">
-                  {size.size_clean} {size.size_unit}
+        {availableSizes.map((size) => {
+          const converted = convertSize(size.size_clean, size.size_unit)
+          const isActive = size.spec_id === currentSpecId
+
+          return (
+            <button
+              key={size.spec_id}
+              onClick={() => handleSizeChange(size.spec_id)}
+              className={`p-4 rounded-lg transition-all ${
+                isActive
+                  ? 'bg-[#e26139] text-white ring-2 ring-[#e26139] ring-offset-2 ring-offset-[#463737]'
+                  : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+              }`}
+            >
+              <div className="text-center">
+                <div className="font-medium">
+                  {converted.displayValue} {converted.unit}
                 </div>
-              )}
-            </div>
-          </button>
-        ))}
+                {unit !== 'metric' && (
+                  <div className="text-xs opacity-60 mt-1">
+                    {converted.original}
+                  </div>
+                )}
+              </div>
+            </button>
+          )
+        })}
       </div>
 
       {brandName && (
