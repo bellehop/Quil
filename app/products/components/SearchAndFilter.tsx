@@ -13,13 +13,15 @@ interface SearchAndFilterProps {
     sulfateFree: number
     siliconeFree: number
   }
+  unit?: 'metric' | 'imperial'
 }
 
 export default function SearchAndFilter({
   initialSearch = '',
   initialTypes = [],
   availableTypes,
-  specialFilterCounts
+  specialFilterCounts,
+  unit = 'metric'
 }: SearchAndFilterProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -47,8 +49,16 @@ export default function SearchAndFilter({
     params.delete('type')
     newTypes.forEach(type => params.append('type', type))
 
+    // CRITICAL FIX: Reset to page 1 when filters change
+    params.set('page', '1')
+    
+    // Preserve unit if set
+    if (unit === 'imperial') {
+      params.set('unit', 'imperial')
+    }
+
     router.push(`${pathname}?${params.toString()}`, { scroll: false })
-  }, [searchParams, pathname, router])
+  }, [router, pathname, searchParams, unit])
 
   // Submit form (search button or Enter key)
   const handleSubmit = (e: React.FormEvent) => {
@@ -70,8 +80,11 @@ export default function SearchAndFilter({
   const handleClearAll = () => {
     setQuery('')
     setSelectedTypes([])
-    // Navigate to base path to clear Special Filters managed by URL
-    router.push(pathname, { scroll: false })
+    // Navigate to base path with page=1 and preserve unit
+    const params = new URLSearchParams()
+    if (unit === 'imperial') params.set('unit', 'imperial')
+    params.set('page', '1')
+    router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }
 
   // Clear search only
@@ -149,8 +162,8 @@ export default function SearchAndFilter({
         </div>
       </div>
 
-      {/* Special Filters Component (Stateless + Counts) */}
-      <SpecialFilters counts={specialFilterCounts} />
+      {/* Special Filters Component */}
+      <SpecialFilters counts={specialFilterCounts} unit={unit} />
 
       {/* Active Filters Display */}
       {(query || selectedTypes.length > 0 || hasSpecialFilters) && (

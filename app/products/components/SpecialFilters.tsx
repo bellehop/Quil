@@ -25,7 +25,7 @@ interface SpecialFiltersProps {
     siliconeFree: number
   }
 }
-export default function SpecialFilters({ counts }: SpecialFiltersProps) {
+export default function SpecialFilters({ counts, unit = "metric" }: SpecialFiltersProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
@@ -116,3 +116,4 @@ export default function SpecialFilters({ counts }: SpecialFiltersProps) {
     </div>
   )
 }
+

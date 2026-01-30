@@ -90,14 +90,30 @@ export default async function ProductsPage({
   const { data: products } = await query
 
   // Get counts for each special filter (for display in buttons)
+  // We need to get ALL products matching current filters (without pagination) for accurate counts
   let fragranceFreeCount = 0
   let sulfateFreeCount = 0
   let siliconeFreeCount = 0
 
-  if (products) {
-    fragranceFreeCount = products.filter(p => p.fragrance_free).length
-    sulfateFreeCount = products.filter(p => p.sulfate_free).length
-    siliconeFreeCount = products.filter(p => p.silicone_free).length
+  // Create a query that gets ALL products matching current search and types
+  let countQueryForFilters = supabase.from("product_listings_view").select("*")
+
+  if (search) {
+    countQueryForFilters = countQueryForFilters.ilike("title", `%${search}%`)
+  }
+
+  if (types.length > 0) {
+    countQueryForFilters = countQueryForFilters.overlaps("product_types", types)
+  }
+
+  // DO NOT apply special filters here - we want to count all products with these properties
+  const { data: allMatchingProducts } = await countQueryForFilters
+
+  if (allMatchingProducts) {
+    // Count ALL products that have each special property
+    fragranceFreeCount = allMatchingProducts.filter(p => p.fragrance_free).length
+    sulfateFreeCount = allMatchingProducts.filter(p => p.sulfate_free).length
+    siliconeFreeCount = allMatchingProducts.filter(p => p.silicone_free).length
   }
 
   // Calculate total pages
