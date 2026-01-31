@@ -1,5 +1,5 @@
 ﻿'use client'
-
+import { useState } from 'react'
 interface ProductSpecsTableProps {
   product: {
     category_path?: string
@@ -16,14 +16,14 @@ interface ProductSpecsTableProps {
   }
   unit?: 'metric' | 'imperial'
 }
-
 export default function ProductSpecsTable({ product, unit = 'metric' }: ProductSpecsTableProps) {
+  // State for "Show More" functionality
+  const [showAllAffiliateLinks, setShowAllAffiliateLinks] = useState(false)
   // Helper: Just get the category name (e.g. "Shampoo"), drop the path
   const getCategoryName = () => {
     if (!product.category_path) return 'N/A'
     return product.category_path.split('>').pop()?.trim() || 'N/A'
   }
-
   // Helper: Hybrid conversion with hard-coded rules
   const getDisplaySize = () => {
     // Use size_clean and size_unit if available (for conversion)
@@ -31,9 +31,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       const sizeCleanNum = typeof product.size_clean === 'string'
         ? parseFloat(product.size_clean)
         : product.size_clean
-
       const unitLower = product.size_unit.toLowerCase()
-
       if (unit === 'imperial') {
         if (unitLower === 'ml') {
           // HARD-CODED RULES for specific volumes
@@ -64,12 +62,10 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       // Metric or unknown unit - return as-is
       return `${sizeCleanNum} ${product.size_unit}`
     }
-
     // Fallback to original size string
     if (!product.size) return 'Standard'
     return product.size
   }
-
   // Helper: Get original size for display note
   const getOriginalSize = () => {
     if (product.size_clean && product.size_unit) {
@@ -80,7 +76,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     }
     return product.size || ''
   }
-
   // Helper: Clean domain name for display
   const getCleanDomain = (url: string) => {
     if (!url) return 'Store'
@@ -89,23 +84,19 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
         .replace('www.', '')
         .replace('s.click.', '')
         .replace('amzn.to', 'amazon.com')
-
       // Extract just the main domain (remove subdomains)
       const parts = domain.split('.')
       if (parts.length > 2) {
         domain = parts.slice(-2).join('.')
       }
-
       // Capitalize first letter
       return domain.charAt(0).toUpperCase() + domain.slice(1)
     } catch {
       return 'Store'
     }
   }
-
   // Special filter badges
   const hasSpecialFilters = product.fragrance_free || product.sulfate_free || product.silicone_free
-
   // Clean attributes
   const attributes = [
     { key: 'Type', value: getCategoryName() },
@@ -125,7 +116,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       value: product.application || 'See packaging'
     },
   ]
-
   return (
     <div className="space-y-8">
       {/* Special Filter Badges */}
@@ -148,7 +138,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
           )}
         </div>
       )}
-
       {/* Product Specifications Table */}
       <div>
         <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Product Details</h3>
@@ -185,7 +174,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
           </div>
         </div>
       </div>
-
       {/* Affiliate Links Section */}
       {product.affiliate_links &&
        Array.isArray(product.affiliate_links) &&
@@ -193,37 +181,55 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
         <div className="mt-10">
           <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Where to Buy</h3>
           <div className="space-y-3">
-            {product.affiliate_links.map((link: string, idx: number) => {
-              const domain = getCleanDomain(link)
-              return (
-                <a
-                  key={idx}
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-4 bg-[#5a4848] hover:bg-[#6a5858] rounded-xl transition-colors group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#e26139]/20 flex items-center justify-center">
-                      <span className="text-[#e26139] font-bold text-lg">
-                        {idx + 1}
-                      </span>
-                    </div>
-                    <div>
-                      <div className="font-medium text-[#FDEDD6]">
-                        {domain}
+            {product.affiliate_links
+              .slice(0, showAllAffiliateLinks ? product.affiliate_links.length : 5)
+              .map((link: string, idx: number) => {
+                const domain = getCleanDomain(link)
+                return (
+                  <a
+                    key={idx}
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-4 bg-[#5a4848] hover:bg-[#6a5858] rounded-xl transition-colors group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-[#e26139]/20 flex items-center justify-center">
+                        <span className="text-[#e26139] font-bold text-lg">
+                          {idx + 1}
+                        </span>
                       </div>
-                      <div className="text-sm text-[#FDEDD6]/60">
-                        Click to visit store
+                      <div>
+                        <div className="font-medium text-[#FDEDD6]">
+                          {domain}
+                        </div>
+                        <div className="text-sm text-[#FDEDD6]/60">
+                          Click to visit store
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="text-[#e26139] group-hover:text-[#d4532e] font-semibold">
-                    Shop Now →
-                  </div>
-                </a>
-              )
-            })}
+                    <div className="text-[#e26139] group-hover:text-[#d4532e] font-semibold">
+                      Shop Now →
+                    </div>
+                  </a>
+                )
+              })}
+          </div>
+          
+          {/* SIMPLE SHOW MORE/LESS TEXT LINK */}
+          {product.affiliate_links.length > 5 && (
+            <div className="mt-6 text-center">
+              <button
+                onClick={() => setShowAllAffiliateLinks(!showAllAffiliateLinks)}
+                className="text-[#e26139] hover:text-[#d4532e] font-medium text-sm hover:underline"
+              >
+                {showAllAffiliateLinks ? 'Show less' : `Show ${product.affiliate_links.length - 5} more...`}
+              </button>
+            </div>
+          )}
+          <div className="mt-4 text-sm text-[#FDEDD6]/60">
+            <p>✓ These are direct affiliate links that support our site when you purchase.</p>
+            <p className="mt-1">✓ Each link may have different sellers, prices, or shipping options.</p>
           </div>
         </div>
       )}

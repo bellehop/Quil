@@ -3,21 +3,22 @@ import { notFound } from "next/navigation"
 import BackButton from "./components/BackButton"
 import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
-import UnitToggle from "../components/UnitToggle"  // We'll create this
+import UnitToggle from "../components/UnitToggle"
+import PlatformSearchButtons from "../components/PlatformSearchButtons"
 
 export default async function ProductDetail({
   params,
   searchParams
 }: {
   params: Promise<{ id: string }>
-  searchParams: Promise<{ 
-    specId?: string; 
-    q?: string; 
+  searchParams: Promise<{
+    specId?: string;
+    q?: string;
     type?: string | string[];
     fragranceFree?: string;
     sulfateFree?: string;
     siliconeFree?: string;
-    unit?: 'metric' | 'imperial';  // NEW: Unit parameter
+    unit?: 'metric' | 'imperial';
   }>
 }) {
   const { id } = await params
@@ -25,12 +26,12 @@ export default async function ProductDetail({
 
   // Convert type to array if it's a string
   const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
-  
+
   // Convert special filters to boolean
   const fragranceFreeBool = fragranceFree === 'true'
   const sulfateFreeBool = sulfateFree === 'true'
   const siliconeFreeBool = siliconeFree === 'true'
-  
+
   // Default to metric if not specified
   const unitSystem = unit === 'imperial' ? 'imperial' : 'metric'
 
@@ -118,13 +119,13 @@ export default async function ProductDetail({
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <BackButton 
-            q={q} 
-            type={typeArray} 
+          <BackButton
+            q={q}
+            type={typeArray}
             fragranceFree={fragranceFreeBool}
             sulfateFree={sulfateFreeBool}
             siliconeFree={siliconeFreeBool}
-            unit={unitSystem}  // Pass unit
+            unit={unitSystem}
           />
         </div>
 
@@ -141,41 +142,49 @@ export default async function ProductDetail({
                 <span className="text-[#FDEDD6]/50 text-lg">No Image Available</span>
               </div>
             )}
-            
-            {/* NEW: Unit Toggle */}
+
             <div className="mt-6">
               <UnitToggle currentUnit={unitSystem} />
             </div>
           </div>
 
-          <div className="space-y-6">
-            <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
-
-            <SizeSelector
-              productId={id}
-              currentSpecId={finalSpecId}
-              availableSizes={product.available_sizes}
-              brandName={product.brand_name}
-              q={q}
-              type={typeArray}
-              fragranceFree={fragranceFreeBool}
-              sulfateFree={sulfateFreeBool}
-              siliconeFree={siliconeFreeBool}
-              unit={unitSystem}  // Pass unit
-            />
-
-            <ProductTabs
-              product={product}
-              ingredients={ingredients || []}
-              whiteLabelAlternatives={whiteLabelAlternatives}
-              q={q}
-              type={typeArray}
-              fragranceFree={fragranceFreeBool}
-              sulfateFree={sulfateFreeBool}
-              siliconeFree={siliconeFreeBool}
-              unit={unitSystem}  // Pass unit
-            />
-          </div>
+          {/* RIGHT COLUMN - NO space-y container */}
+          <div>
+            {/* Title */}
+            <h1 className="text-3xl md:text-4xl font-bold mb-8">{product.title}</h1>
+            
+            {/* SizeSelector in its OWN container */}
+            <div className="mb-8">
+              <SizeSelector
+                productId={id}
+                currentSpecId={finalSpecId}
+                availableSizes={product.available_sizes}
+                brandName={product.brand_name}
+                q={q}
+                type={typeArray}
+                fragranceFree={fragranceFreeBool}
+                sulfateFree={sulfateFreeBool}
+                siliconeFree={siliconeFreeBool}
+                unit={unitSystem}
+              />
+            </div>
+            
+            {/* ProductTabs in its OWN container with proper spacing */}
+            <div className="mt-8">
+              <ProductTabs
+                product={product}
+                ingredients={ingredients || []}
+                whiteLabelAlternatives={whiteLabelAlternatives}
+                q={q}
+                type={typeArray}
+                fragranceFree={fragranceFreeBool}
+                sulfateFree={sulfateFreeBool}
+                siliconeFree={siliconeFreeBool}
+                unit={unitSystem}
+              />
+            </div>
+            
+            {/* NEW: Platform Search Buttons */}</div>
         </div>
       </div>
     </div>

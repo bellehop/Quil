@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import ProductSpecsTable from './ProductSpecsTable'
+import PlatformSearchButtons from './PlatformSearchButtons'
 
 interface Ingredient {
   id: string
@@ -91,6 +92,9 @@ export default function ProductTabs({
               product={product}
               unit={unit}  // Pass unit prop here
             />
+            
+            {/* Platform Search Buttons - ONLY in Description tab */}
+            <PlatformSearchButtons productTitle={product.title} />
           </div>
         )}
 
@@ -109,6 +113,9 @@ export default function ProductTabs({
             ) : (
               <p className="text-[#FDEDD6]/70 italic">No ingredients listed for this product.</p>
             )}
+            
+            {/* Platform Search Buttons - ONLY in Ingredients tab */}
+            <PlatformSearchButtons productTitle={product.title} />
           </div>
         )}
 

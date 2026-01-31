@@ -14,7 +14,6 @@ interface SizeSelectorProps {
   productId: string
   currentSpecId: string
   availableSizes: Size[]
-  brandName?: string
   q?: string
   type?: string[]
   fragranceFree?: boolean
@@ -27,7 +26,6 @@ export default function SizeSelector({
   productId,
   currentSpecId,
   availableSizes,
-  brandName,
   q,
   type,
   fragranceFree,
@@ -163,14 +161,7 @@ export default function SizeSelector({
           )
         })}
       </div>
-
-      {brandName && (
-        <div className="mt-4 pt-4 border-t border-[#5a4848]">
-          <p className="text-[#FDEDD6]/70">
-            Brand: <span className="font-medium text-[#FDEDD6]">{brandName}</span>
-          </p>
-        </div>
-      )}
     </div>
   )
 }
+
