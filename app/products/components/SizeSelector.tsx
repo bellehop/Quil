@@ -40,9 +40,9 @@ export default function SizeSelector({
   }
 
   // Hybrid conversion with hard-coded rules
-  const convertSize = (sizeClean: number, sizeUnit: string): { 
-    value: number; 
-    unit: string; 
+  const convertSize = (sizeClean: number, sizeUnit: string): {
+    value: number;
+    unit: string;
     original: string;
     displayValue: string;
   } => {
@@ -128,10 +128,57 @@ export default function SizeSelector({
     router.push(`/products/${productId}?${params.toString()}`, { scroll: false })
   }
 
-  return (
-    <div className="bg-[#463737] rounded-xl p-6 mb-6">
-      <h3 className="text-xl font-semibold mb-4">Select Variant</h3>
+  // Unit toggle function
+  const toggleUnit = () => {
+    const params = new URLSearchParams()
+    
+    if (q) params.set('q', q)
 
+    if (type && type.length > 0) {
+      type.forEach(t => params.append('type', t))
+    }
+
+    if (fragranceFree) params.set('fragranceFree', 'true')
+    if (sulfateFree) params.set('sulfateFree', 'true')
+    if (siliconeFree) params.set('siliconeFree', 'true')
+    params.set('unit', unit === 'metric' ? 'imperial' : 'metric')
+
+    router.push(`/products/${productId}?${params.toString()}`, { scroll: false })
+  }
+
+  return (
+    <div className="bg-[#463737] rounded-xl p-6">
+      {/* Header with Unit Toggle */}
+      <div className="flex justify-between items-center mb-6">
+        <h3 className="text-xl font-semibold">Select Variant</h3>
+        
+        {/* Unit Toggle - Simplified */}
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-[#FDEDD6]/70">Units:</span>
+          <button
+            onClick={toggleUnit}
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              unit === 'metric' 
+                ? 'bg-[#e26139] text-white' 
+                : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+            }`}
+          >
+            Metric
+          </button>
+          <button
+            onClick={toggleUnit}
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              unit === 'imperial' 
+                ? 'bg-[#e26139] text-white' 
+                : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+            }`}
+          >
+            Imperial
+          </button>
+        </div>
+      </div>
+
+      {/* Size Buttons - Fixed grid and styling */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
         {availableSizes.map((size) => {
           const converted = convertSize(size.size_clean, size.size_unit)
@@ -141,14 +188,14 @@ export default function SizeSelector({
             <button
               key={size.spec_id}
               onClick={() => handleSizeChange(size.spec_id)}
-              className={`p-4 rounded-lg transition-all ${
+              className={`p-4 rounded-lg transition-all duration-200 ${
                 isActive
-                  ? 'bg-[#e26139] text-white ring-2 ring-[#e26139] ring-offset-2 ring-offset-[#463737]'
-                  : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+                  ? 'bg-[#e26139] text-white shadow-lg transform scale-[1.02]'
+                  : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858] hover:shadow-md'
               }`}
             >
               <div className="text-center">
-                <div className="font-medium">
+                <div className="font-medium text-lg">
                   {converted.displayValue} {converted.unit}
                 </div>
                 {unit !== 'metric' && (
@@ -164,4 +211,3 @@ export default function SizeSelector({
     </div>
   )
 }
-

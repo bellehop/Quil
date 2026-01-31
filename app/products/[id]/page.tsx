@@ -130,6 +130,7 @@ export default async function ProductDetail({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* LEFT COLUMN - Image Card */}
           <div className="bg-[#463737] rounded-xl p-6">
             {product.display_image_url ? (
               <img
@@ -148,13 +149,13 @@ export default async function ProductDetail({
             </div>
           </div>
 
-          {/* RIGHT COLUMN - NO space-y container */}
-          <div>
+          {/* RIGHT COLUMN - Stacked Cards */}
+          <div className="space-y-6">
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold mb-8">{product.title}</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
             
-            {/* SizeSelector in its OWN container */}
-            <div className="mb-8">
+            {/* Card 1: SizeSelector */}
+            <div className="bg-[#463737] rounded-xl p-6">
               <SizeSelector
                 productId={id}
                 currentSpecId={finalSpecId}
@@ -169,8 +170,8 @@ export default async function ProductDetail({
               />
             </div>
             
-            {/* ProductTabs in its OWN container with proper spacing */}
-            <div className="mt-8">
+            {/* Card 2: ProductTabs */}
+            <div className="bg-[#463737] rounded-xl p-6">
               <ProductTabs
                 product={product}
                 ingredients={ingredients || []}
@@ -183,8 +184,7 @@ export default async function ProductDetail({
                 unit={unitSystem}
               />
             </div>
-            
-            {/* NEW: Platform Search Buttons */}</div>
+          </div>
         </div>
       </div>
     </div>
