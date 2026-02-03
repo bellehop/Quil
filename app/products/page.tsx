@@ -6,6 +6,13 @@ import { getProductTypes } from '@/lib/product-types'
 
 const ITEMS_PER_PAGE = 12
 
+
+  // Helper function to split search into keywords
+  const splitSearchKeywords = (searchTerm: string): string[] => {
+    if (!searchTerm) return []
+    return searchTerm.trim().split(/\s+/).filter(k => k.length > 0)
+  }
+
 export default async function ProductsPage({
   searchParams
 }: {
@@ -274,4 +281,8 @@ export default async function ProductsPage({
     </div>
   )
 }
+
+
+
+
 
