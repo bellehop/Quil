@@ -148,7 +148,7 @@ export default function ProductTabs({
                       <img
                         src={item.image_url}
                         alt={item.title}
-                        className="w-20 h-20 object-cover rounded"
+                        className="w-20 h-20 object-contain rounded"
                       />
                     ) : (
                       <div className="w-20 h-20 rounded bg-[#463737] flex items-center justify-center">
@@ -183,5 +183,6 @@ export default function ProductTabs({
     </div>
   )
 }
+
 
 

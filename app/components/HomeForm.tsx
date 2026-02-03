@@ -74,3 +74,4 @@ export default function HomeForm({ productTypes }: HomeFormProps) {
     </form>
   )
 }
+

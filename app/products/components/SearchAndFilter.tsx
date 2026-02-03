@@ -100,7 +100,7 @@ export default function SearchAndFilter({
   const hasSpecialFilters = fragranceFree || sulfateFree || siliconeFree
 
   return (
-    <div className="bg-[#463737] rounded-lg p-6 mb-8">
+    <div className="bg-[#3a2c2c] rounded-lg p-6 mb-8">
       {/* Search Form */}
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 mb-6">
@@ -208,3 +208,4 @@ export default function SearchAndFilter({
     </div>
   )
 }
+

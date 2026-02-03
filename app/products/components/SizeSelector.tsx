@@ -158,7 +158,7 @@ export default function SizeSelector({
         </div>
       </div>
       {/* Size Buttons */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
         {availableSizes.map((size) => {
           const converted = convertSize(size.size_clean, size.size_unit)
           const isActive = size.spec_id === currentSpecId
@@ -173,7 +173,7 @@ export default function SizeSelector({
               }`}
             >
               <div className="text-center">
-                <div className="font-medium text-lg">
+                <div className="font-medium text-base">
                   {converted.displayValue} {converted.unit}
                 </div>
                 {unit !== 'metric' && (
@@ -189,3 +189,4 @@ export default function SizeSelector({
     </div>
   )
 }
+

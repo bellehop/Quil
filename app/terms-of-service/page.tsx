@@ -1,0 +1,54 @@
+﻿export default function TermsOfService() {
+  return (
+    <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <div className="bg-[#463737] rounded-xl p-6 md:p-8">
+          <h1 className="text-3xl md:text-4xl font-bold mb-8">Terms of Service</h1>
+          
+          <div className="space-y-6">
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">Acceptance of Terms</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">
+                By accessing and using Quillable, you accept and agree to be bound by these 
+                Terms of Service. If you do not agree, please do not use our service.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">Service Description</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">
+                Quillable is a product comparison platform that helps users discover and 
+                compare hair care products across multiple e-commerce platforms. We provide 
+                product information, specifications, and affiliate links to third-party retailers.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">Affiliate Disclosure</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">
+                Our service contains affiliate links to retailers like AliExpress, Alibaba, 
+                Temu, and Lazada. We may earn commissions on qualifying purchases made 
+                through these links, at no additional cost to you.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">Limitation of Liability</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">
+                Quillable is provided "as is" without warranties of any kind. We are not 
+                responsible for the accuracy of product information, pricing, availability, 
+                or any transactions made through third-party retailers.
+              </p>
+            </section>
+
+            <div className="pt-6 border-t border-[#5a4848]">
+              <p className="text-sm text-[#FDEDD6]/70">
+                Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
