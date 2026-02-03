@@ -1,7 +1,5 @@
 ﻿'use client'
-
 import { useRouter } from 'next/navigation'
-
 interface Size {
   spec_id: string
   product_id: string
@@ -9,7 +7,6 @@ interface Size {
   size_clean: number
   size_unit: string
 }
-
 interface SizeSelectorProps {
   productId: string
   currentSpecId: string
@@ -21,7 +18,6 @@ interface SizeSelectorProps {
   siliconeFree?: boolean
   unit?: 'metric' | 'imperial'
 }
-
 export default function SizeSelector({
   productId,
   currentSpecId,
@@ -34,11 +30,9 @@ export default function SizeSelector({
   unit = 'metric'
 }: SizeSelectorProps) {
   const router = useRouter()
-
   if (!availableSizes || availableSizes.length === 0) {
     return null
   }
-
   // Hybrid conversion with hard-coded rules
   const convertSize = (sizeClean: number, sizeUnit: string): {
     value: number;
@@ -47,7 +41,6 @@ export default function SizeSelector({
     displayValue: string;
   } => {
     const cleanUnit = sizeUnit.toLowerCase().trim()
-
     if (unit === 'imperial') {
       if (cleanUnit === 'ml') {
         // HARD-CODED RULES for specific volumes
@@ -100,7 +93,6 @@ export default function SizeSelector({
         }
       }
     }
-
     // Default: return as-is (metric)
     return {
       value: sizeClean,
@@ -109,57 +101,45 @@ export default function SizeSelector({
       displayValue: sizeClean.toString()
     }
   }
-
   const handleSizeChange = (specId: string) => {
     const params = new URLSearchParams()
     params.set('specId', specId)
-
     if (q) params.set('q', q)
-
     if (type && type.length > 0) {
       type.forEach(t => params.append('type', t))
     }
-
     if (fragranceFree) params.set('fragranceFree', 'true')
     if (sulfateFree) params.set('sulfateFree', 'true')
     if (siliconeFree) params.set('siliconeFree', 'true')
     if (unit === 'imperial') params.set('unit', 'imperial')
-
     router.push(`/products/${productId}?${params.toString()}`, { scroll: false })
   }
-
   // Unit toggle function
   const toggleUnit = () => {
     const params = new URLSearchParams()
-    
     if (q) params.set('q', q)
-
     if (type && type.length > 0) {
       type.forEach(t => params.append('type', t))
     }
-
     if (fragranceFree) params.set('fragranceFree', 'true')
     if (sulfateFree) params.set('sulfateFree', 'true')
     if (siliconeFree) params.set('siliconeFree', 'true')
     params.set('unit', unit === 'metric' ? 'imperial' : 'metric')
-
     router.push(`/products/${productId}?${params.toString()}`, { scroll: false })
   }
-
   return (
     <div className="bg-[#463737] rounded-xl p-6">
       {/* Header with Unit Toggle */}
       <div className="flex justify-between items-center mb-6">
         <h3 className="text-xl font-semibold">Select Variant</h3>
-        
-        {/* Unit Toggle - Simplified */}
+        {/* Unit Toggle - Integrated Here */}
         <div className="flex items-center gap-2">
           <span className="text-sm text-[#FDEDD6]/70">Units:</span>
           <button
             onClick={toggleUnit}
             className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-              unit === 'metric' 
-                ? 'bg-[#e26139] text-white' 
+              unit === 'metric'
+                ? 'bg-[#e26139] text-white'
                 : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
             }`}
           >
@@ -168,8 +148,8 @@ export default function SizeSelector({
           <button
             onClick={toggleUnit}
             className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-              unit === 'imperial' 
-                ? 'bg-[#e26139] text-white' 
+              unit === 'imperial'
+                ? 'bg-[#e26139] text-white'
                 : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
             }`}
           >
@@ -177,13 +157,11 @@ export default function SizeSelector({
           </button>
         </div>
       </div>
-
-      {/* Size Buttons - Fixed grid and styling */}
+      {/* Size Buttons */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
         {availableSizes.map((size) => {
           const converted = convertSize(size.size_clean, size.size_unit)
           const isActive = size.spec_id === currentSpecId
-
           return (
             <button
               key={size.spec_id}

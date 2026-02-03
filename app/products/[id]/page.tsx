@@ -3,9 +3,7 @@ import { notFound } from "next/navigation"
 import BackButton from "./components/BackButton"
 import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
-import UnitToggle from "../components/UnitToggle"
 import PlatformSearchButtons from "../components/PlatformSearchButtons"
-
 export default async function ProductDetail({
   params,
   searchParams
@@ -23,18 +21,11 @@ export default async function ProductDetail({
 }) {
   const { id } = await params
   const { specId, q, type, fragranceFree, sulfateFree, siliconeFree, unit } = await searchParams
-
-  // Convert type to array if it's a string
   const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
-
-  // Convert special filters to boolean
   const fragranceFreeBool = fragranceFree === 'true'
   const sulfateFreeBool = sulfateFree === 'true'
   const siliconeFreeBool = siliconeFree === 'true'
-
-  // Default to metric if not specified
   const unitSystem = unit === 'imperial' ? 'imperial' : 'metric'
-
   let finalSpecId = specId
   if (!finalSpecId) {
     const { data: productListing } = await supabase
@@ -42,49 +33,40 @@ export default async function ProductDetail({
       .select('primary_spec_id')
       .eq('id', id)
       .single()
-
     if (!productListing?.primary_spec_id) {
       notFound()
     }
     finalSpecId = productListing.primary_spec_id
   }
-
   const { data: product } = await supabase
     .from('product_details_view')
     .select('*')
     .eq('product_id', id)
     .eq('spec_id', finalSpecId)
     .single()
-
   if (!product) {
     notFound()
   }
-
   const { data: ingredients } = await supabase
     .from('product_ingredients')
     .select('*')
     .or(`spec_id.eq.${finalSpecId},and(spec_id.is.null,product_id.eq.${id})`)
     .order('display_order')
-
   const { data: sizeAlternatives } = await supabase
     .from('product_details_view')
     .select('*')
     .eq('product_id', id)
     .neq('spec_id', finalSpecId)
     .order('size_clean')
-
   let whiteLabelAlternatives: any[] = []
-
   try {
     const { data: rpcAlternatives, error: rpcError } = await supabase
       .rpc('get_white_label_alternatives', {
         current_product_id: id
       })
-
     if (rpcError) {
       console.error("RPC Full Error:", rpcError)
     }
-
     if (rpcAlternatives && !rpcError) {
       const mapped = rpcAlternatives.map(item => ({
         id: item.product_id,
@@ -96,7 +78,6 @@ export default async function ProductDetail({
         size_clean: item.size_clean,
         size_unit: item.size_unit
       }))
-
       const uniqueIds = new Set()
       whiteLabelAlternatives = mapped.filter(item => {
         if (item.id === id) return false
@@ -108,13 +89,11 @@ export default async function ProductDetail({
   } catch (error) {
     console.error("Failed to call RPC function:", error)
   }
-
   console.log('Product Detail Debug:', {
     productId: id,
     specId: finalSpecId,
     whiteLabelAlternativesFound: whiteLabelAlternatives.length
   })
-
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -128,9 +107,8 @@ export default async function ProductDetail({
             unit={unitSystem}
           />
         </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* LEFT COLUMN - Image Card */}
+          {/* LEFT COLUMN - Image Card (No UnitToggle here) */}
           <div className="bg-[#463737] rounded-xl p-6">
             {product.display_image_url ? (
               <img
@@ -143,18 +121,12 @@ export default async function ProductDetail({
                 <span className="text-[#FDEDD6]/50 text-lg">No Image Available</span>
               </div>
             )}
-
-            <div className="mt-6">
-              <UnitToggle currentUnit={unitSystem} />
-            </div>
           </div>
-
           {/* RIGHT COLUMN - Stacked Cards */}
           <div className="space-y-6">
-            {/* Title */}
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
             
-            {/* Card 1: SizeSelector */}
+            {/* Card 1: SizeSelector (Now has the Unit Toggle built-in) */}
             <div className="bg-[#463737] rounded-xl p-6">
               <SizeSelector
                 productId={id}
@@ -170,7 +142,7 @@ export default async function ProductDetail({
               />
             </div>
             
-            {/* Card 2: ProductTabs */}
+            {/* Card 2: ProductTabs (Already contains PlatformSearchButtons inside tabs) */}
             <div className="bg-[#463737] rounded-xl p-6">
               <ProductTabs
                 product={product}
