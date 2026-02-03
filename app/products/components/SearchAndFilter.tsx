@@ -100,7 +100,7 @@ export default function SearchAndFilter({
   const hasSpecialFilters = fragranceFree || sulfateFree || siliconeFree
 
   return (
-    <div className="bg-[#3a2c2c] rounded-lg p-6 mb-8">
+    <div className="bg-[#2a1e1e] rounded-lg p-6 mb-8">
       {/* Search Form */}
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 mb-6">
@@ -131,7 +131,7 @@ export default function SearchAndFilter({
           <div className="flex items-end">
             <button
               type="submit"
-              className="bg-[#e26139] hover:bg-[#d4532e] text-white font-medium py-2 px-6 rounded transition-colors h-[42px]"
+              className="bg-[#e26139] hover:bg-[#d4532e] shadow-md hover:shadow-lg text-white font-medium py-2 px-6 rounded transition-colors h-[42px]"
             >
               Search
             </button>
@@ -208,4 +208,5 @@ export default function SearchAndFilter({
     </div>
   )
 }
+
 

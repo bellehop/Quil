@@ -165,7 +165,7 @@ export default async function ProductsPage({
 
         {products && products.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mt-8">
               {products.map((product: any) => {
                 // Build query string to preserve filters
                 const queryParts: string[] = []
@@ -197,12 +197,12 @@ export default async function ProductsPage({
                 const href = `/products/${product.id}${queryString ? `?${queryString}` : ''}`
 
                 return (
-                  <div key={product.id} className="bg-[#463737] rounded-lg p-6 hover:bg-[#5a4848] transition-colors flex flex-col h-full">
+                  <div key={product.id} className="bg-[#463737] rounded-xl p-4 md:p-6 hover:bg-[#5a4848] transition-colors flex flex-col h-full">
                     {product.image_url ? (
                       <img
                         src={product.image_url}
                         alt={product.title}
-                        className="w-full h-48 object-cover rounded-md mb-4"
+                        className="w-full h-40 md:h-48 object-cover rounded-md mb-4"
                       />
                     ) : (
                       <div className="w-full h-48 rounded-md mb-4 bg-[#5a4848] flex items-center justify-center">
@@ -281,6 +281,9 @@ export default async function ProductsPage({
     </div>
   )
 }
+
+
+
 
 
 
