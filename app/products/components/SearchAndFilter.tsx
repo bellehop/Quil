@@ -131,7 +131,7 @@ export default function SearchAndFilter({
           <div className="flex items-end">
             <button
               type="submit"
-              className="bg-[#e26139] hover:bg-[#d4532e] shadow-md hover:shadow-lg text-white font-medium py-2 px-6 rounded transition-colors h-[42px]"
+              className="bg-[#e26139] hover:bg-[#d4532e] shadow-md hover:shadow-lg transition-all shadow-md hover:shadow-lg shadow-md hover:shadow-lg text-white font-medium py-2 px-6 rounded transition-colors h-[42px]"
             >
               Search
             </button>
@@ -208,5 +208,7 @@ export default function SearchAndFilter({
     </div>
   )
 }
+
+
 
 

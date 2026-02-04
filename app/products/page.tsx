@@ -48,7 +48,10 @@ export default async function ProductsPage({
   let countQuery = supabase.from('product_listings_view').select('*', { count: 'exact', head: false })
 
   if (search) {
-    countQuery = countQuery.ilike('title', `%${search}%`)
+    const keywords = splitSearchKeywords(search)
+    keywords.forEach(keyword => {
+      countQuery = countQuery.ilike('title', `%${keyword}%`)
+    })
   }
 
   if (types.length > 0) {
@@ -74,7 +77,10 @@ export default async function ProductsPage({
   let query = supabase.from('product_listings_view').select('*').range(from, to)
 
   if (search) {
-    query = query.ilike('title', `%${search}%`)
+    const keywords = splitSearchKeywords(search)
+    keywords.forEach(keyword => {
+      query = query.ilike('title', `%${keyword}%`)
+    })
   }
 
   if (types.length > 0) {
@@ -106,7 +112,10 @@ export default async function ProductsPage({
   let countQueryForFilters = supabase.from("product_listings_view").select("*")
 
   if (search) {
-    countQueryForFilters = countQueryForFilters.ilike("title", `%${search}%`)
+    const keywords = splitSearchKeywords(search)
+    keywords.forEach(keyword => {
+      countQueryForFilters = countQueryForFilters.ilike('title', `%${keyword}%`)
+    })
   }
 
   if (types.length > 0) {
@@ -202,7 +211,7 @@ export default async function ProductsPage({
                       <img
                         src={product.image_url}
                         alt={product.title}
-                        className="w-full h-40 md:h-48 object-cover rounded-md mb-4"
+                        className="w-full h-40 md:h-40 md:h-48 object-cover rounded-md mb-4"
                       />
                     ) : (
                       <div className="w-full h-48 rounded-md mb-4 bg-[#5a4848] flex items-center justify-center">
@@ -281,11 +290,3 @@ export default async function ProductsPage({
     </div>
   )
 }
-
-
-
-
-
-
-
-
