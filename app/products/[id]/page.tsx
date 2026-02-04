@@ -109,7 +109,7 @@ export default async function ProductDetail({
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {/* LEFT COLUMN - Image Card (No UnitToggle here) */}
-          <div className="bg-[#463737] rounded-xl p-6">
+          <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
             {product.display_image_url ? (
               <img
                 src={product.display_image_url}
@@ -117,7 +117,7 @@ export default async function ProductDetail({
                 className="w-full h-auto rounded-lg max-h-[500px] object-contain"
               />
             ) : (
-              <div className="h-[400px] flex items-center justify-center rounded-lg bg-[#5a4848]">
+              <div className="h-[400px] flex items-center justify-center rounded-lg bg-[#463737] border border-[#5a4848]">
                 <span className="text-[#FDEDD6]/50 text-lg">No Image Available</span>
               </div>
             )}
@@ -127,7 +127,7 @@ export default async function ProductDetail({
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
             
             {/* Card 1: SizeSelector (Now has the Unit Toggle built-in) */}
-            <div className="bg-[#463737] rounded-xl p-6">
+            <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
               <SizeSelector
                 productId={id}
                 currentSpecId={finalSpecId}
@@ -143,7 +143,7 @@ export default async function ProductDetail({
             </div>
             
             {/* Card 2: ProductTabs (Already contains PlatformSearchButtons inside tabs) */}
-            <div className="bg-[#463737] rounded-xl p-6">
+            <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
               <ProductTabs
                 product={product}
                 ingredients={ingredients || []}
@@ -162,4 +162,5 @@ export default async function ProductDetail({
     </div>
   )
 }
+
 
