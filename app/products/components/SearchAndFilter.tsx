@@ -1,7 +1,7 @@
 ﻿'use client'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
-import { Search, X } from 'lucide-react'
+import SearchInput from '@/app/components/SearchInput'
 import SpecialFilters from './SpecialFilters'
 
 interface SearchAndFilterProps {
@@ -30,7 +30,7 @@ export default function SearchAndFilter({
   const [query, setQuery] = useState(initialSearch)
   const [selectedTypes, setSelectedTypes] = useState<string[]>(initialTypes)
 
-  // Sync with URL changes (back button support)
+  // Sync with URL changes
   useEffect(() => {
     setQuery(initialSearch)
     setSelectedTypes(initialTypes)
@@ -48,22 +48,32 @@ export default function SearchAndFilter({
 
     params.delete('type')
     newTypes.forEach(type => params.append('type', type))
-
-    // CRITICAL FIX: Reset to page 1 when filters change
     params.set('page', '1')
-    
-    // Preserve unit if set
-    if (unit === 'imperial') {
-      params.set('unit', 'imperial')
-    }
+
+    // Preserve existing filters
+    if (unit === 'imperial') params.set('unit', 'imperial')
+    if (searchParams.get('fragranceFree') === 'true') params.set('fragranceFree', 'true')
+    if (searchParams.get('sulfateFree') === 'true') params.set('sulfateFree', 'true')
+    if (searchParams.get('siliconeFree') === 'true') params.set('siliconeFree', 'true')
 
     router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }, [router, pathname, searchParams, unit])
 
-  // Submit form (search button or Enter key)
+  // Handle search submission
+  const handleSearch = () => {
+    updateURL(query, selectedTypes)
+  }
+
+  // Handle search reset
+  const handleSearchReset = () => {
+    setQuery('')
+    updateURL('', selectedTypes)
+  }
+
+  // Handle form submit
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    updateURL(query, selectedTypes)
+    handleSearch()
   }
 
   // Immediate type toggle with URL update
@@ -80,67 +90,36 @@ export default function SearchAndFilter({
   const handleClearAll = () => {
     setQuery('')
     setSelectedTypes([])
-    // Navigate to base path with page=1 and preserve unit
+    
     const params = new URLSearchParams()
     if (unit === 'imperial') params.set('unit', 'imperial')
     params.set('page', '1')
+    
     router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }
 
-  // Clear search only
-  const handleClearSearch = () => {
-    setQuery('')
-    // Don't update URL until search button is clicked
-  }
-
-  // Read special filters from URL for "Active Filters" display
+  // Read special filters from URL
   const fragranceFree = searchParams.get('fragranceFree') === 'true'
   const sulfateFree = searchParams.get('sulfateFree') === 'true'
   const siliconeFree = searchParams.get('siliconeFree') === 'true'
   const hasSpecialFilters = fragranceFree || sulfateFree || siliconeFree
 
   return (
-    <div className="bg-[#2a1e1e] rounded-lg p-6 mb-8">
-      {/* Search Form */}
+    <div className="space-y-6">
+      {/* SEARCH SECTION - IDENTICAL TO HOMEPAGE */}
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 mb-6">
-          <div className="relative">
-            <label className="block text-sm font-medium text-[#FDEDD6] mb-2">
-              Search Products
-            </label>
-            <div className="relative">
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type to search... (Press Enter or Click Search)"
-                className="w-full pl-10 pr-10 py-2 bg-[#5a4848] text-[#FDEDD6] rounded-lg border border-[#7a6868] focus:outline-none focus:ring-2 focus:ring-[#e26139]"
-              />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#FDEDD6]/50 w-4 h-4" />
-              {query && (
-                <button
-                  type="button"
-                  onClick={handleClearSearch}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#FDEDD6]/50 hover:text-[#FDEDD6]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          </div>
-          <div className="flex items-end">
-            <button
-              type="submit"
-              className="bg-[#e26139] hover:bg-[#d4532e] shadow-md hover:shadow-lg transition-all shadow-md hover:shadow-lg shadow-md hover:shadow-lg text-white font-medium py-2 px-6 rounded transition-colors h-[42px]"
-            >
-              Search
-            </button>
-          </div>
+        <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+          <SearchInput
+            searchTerm={query}
+            onSearchTermChange={setQuery}
+            onReset={handleSearchReset}
+            placeholder="Search by product name or brand..."
+          />
         </div>
       </form>
 
       {/* Product Type Filter */}
-      <div>
+      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
         <label className="block text-sm font-medium text-[#FDEDD6] mb-2">
           Filter by Type (Auto-apply when clicked)
         </label>
@@ -150,10 +129,10 @@ export default function SearchAndFilter({
               key={type}
               type="button"
               onClick={() => toggleType(type)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
+              className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 selectedTypes.includes(type)
                   ? 'bg-[#e26139] text-white border-[#e26139] shadow-md'
-                  : 'bg-transparent text-[#FDEDD6]/80 border-[#5a4848] hover:border-[#FDEDD6]/50 hover:text-[#FDEDD6]'
+                  : 'bg-[#463737] text-[#FDEDD6]/90 border border-[#5a4848] hover:bg-[#5a4848] hover:border-[#7a6868]'
               }`}
             >
               {type}
@@ -163,52 +142,53 @@ export default function SearchAndFilter({
       </div>
 
       {/* Special Filters Component */}
-      <SpecialFilters counts={specialFilterCounts} unit={unit} />
+      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+        <SpecialFilters counts={specialFilterCounts} unit={unit} />
+      </div>
 
       {/* Active Filters Display */}
       {(query || selectedTypes.length > 0 || hasSpecialFilters) && (
-        <div className="mt-6 pt-4 border-t border-[#5a4848] flex items-center justify-between">
+        <div className="bg-[#463737] rounded-xl p-4 border border-[#5a4848]">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-medium text-[#FDEDD6]/90">Active Filters</h3>
+            <button
+              type="button"
+              onClick={handleClearAll}
+              className="text-sm text-[#e26139] hover:text-[#d4532e] font-medium transition-colors"
+            >
+              Clear all
+            </button>
+          </div>
+          
           <div className="flex flex-wrap gap-2 text-sm">
-            <span className="text-[#FDEDD6]/70">Active:</span>
             {query && (
-              <span className="bg-[#5a4848] px-2 py-1 rounded">
+              <span className="bg-[#5a4848] text-[#FDEDD6] px-3 py-1.5 rounded-md border border-[#7a6868]">
                 Search: "{query}"
               </span>
             )}
             {selectedTypes.map((type) => (
-              <span key={type} className="bg-[#5a4848] px-2 py-1 rounded">
+              <span key={type} className="bg-[#5a4848] text-[#FDEDD6] px-3 py-1.5 rounded-md border border-[#7a6868]">
                 {type}
               </span>
             ))}
             {fragranceFree && (
-              <span className="bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
+              <span className="bg-green-900/30 text-green-300 px-3 py-1.5 rounded-md border border-green-800">
                 Fragrance-Free
               </span>
             )}
             {sulfateFree && (
-              <span className="bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
+              <span className="bg-blue-900/30 text-blue-300 px-3 py-1.5 rounded-md border border-blue-800">
                 Sulfate-Free
               </span>
             )}
             {siliconeFree && (
-              <span className="bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
+              <span className="bg-purple-900/30 text-purple-300 px-3 py-1.5 rounded-md border border-purple-800">
                 Silicone-Free
               </span>
             )}
           </div>
-          <button
-            type="button"
-            onClick={handleClearAll}
-            className="text-[#e26139] hover:text-[#d4532e] text-sm font-medium"
-          >
-            Clear all
-          </button>
         </div>
       )}
     </div>
   )
 }
-
-
-
-

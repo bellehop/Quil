@@ -28,7 +28,7 @@ interface ProductTabsProps {
   fragranceFree?: boolean
   sulfateFree?: boolean
   siliconeFree?: boolean
-  unit?: 'metric' | 'imperial'  // Add unit prop
+  unit?: 'metric' | 'imperial'
 }
 
 export default function ProductTabs({
@@ -40,7 +40,7 @@ export default function ProductTabs({
   fragranceFree,
   sulfateFree,
   siliconeFree,
-  unit = 'metric'  // Default to metric
+  unit = 'metric'
 }: ProductTabsProps) {
   const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'similar'>('description')
 
@@ -57,16 +57,16 @@ export default function ProductTabs({
   const finalActiveTab = isValidTab ? activeTab : tabs[0].id
 
   return (
-    <div className="bg-[#463737] rounded-xl overflow-hidden">
-      <div className="flex border-b border-[#5a4848]">
+    <div className="bg-[#3a2c2c] rounded-xl overflow-hidden border border-[#463737] shadow-sm">
+      <div className="flex border-b border-[#463737]">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
             className={`flex-1 py-4 text-center font-medium transition-colors ${
               finalActiveTab === tab.id
-                ? 'text-[#FDEDD6] bg-[#5a4848]'
-                : 'text-[#FDEDD6]/70 hover:text-[#FDEDD6] hover:bg-[#5a4848]/50'
+                ? 'text-[#FDEDD6] bg-[#463737]'
+                : 'text-[#FDEDD6]/70 hover:text-[#FDEDD6] hover:bg-[#463737]/50'
             }`}
           >
             {tab.label}
@@ -75,10 +75,9 @@ export default function ProductTabs({
       </div>
 
       <div className="p-6">
-        {/* Description Tab - Clean & Simple */}
+        {/* Description Tab */}
         {finalActiveTab === 'description' && (
           <div className="space-y-8">
-            {/* Product Description (Main text) */}
             {product.description && (
               <div>
                 <p className="text-[#FDEDD6]/90 leading-relaxed">
@@ -86,14 +85,12 @@ export default function ProductTabs({
                 </p>
               </div>
             )}
-
-            {/* Clean Specs Table + Affiliate Links */}
+            
             <ProductSpecsTable 
               product={product}
-              unit={unit}  // Pass unit prop here
+              unit={unit}
             />
             
-            {/* Platform Search Buttons - ONLY in Description tab */}
             <PlatformSearchButtons productTitle={product.title} />
           </div>
         )}
@@ -114,12 +111,11 @@ export default function ProductTabs({
               <p className="text-[#FDEDD6]/70 italic">No ingredients listed for this product.</p>
             )}
             
-            {/* Platform Search Buttons - ONLY in Ingredients tab */}
             <PlatformSearchButtons productTitle={product.title} />
           </div>
         )}
 
-        {/* White Label Alternatives Tab */}
+        {/* Similar Items Tab */}
         {finalActiveTab === 'similar' && whiteLabelAlternatives.length > 0 && (
           <div className="space-y-6">
             <p className="text-[#FDEDD6]/90 mb-4">
@@ -133,34 +129,32 @@ export default function ProductTabs({
                 if (type && type.length > 0) {
                   type.forEach(t => params.append('type', t))
                 }
-                // Add special filters
                 if (fragranceFree) params.set('fragranceFree', 'true')
                 if (sulfateFree) params.set('sulfateFree', 'true')
                 if (siliconeFree) params.set('siliconeFree', 'true')
-                // Add unit
                 if (unit === 'imperial') params.set('unit', 'imperial')
                 
                 const queryString = params.toString()
                 const href = `/products/${item.id}${queryString ? `?${queryString}` : ''}`
                 return (
-                  <div key={item.id} className="flex gap-4 p-4 bg-[#5a4848] rounded-lg hover:bg-[#6a5858] transition-colors">
+                  <div key={item.id} className="flex gap-4 p-4 bg-[#463737] rounded-lg hover:bg-[#5a4848] transition-colors border border-[#5a4848]">
                     {item.image_url ? (
                       <img
                         src={item.image_url}
                         alt={item.title}
-                        className="w-20 h-20 object-contain rounded"
+                        className="w-24 h-24 object-contain rounded-lg bg-[#463737] p-2"
                       />
                     ) : (
-                      <div className="w-20 h-20 rounded bg-[#463737] flex items-center justify-center">
+                      <div className="w-24 h-24 rounded-lg bg-[#463737] flex items-center justify-center border border-[#5a4848]">
                         <span className="text-xs text-[#FDEDD6]/50">No Image</span>
                       </div>
                     )}
                     <div className="flex-1">
-                      <h4 className="font-medium">{item.title}</h4>
+                      <h4 className="font-medium text-[#FDEDD6]">{item.title}</h4>
                       {item.product_types && item.product_types.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
                           {item.product_types.map((typeItem, idx) => (
-                            <span key={idx} className="text-xs bg-[#463737] px-2 py-1 rounded">
+                            <span key={idx} className="text-xs bg-[#5a4848] text-[#FDEDD6] px-2 py-1 rounded border border-[#7a6868]">
                               {typeItem}
                             </span>
                           ))}
@@ -183,6 +177,3 @@ export default function ProductTabs({
     </div>
   )
 }
-
-
-
