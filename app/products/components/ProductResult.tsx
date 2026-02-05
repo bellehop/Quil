@@ -115,7 +115,7 @@ export default function ProductResult({
         <div className="mt-auto">
           <Link
             href={href}
-            className="inline-block bg-[#e26139] hover:bg-[#d4532e] text-white font-medium py-2 px-4 rounded transition-colors text-center w-full"
+            className="inline-block bg-[#FB8547] hover:bg-[#E67640] text-white font-medium py-2 px-4 rounded transition-colors text-center w-full"
           >
             View Details
           </Link>

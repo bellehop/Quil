@@ -1,5 +1,7 @@
 ﻿'use client'
 import { useState } from 'react'
+import { convertSize } from '@/lib/unit-conversion'
+
 interface ProductSpecsTableProps {
   product: {
     category_path?: string
@@ -16,66 +18,46 @@ interface ProductSpecsTableProps {
   }
   unit?: 'metric' | 'imperial'
 }
+
 export default function ProductSpecsTable({ product, unit = 'metric' }: ProductSpecsTableProps) {
   // State for "Show More" functionality
   const [showAllAffiliateLinks, setShowAllAffiliateLinks] = useState(false)
+
   // Helper: Just get the category name (e.g. "Shampoo"), drop the path
   const getCategoryName = () => {
     if (!product.category_path) return 'N/A'
     return product.category_path.split('>').pop()?.trim() || 'N/A'
   }
-  // Helper: Hybrid conversion with hard-coded rules
+
+  // Use the centralized convertSize function
   const getDisplaySize = () => {
-    // Use size_clean and size_unit if available (for conversion)
     if (product.size_clean && product.size_unit) {
       const sizeCleanNum = typeof product.size_clean === 'string'
         ? parseFloat(product.size_clean)
         : product.size_clean
-      const unitLower = product.size_unit.toLowerCase()
-      if (unit === 'imperial') {
-        if (unitLower === 'ml') {
-          // HARD-CODED RULES for specific volumes
-          if (sizeCleanNum === 60) {
-            // 60 mL → 2.03 fl oz
-            return '2.03 fl oz'
-          } else if (sizeCleanNum === 100) {
-            // 100 mL → 3.52 fl oz
-            return '3.52 fl oz'
-          } else {
-            // For other mL volumes, use standard conversion
-            const flOz = sizeCleanNum * 0.033814
-            return `${flOz.toFixed(2)} fl oz`
-          }
-        }
-        if (unitLower === 'g') {
-          // HARD-CODED RULES for specific weights
-          if (sizeCleanNum === 100) {
-            // 100 g → 3.52 oz (matching your example)
-            return '3.52 oz'
-          } else {
-            // For other g weights, use standard conversion
-            const oz = sizeCleanNum * 0.035274
-            return `${oz.toFixed(2)} oz`
-          }
-        }
-      }
-      // Metric or unknown unit - return as-is
-      return `${sizeCleanNum} ${product.size_unit}`
+      
+      const converted = convertSize(sizeCleanNum, product.size_unit, unit)
+      return `${converted.displayValue} ${converted.unit}`
     }
+    
     // Fallback to original size string
     if (!product.size) return 'Standard'
     return product.size
   }
+
   // Helper: Get original size for display note
   const getOriginalSize = () => {
     if (product.size_clean && product.size_unit) {
       const sizeCleanNum = typeof product.size_clean === 'string'
         ? parseFloat(product.size_clean)
         : product.size_clean
-      return `${sizeCleanNum} ${product.size_unit}`
+      
+      const converted = convertSize(sizeCleanNum, product.size_unit, unit)
+      return converted.original
     }
     return product.size || ''
   }
+
   // Helper: Clean domain name for display
   const getCleanDomain = (url: string) => {
     if (!url) return 'Store'
@@ -95,8 +77,10 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       return 'Store'
     }
   }
+
   // Special filter badges
   const hasSpecialFilters = product.fragrance_free || product.sulfate_free || product.silicone_free
+
   // Clean attributes
   const attributes = [
     { key: 'Type', value: getCategoryName() },
@@ -116,6 +100,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       value: product.application || 'See packaging'
     },
   ]
+
   return (
     <div className="space-y-8">
       {/* Special Filter Badges */}
@@ -138,6 +123,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
           )}
         </div>
       )}
+
       {/* Product Specifications Table */}
       <div>
         <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">Product Details</h3>
@@ -174,6 +160,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
           </div>
         </div>
       </div>
+
       {/* Affiliate Links Section */}
       {product.affiliate_links &&
        Array.isArray(product.affiliate_links) &&

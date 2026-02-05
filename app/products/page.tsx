@@ -1,5 +1,4 @@
 ﻿import { supabase } from "@/lib/supabase"
-import Link from "next/link"
 import SearchAndFilter from "./components/SearchAndFilter"
 import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
@@ -138,11 +137,10 @@ export default async function ProductsPage({
 
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header Bar - Clickable logo in center */}
       {/* Header Bar - Full width, no rounded corners, left-aligned */}
       <HeaderBar logoSize="sm" />
-
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 className="text-3xl font-bold mb-8">
           {fragranceFree ? 'Fragrance-Free ' : ''}
           {sulfateFree ? 'Sulfate-Free ' : ''}
@@ -214,5 +212,3 @@ export default async function ProductsPage({
     </div>
   )
 }
-
-

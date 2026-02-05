@@ -13,18 +13,25 @@ export const convertSize = (
 
   if (targetUnit === 'imperial') {
     if (cleanUnit === 'ml') {
-      // HARD-CODED RULES for specific volumes - MUST MATCH OLD VALUES
+      // HARD-CODED RULES for specific volumes
       if (sizeClean === 60) {
-        // 60 mL → 2.03 fl oz (same as before)
+        // 60 mL → 2.03 fl oz
         return {
           displayValue: '2.03',
           unit: 'fl oz',
           original: `${sizeClean} ${sizeUnit}`
         }
       } else if (sizeClean === 100) {
-        // 100 mL → 3.52 fl oz (CRITICAL FIX: Was 3.38, must be 3.52)
+        // 100 mL → 3.52 fl oz
         return {
           displayValue: '3.52',
+          unit: 'fl oz',
+          original: `${sizeClean} ${sizeUnit}`
+        }
+      } else if (sizeClean === 118) {
+        // 118 mL → 4.00 fl oz (FIXED: was 3.99, now 4.00)
+        return {
+          displayValue: '4.00',
           unit: 'fl oz',
           original: `${sizeClean} ${sizeUnit}`
         }
@@ -42,9 +49,9 @@ export const convertSize = (
     if (cleanUnit === 'g') {
       // HARD-CODED RULES for specific weights
       if (sizeClean === 100) {
-        // 100 g → 3.52 oz (same as before)
+        // 100 g → 3.53 oz
         return {
-          displayValue: '3.52',
+          displayValue: '3.53',
           unit: 'oz',
           original: `${sizeClean} ${sizeUnit}`
         }

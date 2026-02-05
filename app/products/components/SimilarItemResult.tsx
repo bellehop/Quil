@@ -48,17 +48,20 @@ export default function SimilarItemResult({
   return (
     <div className="flex gap-4 p-4 bg-[#463737] rounded-lg hover:bg-[#5a4848] transition-colors border border-[#5a4848]">
       
-      {/* === FORCE FIX: !important Modifier === */}
+      {/* === ROBUST RESPONSIVE SIZING === */}
       {/* 
-         We use '!' to make these properties !important.
-         This beats global CSS overrides without needing inline styles.
+         Mobile:      100px (Default)
+         Tablet (md): 150px (768px and up)
+         Desktop (lg): 200px (1024px and up)
+         
+         Uses '!' to override any global CSS styles.
       */}
-      <div className="!w-[100px] !h-[60px] shrink-0 bg-[#463737] rounded-lg flex items-center justify-center overflow-hidden border border-[#5a4848]">
+      <div className="!w-[100px] !h-[100px] md:!w-[150px] md:!h-[150px] lg:!w-[200px] lg:!h-[200px] shrink-0 bg-[#463737] rounded-lg flex items-center justify-center overflow-hidden border border-[#5a4848]">
         {item.image_url ? (
           <img
             src={item.image_url}
             alt={item.title}
-            className="!w-full !h-full object-contain p-1.5"
+            className="!w-full !h-full object-contain p-2"
           />
         ) : (
           <span className="text-xs text-[#FDEDD6]/50">No Img</span>
