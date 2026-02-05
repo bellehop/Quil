@@ -2,16 +2,16 @@
 import Link from "next/link"
 import SearchAndFilter from "./components/SearchAndFilter"
 import Pagination from "./components/Pagination"
+import ProductResult from "./components/ProductResult"
 import { getProductTypes } from '@/lib/product-types'
 
 const ITEMS_PER_PAGE = 12
 
-
-  // Helper function to split search into keywords
-  const splitSearchKeywords = (searchTerm: string): string[] => {
-    if (!searchTerm) return []
-    return searchTerm.trim().split(/\s+/).filter(k => k.length > 0)
-  }
+// Helper function to split search into keywords
+const splitSearchKeywords = (searchTerm: string): string[] => {
+  if (!searchTerm) return []
+  return searchTerm.trim().split(/\s+/).filter(k => k.length > 0)
+}
 
 export default async function ProductsPage({
   searchParams
@@ -175,90 +175,18 @@ export default async function ProductsPage({
         {products && products.length > 0 ? (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mt-8">
-              {products.map((product: any) => {
-                // Build query string to preserve filters
-                const queryParts: string[] = []
-
-                // Add Spec ID
-                if (product.primary_spec_id) {
-                  queryParts.push(`specId=${product.primary_spec_id}`)
-                }
-
-                // Add Search Query
-                if (search) {
-                  queryParts.push(`q=${encodeURIComponent(search)}`)
-                }
-
-                // Add Types
-                types.forEach(type => {
-                  queryParts.push(`type=${encodeURIComponent(type)}`)
-                })
-
-                // Add the three special filters
-                if (fragranceFree) queryParts.push('fragranceFree=true')
-                if (sulfateFree) queryParts.push('sulfateFree=true')
-                if (siliconeFree) queryParts.push('siliconeFree=true')
-
-                // Add unit parameter
-                if (unit === 'imperial') queryParts.push('unit=imperial')
-
-                const queryString = queryParts.join('&')
-                const href = `/products/${product.id}${queryString ? `?${queryString}` : ''}`
-
-                return (
-                  <div key={product.id} className="bg-[#463737] rounded-xl p-4 md:p-6 hover:bg-[#5a4848] transition-colors flex flex-col h-full">
-                    {product.image_url ? (
-                      <img
-                        src={product.image_url}
-                        alt={product.title}
-                        className="w-full h-40 md:h-40 md:h-48 object-cover rounded-md mb-4"
-                      />
-                    ) : (
-                      <div className="w-full h-48 rounded-md mb-4 bg-[#5a4848] flex items-center justify-center">
-                        <span className="text-[#FDEDD6]/50">No Image</span>
-                      </div>
-                    )}
-
-                    <h2 className="text-xl font-semibold mb-3 flex-grow">{product.title}</h2>
-
-                    {/* Display badges for special filters */}
-                    <div className="flex flex-wrap gap-1 mb-3">
-                      {product.fragrance_free && (
-                        <span className="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
-                          Fragrance-Free
-                        </span>
-                      )}
-                      {product.sulfate_free && (
-                        <span className="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
-                          Sulfate-Free
-                        </span>
-                      )}
-                      {product.silicone_free && (
-                        <span className="text-xs bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
-                          Silicone-Free
-                        </span>
-                      )}
-                    </div>
-
-                    {product.product_types && product.product_types.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {product.product_types.map((type: string, idx: number) => (
-                          <span key={idx} className="text-xs bg-[#5a4848] px-2 py-1 rounded">
-                            {type}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    <Link
-                      href={href}
-                      className="mt-auto inline-block bg-[#e26139] hover:bg-[#d4532e] text-white font-medium py-2 px-4 rounded transition-colors text-center"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                )
-              })}
+              {products.map((product: any) => (
+                <ProductResult
+                  key={product.id}
+                  product={product}
+                  search={search}
+                  types={types}
+                  fragranceFree={fragranceFree}
+                  sulfateFree={sulfateFree}
+                  siliconeFree={siliconeFree}
+                  unit={unit}
+                />
+              ))}
             </div>
 
             {/* Pagination */}
