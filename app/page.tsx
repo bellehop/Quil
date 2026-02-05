@@ -12,13 +12,17 @@ export default async function Home() {
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 py-16">
-        {/* Header with Logo - Adjusted spacing */}
-        <div className="text-center mb-20 pt-12">
+        
+        {/* Logo Section */}
+        <div className="text-center pt-12">
           <Logo />
         </div>
 
-        {/* HomeForm (combines search and filter) - More top margin */}
-        <div className="mt-16 mb-12">
+        {/* THE SPACER - 100px of invisible space to force them apart */}
+        <div className="h-[30px] w-full"></div>
+
+        {/* HomeForm Section - Forced to start with 0 margin */}
+        <div className="mt-0 mb-12">
           <HomeForm productTypes={productTypes} />
         </div>
 

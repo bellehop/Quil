@@ -3,6 +3,7 @@ import Link from "next/link"
 import SearchAndFilter from "./components/SearchAndFilter"
 import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
+import HeaderLogo from "../components/HeaderLogo"
 import { getProductTypes } from '@/lib/product-types'
 
 const ITEMS_PER_PAGE = 12
@@ -137,14 +138,10 @@ export default async function ProductsPage({
 
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-8">
-          <Link
-            href="/"
-            className="text-[#e26139] hover:text-[#d4532e] transition-colors inline-flex items-center gap-2"
-          >
-            ← Back to Home
-          </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Header Bar - Clickable logo in center */}
+        <div className="flex items-center justify-center py-3 px-4 bg-[#240006] rounded-lg border border-[#463737] mb-8 shadow-sm">
+          <HeaderLogo />
         </div>
 
         <h1 className="text-3xl font-bold mb-8">
