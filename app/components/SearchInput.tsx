@@ -1,4 +1,4 @@
-﻿"use client"
+﻿'use client'
 
 interface SearchInputProps {
   searchTerm: string
@@ -31,7 +31,7 @@ export default function SearchInput({
       </button>
       <button
         type="submit"
-        className="bg-[#e26139] text-white px-6 py-2 rounded-lg hover:bg-[#d4532e] transition-colors"
+        className="bg-[#3b82f6] text-white px-6 py-2 rounded-lg hover:bg-[#2563eb] transition-colors"
       >
         Search
       </button>

@@ -103,6 +103,7 @@ export default function SearchAndFilter({
   const sulfateFree = searchParams.get('sulfateFree') === 'true'
   const siliconeFree = searchParams.get('siliconeFree') === 'true'
   const hasSpecialFilters = fragranceFree || sulfateFree || siliconeFree
+  const hasFilterButtons = selectedTypes.length > 0 || hasSpecialFilters
 
   return (
     <div className="space-y-6">
@@ -131,7 +132,7 @@ export default function SearchAndFilter({
               onClick={() => toggleType(type)}
               className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 selectedTypes.includes(type)
-                  ? 'bg-[#e26139] text-white border-[#e26139] shadow-md'
+                  ? 'bg-[#3b82f6] text-white border-[#3b82f6] shadow-md'
                   : 'bg-[#463737] text-[#FDEDD6]/90 border border-[#5a4848] hover:bg-[#5a4848] hover:border-[#7a6868]'
               }`}
             >
@@ -146,26 +147,21 @@ export default function SearchAndFilter({
         <SpecialFilters counts={specialFilterCounts} unit={unit} />
       </div>
 
-      {/* Active Filters Display */}
-      {(query || selectedTypes.length > 0 || hasSpecialFilters) && (
+      {/* Active Filters Display - ONLY show when filter buttons are active */}
+      {hasFilterButtons && (
         <div className="bg-[#463737] rounded-xl p-4 border border-[#5a4848]">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-medium text-[#FDEDD6]/90">Active Filters</h3>
             <button
               type="button"
               onClick={handleClearAll}
-              className="text-sm text-[#e26139] hover:text-[#d4532e] font-medium transition-colors"
+              className="text-sm text-[#3b82f6] hover:text-[#2563eb] font-medium transition-colors"
             >
               Clear all
             </button>
           </div>
           
           <div className="flex flex-wrap gap-2 text-sm">
-            {query && (
-              <span className="bg-[#5a4848] text-[#FDEDD6] px-3 py-1.5 rounded-md border border-[#7a6868]">
-                Search: "{query}"
-              </span>
-            )}
             {selectedTypes.map((type) => (
               <span key={type} className="bg-[#5a4848] text-[#FDEDD6] px-3 py-1.5 rounded-md border border-[#7a6868]">
                 {type}
