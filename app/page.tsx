@@ -1,4 +1,5 @@
 ﻿import Logo from "./components/Logo"
+
 import HomeForm from "./components/HomeForm"
 import ButtonGroup from "./components/ButtonGroup"
 import PrivacyPolicyButton from "./components/PrivacyPolicyButton"
@@ -39,3 +40,5 @@ export default async function Home() {
     </div>
   )
 }
+
+
