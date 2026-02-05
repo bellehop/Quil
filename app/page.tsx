@@ -1,4 +1,4 @@
-import Logo from "./components/Logo"
+﻿import Logo from "./components/Logo"
 import HomeForm from "./components/HomeForm"
 import ButtonGroup from "./components/ButtonGroup"
 import PrivacyPolicyButton from "./components/PrivacyPolicyButton"
@@ -11,17 +11,14 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        {/* Header with Logo */}
-        <div className="text-center mb-12">
+      <div className="max-w-7xl mx-auto px-4 py-16">
+        {/* Header with Logo - Adjusted spacing */}
+        <div className="text-center mb-20 pt-12">
           <Logo />
-          <p className="mt-4 text-lg text-[#FDEDD6]/80">
-            Search and browse hair care products with detailed specifications
-          </p>
         </div>
 
-        {/* HomeForm (combines search and filter) */}
-        <div className="mb-12">
+        {/* HomeForm (combines search and filter) - More top margin */}
+        <div className="mt-16 mb-12">
           <HomeForm productTypes={productTypes} />
         </div>
 

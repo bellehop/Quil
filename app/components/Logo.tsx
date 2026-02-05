@@ -2,12 +2,12 @@
 
 export default function Logo() {
   return (
-    <div className="flex justify-center p-8">
+    <div className="flex justify-center">
       <Image
         src="https://i.ibb.co/W4R6cGXy/Logo-3-1.png"
         alt="Quillabel Logo"
-        width={400}
-        height={100}
+        width={800}
+        height={200}
         priority
         className="object-contain"
         unoptimized
