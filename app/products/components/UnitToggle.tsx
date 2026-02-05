@@ -14,28 +14,34 @@ export default function UnitToggle({ currentUnit }: UnitToggleProps) {
   const toggleUnit = () => {
     const params = new URLSearchParams(searchParams.toString())
     const newUnit = currentUnit === 'metric' ? 'imperial' : 'metric'
-    
+
     params.set('unit', newUnit)
-    
+
     router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }
 
   return (
-    <div className="flex items-center justify-between p-3 bg-[#5a4848] rounded-lg">
-      <span className="text-sm font-medium text-[#FDEDD6]">Display Units:</span>
+    <div className="flex items-center gap-2">
+      <span className="text-sm text-[#FDEDD6]/70">Units:</span>
       <button
         onClick={toggleUnit}
-        className="flex items-center gap-2 px-3 py-1.5 bg-[#463737] hover:bg-[#5a4848] rounded-md transition-colors"
+        className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+          currentUnit === 'metric'
+            ? 'bg-[#e26139] text-white'
+            : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+        }`}
       >
-        <span className={`text-sm font-medium ${currentUnit === 'metric' ? 'text-[#FDEDD6]' : 'text-[#FDEDD6]/50'}`}>
-          Metric
-        </span>
-        <div className="relative w-10 h-5">
-          <div className={`absolute top-0 w-5 h-5 rounded-full bg-[#e26139] transition-transform ${currentUnit === 'imperial' ? 'translate-x-5' : 'translate-x-0'}`} />
-        </div>
-        <span className={`text-sm font-medium ${currentUnit === 'imperial' ? 'text-[#FDEDD6]' : 'text-[#FDEDD6]/50'}`}>
-          Imperial
-        </span>
+        Metric
+      </button>
+      <button
+        onClick={toggleUnit}
+        className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+          currentUnit === 'imperial'
+            ? 'bg-[#e26139] text-white'
+            : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+        }`}
+      >
+        Imperial
       </button>
     </div>
   )
