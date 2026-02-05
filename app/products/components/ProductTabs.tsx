@@ -65,8 +65,8 @@ export default function ProductTabs({
             onClick={() => setActiveTab(tab.id as any)}
             className={`flex-1 py-4 text-center font-medium transition-colors ${
               finalActiveTab === tab.id
-                ? 'text-[#FDEDD6] bg-[#463737]'
-                : 'text-[#FDEDD6]/70 hover:text-[#FDEDD6] hover:bg-[#463737]/50'
+                ? 'text-[#FDEDD6] bg-[#B0B7C3]' // Slightly darker: #B0B7C3 (between gray-300 and gray-400)
+                : 'text-[#FDEDD6] bg-[#463737] hover:bg-[#5a4848]'
             }`}
           >
             {tab.label}
