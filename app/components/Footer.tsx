@@ -5,8 +5,8 @@ export default function Footer() {
     <footer className="bg-[#271d1d] border-t border-[#463737] py-8 mt-12 text-[#FDEDD6]/60 text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <div className="text-center md:text-left">
-          <p className="mb-1">© {new Date().getFullYear()} Quillabel.</p>
-          <p className="text-xs">All product names, logos, and brands are property of their respective owners.</p>
+          <p className="mb-1">© {new Date().getFullYear()} Quillabel. All rights reserved.</p>
+          <p className="text-xs">Product names, logos, and brands are trademarks of their respective owners.</p>
         </div>
         
         <div className="flex gap-6">

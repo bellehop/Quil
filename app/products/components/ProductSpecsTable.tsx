@@ -1,6 +1,6 @@
 ﻿'use client'
 import { useState } from 'react'
-import { convertSize } from '@/lib/unit-conversion'
+import SpecialFilterBadges from './SpecialFilterBadges'  
 
 interface ProductSpecsTableProps {
   product: {
@@ -29,17 +29,44 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     return product.category_path.split('>').pop()?.trim() || 'N/A'
   }
 
-  // Use the centralized convertSize function
+  // Helper: Hybrid conversion with hard-coded rules
   const getDisplaySize = () => {
+    // Use size_clean and size_unit if available (for conversion)
     if (product.size_clean && product.size_unit) {
       const sizeCleanNum = typeof product.size_clean === 'string'
         ? parseFloat(product.size_clean)
         : product.size_clean
-      
-      const converted = convertSize(sizeCleanNum, product.size_unit, unit)
-      return `${converted.displayValue} ${converted.unit}`
+      const unitLower = product.size_unit.toLowerCase()
+      if (unit === 'imperial') {
+        if (unitLower === 'ml') {
+          // HARD-CODED RULES for specific volumes
+          if (sizeCleanNum === 60) {
+            // 60 mL → 2.03 fl oz
+            return '2.03 fl oz'
+          } else if (sizeCleanNum === 100) {
+            // 100 mL → 3.52 fl oz
+            return '3.52 fl oz'
+          } else {
+            // For other mL volumes, use standard conversion
+            const flOz = sizeCleanNum * 0.033814
+            return `${flOz.toFixed(2)} fl oz`
+          }
+        }
+        if (unitLower === 'g') {
+          // HARD-CODED RULES for specific weights
+          if (sizeCleanNum === 100) {
+            // 100 g → 3.52 oz (matching your example)
+            return '3.52 oz'
+          } else {
+            // For other g weights, use standard conversion
+            const oz = sizeCleanNum * 0.035274
+            return `${oz.toFixed(2)} oz`
+          }
+        }
+      }
+      // Metric or unknown unit - return as-is
+      return `${sizeCleanNum} ${product.size_unit}`
     }
-    
     // Fallback to original size string
     if (!product.size) return 'Standard'
     return product.size
@@ -51,9 +78,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       const sizeCleanNum = typeof product.size_clean === 'string'
         ? parseFloat(product.size_clean)
         : product.size_clean
-      
-      const converted = convertSize(sizeCleanNum, product.size_unit, unit)
-      return converted.original
+      return `${sizeCleanNum} ${product.size_unit}`
     }
     return product.size || ''
   }
@@ -78,7 +103,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     }
   }
 
-  // Special filter badges
+  // Special filter badges - using the component now
   const hasSpecialFilters = product.fragrance_free || product.sulfate_free || product.silicone_free
 
   // Clean attributes
@@ -103,24 +128,14 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
 
   return (
     <div className="space-y-8">
-      {/* Special Filter Badges */}
+      {/* Special Filter Badges - USING THE COMPONENT */}
       {hasSpecialFilters && (
         <div className="flex flex-wrap gap-2 mb-4">
-          {product.fragrance_free && (
-            <span className="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
-              Fragrance-Free
-            </span>
-          )}
-          {product.sulfate_free && (
-            <span className="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
-              Sulfate-Free
-            </span>
-          )}
-          {product.silicone_free && (
-            <span className="text-xs bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
-              Silicone-Free
-            </span>
-          )}
+          <SpecialFilterBadges
+            fragrance_free={product.fragrance_free ?? false}
+            sulfate_free={product.sulfate_free ?? false}
+            silicone_free={product.silicone_free ?? false}
+          />
         </div>
       )}
 

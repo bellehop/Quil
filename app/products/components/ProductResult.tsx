@@ -1,4 +1,5 @@
-﻿import Link from "next/link"
+import Link from "next/link"
+import SpecialFilterBadges from './SpecialFilterBadges'
 
 interface ProductResultProps {
   product: {
@@ -83,24 +84,13 @@ export default function ProductResult({
           {product.title}
         </h2>
 
-        {/* Display badges for special filters */}
-        <div className="flex flex-wrap gap-1 mb-3">
-          {product.fragrance_free && (
-            <span className="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
-              Fragrance-Free
-            </span>
-          )}
-          {product.sulfate_free && (
-            <span className="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
-              Sulfate-Free
-            </span>
-          )}
-          {product.silicone_free && (
-            <span className="text-xs bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
-              Silicone-Free
-            </span>
-          )}
-        </div>
+        {/* Display badges for special filters - USING THE NEW COMPONENT */}
+        <SpecialFilterBadges
+          fragrance_free={product.fragrance_free}
+          sulfate_free={product.sulfate_free}
+          silicone_free={product.silicone_free}
+          className="mb-3"
+        />
 
         {product.product_types && product.product_types.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">

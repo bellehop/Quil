@@ -32,6 +32,36 @@
               </p>
             </section>
 
+            {/* NEW SECTION: ADDED HERE */}
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">Prohibited Uses</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">
+                You agree not to:
+              </p>
+              <ul className="list-disc pl-5 mt-2 space-y-2 text-[#FDEDD6]/90">
+                <li>Scrape, crawl, or use automated means to extract data from Quillable</li>
+                <li>Use our data to create a competing product or service</li>
+                <li>Reverse engineer, decompile, or disassemble any part of our service</li>
+                <li>Bypass any technical measures or rate limits we implement</li>
+                <li>Use our service to generate training data for AI models</li>
+              </ul>
+              <p className="mt-3 text-[#FDEDD6]/90 leading-relaxed">
+                Violations may result in termination of access and legal action.
+              </p>
+            </section>
+
+            {/* NEW SECTION: ADDED HERE */}
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">Intellectual Property</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">
+                The Quillable database, product information, and website design are proprietary.
+                You may not copy, reproduce, or create derivative works without permission.
+              </p>
+              <p className="mt-2 text-[#FDEDD6]/90 leading-relaxed">
+                Product names, logos, and brands displayed are trademarks of their respective owners.
+              </p>
+            </section>
+
             <section>
               <h2 className="text-2xl font-semibold mb-3">Limitation of Liability</h2>
               <p className="text-[#FDEDD6]/90 leading-relaxed">
