@@ -40,6 +40,23 @@ export default function SizeSelector({
     return null
   }
 
+  const hasMultipleVariants = availableSizes.length > 1
+
+  // For single variant: Just show unit toggle in a clean card
+  if (!hasMultipleVariants) {
+    return (
+      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+        <div className="flex justify-between items-center">
+          <div className="text-lg font-medium text-[#FDEDD6]">
+            Unit System
+          </div>
+          <UnitToggle currentUnit={unit} />
+        </div>
+      </div>
+    )
+  }
+
+  // For multiple variants: Show full selector
   const handleSizeChange = (specId: string) => {
     const params = new URLSearchParams()
     params.set('specId', specId)
@@ -63,12 +80,10 @@ export default function SizeSelector({
       {/* Header with Unit Toggle */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <h3 className="text-xl font-semibold text-[#FDEDD6]">Select Variant</h3>
-        
-        {/* Use the existing UnitToggle component */}
         <UnitToggle currentUnit={unit} />
       </div>
 
-      {/* Size Buttons - Flexible flexbox layout */}
+      {/* Size Buttons */}
       <div className="flex flex-wrap gap-2">
         {availableSizes.map((size) => {
           const converted = convertSize(size.size_clean, size.size_unit, unit)
