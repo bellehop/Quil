@@ -20,17 +20,38 @@ export default function SpecialFilterBadges({
   return (
     <div className={`flex flex-wrap gap-1 mb-3 ${className}`}>
       {fragrance_free && (
-        <span className="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded border border-green-800">
+        <span 
+          className="text-xs px-2 py-1 rounded border"
+          style={{ 
+            backgroundColor: '#A5CE8C',
+            borderColor: '#8ab575',
+            color: '#FFFFFF'
+          }}
+        >
           Fragrance-Free
         </span>
       )}
       {sulfate_free && (
-        <span className="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded border border-blue-800">
+        <span 
+          className="text-xs px-2 py-1 rounded border"
+          style={{ 
+            backgroundColor: '#A492F1',
+            borderColor: '#8a7bd0',
+            color: '#FFFFFF'
+          }}
+        >
           Sulfate-Free
         </span>
       )}
       {silicone_free && (
-        <span className="text-xs bg-purple-900/30 text-purple-300 px-2 py-1 rounded border border-purple-800">
+        <span 
+          className="text-xs px-2 py-1 rounded border"
+          style={{ 
+            backgroundColor: '#FE7271',
+            borderColor: '#d46262',
+            color: '#FFFFFF'
+          }}
+        >
           Silicone-Free
         </span>
       )}
