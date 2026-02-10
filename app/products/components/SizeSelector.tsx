@@ -56,7 +56,7 @@ export default function SizeSelector({
     )
   }
 
-  // For multiple variants: Show full selector
+  // For multiple variants: Show BOTH Unit System AND Select Variant
   const handleSizeChange = (specId: string) => {
     const params = new URLSearchParams()
     params.set('specId', specId)
@@ -77,40 +77,49 @@ export default function SizeSelector({
 
   return (
     <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
-      {/* Header with Unit Toggle */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <h3 className="text-xl font-semibold text-[#FDEDD6]">Select Variant</h3>
+      {/* ========== UNIT SYSTEM ROW (ALWAYS SHOWN) ========== */}
+      <div className="flex justify-between items-center mb-8 pb-6 border-b border-[#463737]">
+        <div className="text-lg font-medium text-[#FDEDD6]">
+          Unit System
+        </div>
         <UnitToggle currentUnit={unit} />
       </div>
 
-      {/* Size Buttons */}
-      <div className="flex flex-wrap gap-2">
-        {availableSizes.map((size) => {
-          const converted = convertSize(size.size_clean, size.size_unit, unit)
-          const isActive = size.spec_id === currentSpecId
+      {/* ========== SELECT VARIANT SECTION ========== */}
+      <div>
+        <h3 className="text-xl font-semibold text-[#FDEDD6] mb-6">
+          Select Variant
+        </h3>
 
-          return (
-            <button
-              key={size.spec_id}
-              onClick={() => handleSizeChange(size.spec_id)}
-              className={`min-w-[100px] flex-1 p-4 rounded-lg transition-all duration-200 flex flex-col items-center justify-center ${
-                isActive
-                  ? 'bg-[#e26139] text-white shadow-lg border border-[#e26139]'
-                  : 'bg-[#463737] text-[#FDEDD6] border border-[#5a4848] hover:bg-[#5a4848] hover:border-[#7a6868]'
-              }`}
-            >
-              <div className="font-medium text-base text-center break-words leading-tight">
-                {converted.displayValue} {converted.unit}
-              </div>
-              
-              {unit !== 'metric' && (
-                <div className="text-xs opacity-60 mt-1 text-center break-words leading-tight">
-                  {converted.original}
+        {/* Size Buttons */}
+        <div className="flex flex-wrap gap-2">
+          {availableSizes.map((size) => {
+            const converted = convertSize(size.size_clean, size.size_unit, unit)
+            const isActive = size.spec_id === currentSpecId
+
+            return (
+              <button
+                key={size.spec_id}
+                onClick={() => handleSizeChange(size.spec_id)}
+                className={`min-w-[100px] flex-1 p-4 rounded-lg transition-all duration-200 flex flex-col items-center justify-center ${
+                  isActive
+                    ? 'bg-[#e26139] text-white shadow-lg border border-[#e26139]'
+                    : 'bg-[#463737] text-[#FDEDD6] border border-[#5a4848] hover:bg-[#5a4848] hover:border-[#7a6868]'
+                }`}
+              >
+                <div className="font-medium text-base text-center break-words leading-tight">
+                  {converted.displayValue} {converted.unit}
                 </div>
-              )}
-            </button>
-          )
-        })}
+                
+                {unit !== 'metric' && (
+                  <div className="text-xs opacity-60 mt-1 text-center break-words leading-tight">
+                    {converted.original}
+                  </div>
+                )}
+              </button>
+            )
+          })}
+        </div>
       </div>
     </div>
   )

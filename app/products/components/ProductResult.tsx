@@ -18,6 +18,7 @@ interface ProductResultProps {
   sulfateFree: boolean
   siliconeFree: boolean
   unit: 'metric' | 'imperial'
+  page: number  // <-- ADD THIS
 }
 
 export default function ProductResult({
@@ -27,7 +28,8 @@ export default function ProductResult({
   fragranceFree,
   sulfateFree,
   siliconeFree,
-  unit
+  unit,
+  page  // <-- ADD THIS
 }: ProductResultProps) {
   // Build query string to preserve filters
   const queryParts: string[] = []
@@ -54,6 +56,11 @@ export default function ProductResult({
 
   // Add unit parameter
   if (unit === 'imperial') queryParts.push('unit=imperial')
+
+  // ADD THIS: Preserve the page parameter (only if not page 1)
+  if (page && page > 1) {
+    queryParts.push(`page=${page}`)
+  }
 
   const queryString = queryParts.join('&')
   const href = `/products/${product.id}${queryString ? `?${queryString}` : ''}`

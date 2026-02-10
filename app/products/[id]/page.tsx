@@ -20,15 +20,17 @@ export default async function ProductDetail({
     sulfateFree?: string;
     siliconeFree?: string;
     unit?: 'metric' | 'imperial';
+    page?: string; // <-- ADD THIS
   }>
 }) {
   const { id } = await params
-  const { specId, q, type, fragranceFree, sulfateFree, siliconeFree, unit } = await searchParams
+  const { specId, q, type, fragranceFree, sulfateFree, siliconeFree, unit, page } = await searchParams // <-- ADD page HERE
   const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
   const fragranceFreeBool = fragranceFree === 'true'
   const sulfateFreeBool = sulfateFree === 'true'
   const siliconeFreeBool = siliconeFree === 'true'
   const unitSystem = unit === 'imperial' ? 'imperial' : 'metric'
+  const currentPage = page || '1' // <-- ADD THIS
   
   let finalSpecId = specId
   
@@ -127,7 +129,8 @@ export default async function ProductDetail({
       hasIndexes: true,
       queryMode: 'parallel',
       viewsFixed: true,
-      cacheEnabled: true
+      cacheEnabled: true,
+      currentPage: currentPage // <-- ADD THIS TO DEBUG LOG
     })
     
     return (
@@ -141,6 +144,7 @@ export default async function ProductDetail({
               sulfateFree={sulfateFreeBool}
               siliconeFree={siliconeFreeBool}
               unit={unitSystem}
+              page={currentPage} // <-- ADD THIS
             />
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">

@@ -7,7 +7,8 @@ interface BackButtonProps {
   fragranceFree?: boolean
   sulfateFree?: boolean
   siliconeFree?: boolean
-  unit?: 'metric' | 'imperial'  // NEW: Add unit prop
+  unit?: 'metric' | 'imperial'
+  page?: string | number  // <-- ADD THIS
 }
 
 export default function BackButton({
@@ -16,7 +17,8 @@ export default function BackButton({
   fragranceFree,
   sulfateFree,
   siliconeFree,
-  unit
+  unit,
+  page  // <-- ADD THIS
 }: BackButtonProps) {
   const router = useRouter()
 
@@ -35,8 +37,13 @@ export default function BackButton({
     if (sulfateFree) params.set('sulfateFree', 'true')
     if (siliconeFree) params.set('siliconeFree', 'true')
     
-    // NEW: Add unit parameter
+    // Add unit parameter
     if (unit && unit === 'imperial') params.set('unit', 'imperial')
+    
+    // ADD THIS: Preserve the page parameter
+    if (page && page !== 1 && page !== '1') {
+      params.set('page', page.toString())
+    }
 
     const queryString = params.toString()
     const destination = queryString ? `/products?${queryString}` : '/products'
