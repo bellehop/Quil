@@ -1,4 +1,4 @@
-﻿import { supabase } from "@/lib/supabase"
+import { supabase } from "@/lib/supabase"
 import SearchAndFilter from "./components/SearchAndFilter"
 import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
@@ -235,9 +235,7 @@ export default async function ProductsPage({
           )}
         </div>
       </div>
-    )
-
-  } catch (error) {
+    )  } catch (error) {
     // Log the error for debugging
     console.error('Product listing failed:', error)
     
@@ -252,15 +250,13 @@ export default async function ProductsPage({
             <p className="text-sm text-[#FDEDD6]/60 mb-6">
               Error: {error instanceof Error ? error.message : 'Unknown error'}
             </p>
-            <button 
-              onClick={() => window.location.reload()}
-              className="bg-[#FB8547] text-white px-6 py-2 rounded-lg hover:bg-[#E67640]"
-            >
-              Retry
-            </button>
+            <p className="text-sm text-[#FDEDD6]/40">
+              Refresh the page when your connection is restored.
+            </p>
           </div>
         </div>
       </div>
     )
   }
 }
+
