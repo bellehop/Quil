@@ -20,11 +20,10 @@ export default function HeaderBar({
 
   return (
     <nav className="w-full bg-[#240006] border-b border-[#463737] shadow-sm">
-      {/* FULL BLEED - No max-w, no horizontal padding */}
       <div className="h-16 flex items-center justify-center">
         {showLogo && (
           <Link href="/" className="block">
-            <div className={`${config.container} flex items-center justify-center overflow-hidden relative`}>
+            <div className={`\${config.container} flex items-center justify-center overflow-hidden relative bg-[#240006]`}>
               <HeaderLogo />
             </div>
           </Link>
@@ -32,4 +31,4 @@ export default function HeaderBar({
       </div>
     </nav>
   )
-}
+  }

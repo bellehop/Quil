@@ -1,5 +1,6 @@
 ﻿import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
+import Script from "next/script"  // <-- ADD THIS IMPORT
 import "./globals.css"
 import Footer from "./components/Footer"
 
@@ -33,6 +34,12 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
       </head>
       <body className={`${inter.className} h-full bg-[#271d1d] text-[#FDEDD6]`}>
+        {/* GoatCounter Analytics - Privacy focused, no cookies */}
+        <Script
+          src="https://gc.zgo.at/count.js"
+          data-goatcounter="https://quillabel.goatcounter.com/count"
+          strategy="afterInteractive"
+        />
         <div className="min-h-screen pb-safe">
           {children}
           <Footer />
