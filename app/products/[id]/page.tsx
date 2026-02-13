@@ -7,6 +7,18 @@ import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
 import ProductUpdateBanner from "../../components/ProductUpdateBanner"
 
+// Define the shape of the data returned by the RPC
+type WhiteLabelAlternative = {
+  product_id: string
+  title: string
+  brand_name: string
+  display_image_url?: string
+  spec_id?: string
+  size?: string
+  size_clean?: number
+  size_unit?: string
+}
+
 // Helper to determine primary spec (e.g., smallest size)
 function getPrimarySpecId(specs: any[]): string | null {
   if (!specs.length) return null
@@ -135,10 +147,10 @@ export default async function ProductDetail({
     const ingredients = ingredientsResult.data || []
     const sizeAlternatives = sizeAlternativesResult.data || []
 
-    // Process RPC result
+    // Process RPC result – now properly typed
     let whiteLabelAlternatives: any[] = []
     if (rpcResult && rpcResult.data && !rpcResult.error) {
-      const mapped = rpcResult.data.map(item => ({
+      const mapped = (rpcResult.data as WhiteLabelAlternative[]).map(item => ({
         id: item.product_id,
         title: item.title,
         brand_name: item.brand_name,
