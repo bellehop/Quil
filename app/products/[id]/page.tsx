@@ -137,8 +137,10 @@ export default async function ProductDetail({
           return await supabase.rpc('get_white_label_alternatives', {
             current_product_id: id
           })
-        } catch (error) {
-          console.error("RPC call failed (non-critical):", error.message)
+        } catch (err) {
+          // Safely convert unknown error to Error instance
+          const error = err instanceof Error ? err : new Error(String(err))
+          console.error("RPC call failed (non-critical):", error)
           return { data: null, error }
         }
       })()
@@ -254,7 +256,9 @@ export default async function ProductDetail({
         </div>
       </div>
     )
-  } catch (error) {
+  } catch (err) {
+    // Safely handle unknown error
+    const error = err instanceof Error ? err : new Error(String(err))
     console.error("Error fetching product data:", error)
     // Fallback error UI
     return (
