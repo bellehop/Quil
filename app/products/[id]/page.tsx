@@ -227,7 +227,6 @@ export default async function ProductDetail({
                   productId={id}
                   currentSpecId={activeSpec.spec_id}
                   availableSizes={activeSpec.available_sizes}
-                  brandName={activeSpec.brand_name}
                   q={q}
                   type={typeArray}
                   fragranceFree={fragranceFreeBool}
