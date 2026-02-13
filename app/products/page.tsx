@@ -13,9 +13,8 @@ const splitSearchKeywords = (searchTerm: string): string[] => {
   return searchTerm.trim().split(/\s+/).filter(k => k.length > 0)
 }
 
-// TEMPORARY: Disable cache to prevent poisoning
-// Change back to: export const revalidate = 3600 after testing
-export const dynamic = 'force-dynamic'
+// Cache for 5 minutes (300 seconds) - safer than 1 hour
+export const revalidate = 300
 
 export default async function ProductsPage({
   searchParams
@@ -151,8 +150,8 @@ export default async function ProductsPage({
     const endTime = Date.now()
     const queryTime = endTime - startTime
     
-    console.log('Products Listing (Fixed):', {
-      loadTime: `Query took ${queryTime}ms (safe logging)`,
+    console.log('Products Listing (Production):', {
+      loadTime: `Query took ${queryTime}ms (5min cache)`,
       totalProducts: count,
       currentPage: page,
       totalPages: totalPages
@@ -235,7 +234,8 @@ export default async function ProductsPage({
           )}
         </div>
       </div>
-    )  } catch (error) {
+    )
+  } catch (error) {
     // Log the error for debugging
     console.error('Product listing failed:', error)
     
@@ -259,4 +259,3 @@ export default async function ProductsPage({
     )
   }
 }
-
