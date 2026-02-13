@@ -1,4 +1,4 @@
-﻿export const revalidate = 3600 // Cache for 1 hour
+export const revalidate = 300 // 5 minutes // Cache for 1 hour
 
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
@@ -207,3 +207,4 @@ export default async function ProductDetail({
     notFound()
   }
 }
+
