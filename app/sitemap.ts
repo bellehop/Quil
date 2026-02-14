@@ -15,15 +15,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 1.0 },
-    { url: ${baseUrl}/products, lastModified: new Date().toISOString(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: ${baseUrl}/privacy-policy, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: ${baseUrl}/terms-of-service, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: ${baseUrl}/affiliate-disclosure, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/products`, lastModified: new Date().toISOString(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/privacy-policy`, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/terms-of-service`, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/affiliate-disclosure`, lastModified: new Date().toISOString(), changeFrequency: 'monthly', priority: 0.5 },
   ];
 
   const productUrls: MetadataRoute.Sitemap =
     products?.map((product) => ({
-      url: ${baseUrl}/products/,
+      url: `${baseUrl}/products/${product.product_id}`,
       lastModified: product.updated_at || new Date().toISOString(),
       changeFrequency: 'weekly',
       priority: 0.8,
