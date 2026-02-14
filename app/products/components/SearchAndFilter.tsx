@@ -144,7 +144,7 @@ export default function SearchAndFilter({
 
       {/* Special Filters Component */}
       <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
-        <SpecialFilters counts={specialFilterCounts} unit={unit} />
+        <SpecialFilters counts={specialFilterCounts} />
       </div>
 
       {/* Active Filters Display - ONLY show when filter buttons are active */}
