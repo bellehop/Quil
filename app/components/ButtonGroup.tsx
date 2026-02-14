@@ -9,10 +9,10 @@ export default function ButtonGroup() {
   }
 
   return (
-    <div className="text-center mt-8">
+    <div className="text-center">
       <button
         onClick={handleBrowseProducts}
-        className="bg-[#e26139] hover:bg-[#d4532e] text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+        className="bg-[#e26139] hover:bg-[#d4532e] text-white font-semibold py-4 px-8 rounded-lg text-xl transition-colors"
       >
         Browse Products
       </button>

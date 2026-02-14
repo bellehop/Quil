@@ -1,8 +1,6 @@
 ﻿import Logo from "./components/Logo"
-
 import HomeForm from "./components/HomeForm"
 import ButtonGroup from "./components/ButtonGroup"
-import PrivacyPolicyButton from "./components/PrivacyPolicyButton"
 import { getProductTypes } from '@/lib/product-types'
 
 export default async function Home() {
@@ -23,23 +21,16 @@ export default async function Home() {
         <div className="h-[30px] w-full"></div>
 
         {/* HomeForm Section - Forced to start with 0 margin */}
-        <div className="mt-0 mb-12">
+        <div className="mt-0 mb-20">
           <HomeForm productTypes={productTypes} />
         </div>
 
         {/* Browse Options */}
-        <div className="mb-12">
+        <div className="mb-20">
           <ButtonGroup />
         </div>
 
-        {/* Privacy Policy */}
-        <div className="text-center">
-          <PrivacyPolicyButton />
-        </div>
       </div>
     </div>
   )
 }
-
-
-
