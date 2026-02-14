@@ -15,6 +15,7 @@ interface SizeSelectorProps {
   productId: string
   currentSpecId: string
   availableSizes: Size[]
+  brandName?: string   // <-- added to match usage in parent
   q?: string
   type?: string[]
   fragranceFree?: boolean
@@ -27,6 +28,7 @@ export default function SizeSelector({
   productId,
   currentSpecId,
   availableSizes,
+  brandName,           // <-- destructured (optional, can be used later)
   q,
   type,
   fragranceFree,

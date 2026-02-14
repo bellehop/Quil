@@ -6,6 +6,7 @@ import BackButton from "./components/BackButton"
 import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
 import ProductUpdateBanner from "../../components/ProductUpdateBanner"
+import ProductSchema from "../../components/ProductSchema"  // <-- added
 
 // Define the shape of the data returned by the RPC
 type WhiteLabelAlternative = {
@@ -182,11 +183,13 @@ export default async function ProductDetail({
       currentPage
     })
 
-    // ---------- STEP 4: Render with banner ----------
+    // ---------- STEP 4: Render with banner and schema ----------
     return (
       <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
         {/* Realtime update banner */}
         <ProductUpdateBanner productId={id} productTitle={activeSpec.title} />
+        {/* Schema.org structured data for Google Lens */}
+        <ProductSchema product={activeSpec} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
           <div className="mb-8">
