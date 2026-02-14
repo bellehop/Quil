@@ -1,5 +1,6 @@
 ﻿'use client'
 import { useSearchParams, usePathname, useRouter } from 'next/navigation'
+
 // Define static Tailwind classes to avoid dynamic class generation issues
 const FILTER_STYLES = {
   fragranceFree: {
@@ -18,6 +19,7 @@ const FILTER_STYLES = {
     check: 'bg-purple-500 border-purple-500'
   }
 }
+
 interface SpecialFiltersProps {
   counts?: {
     fragranceFree: number
@@ -25,14 +27,17 @@ interface SpecialFiltersProps {
     siliconeFree: number
   }
 }
-export default function SpecialFilters({ counts, unit = "metric" }: SpecialFiltersProps) {
+
+export default function SpecialFilters({ counts }: SpecialFiltersProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
+
   // Read current state from URL
   const fragranceFree = searchParams.get('fragranceFree') === 'true'
   const sulfateFree = searchParams.get('sulfateFree') === 'true'
   const siliconeFree = searchParams.get('siliconeFree') === 'true'
+
   const toggleFilter = (filterName: 'fragranceFree' | 'sulfateFree' | 'siliconeFree') => {
     const params = new URLSearchParams(searchParams.toString())
     const currentValue = searchParams.get(filterName) === 'true'
@@ -45,6 +50,7 @@ export default function SpecialFilters({ counts, unit = "metric" }: SpecialFilte
     
     router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }
+
   return (
     <div className="mb-6">
       <label className="block text-sm font-medium text-[#FDEDD6] mb-3">
@@ -72,6 +78,7 @@ export default function SpecialFilters({ counts, unit = "metric" }: SpecialFilte
           <span className="text-sm font-medium">Fragrance-Free</span>
           {counts && <span className="text-xs opacity-70">({fragranceFree ? '✓' : counts.fragranceFree})</span>}
         </button>
+
         {/* Sulfate-Free */}
         <button
           type="button"
@@ -92,6 +99,7 @@ export default function SpecialFilters({ counts, unit = "metric" }: SpecialFilte
           <span className="text-sm font-medium">Sulfate-Free</span>
           {counts && <span className="text-xs opacity-70">({sulfateFree ? '✓' : counts.sulfateFree})</span>}
         </button>
+
         {/* Silicone-Free */}
         <button
           type="button"
@@ -116,4 +124,3 @@ export default function SpecialFilters({ counts, unit = "metric" }: SpecialFilte
     </div>
   )
 }
-
