@@ -81,7 +81,7 @@
   <url>
     <loc>https://quillabel.app/products/6f5e6944-00b3-4c51-965c-82084e4423de</loc>
     <image:image>
-      <image:loc>https://img.myshopline.com/image/store/1715320040275/750_900x.jpeg?w=750&h=750&q=80</image:loc>
+      <image:loc>https://img.myshopline.com/image/store/1715320040275/750_900x.jpeg?w=750&amp;h=750&amp;q=80</image:loc>
       <image:caption>Juelreou Polypeptide Keratin Dry Hair Restoring Cream</image:caption>
     </image:image>
   </url>
@@ -229,7 +229,7 @@
     <loc>https://quillabel.app/products/12bd0aa8-d4e9-4795-8db0-91f1ce8d7095</loc>
     <image:image>
       <image:loc>https://img.kwcdn.com/product/fancy/b7814ec7-4880-442c-a09f-2233dd62bd95.jpg?imageView2/2/w/800/q/70/format/webp</image:loc>
-      <image:caption>GZE Men's Curl Defining Cream</image:caption>
+      <image:caption>GZE Men&apos;s Curl Defining Cream</image:caption>
     </image:image>
   </url>
   <url>
@@ -600,14 +600,14 @@
     <loc>https://quillabel.app/products/530059d1-9607-4f02-986a-a9133756201b</loc>
     <image:image>
       <image:loc>https://ae01.alicdn.com/kf/S79b660871cd74d15b334c77be2157d08f.png</image:loc>
-      <image:caption>GZE Amino Acid & Olive Oil & Black Rice Shampoo Bar</image:caption>
+      <image:caption>GZE Amino Acid &amp; Olive Oil &amp; Black Rice Shampoo Bar</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://quillabel.app/products/52b8564e-fc22-4177-b70c-e62cabe58552</loc>
     <image:image>
       <image:loc>https://ae-pic-a1.aliexpress-media.com/kf/S570ee06bd5864d64926c41a451062d18k.png_960x960.png_.avif</image:loc>
-      <image:caption>GZE Chebe & Rice Water & PEPPERMINT Shampoo Bar</image:caption>
+      <image:caption>GZE Chebe &amp; Rice Water &amp; PEPPERMINT Shampoo Bar</image:caption>
     </image:image>
   </url>
   <url>
