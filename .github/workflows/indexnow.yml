@@ -1,0 +1,19 @@
+     name: IndexNow Daily Submission
+
+     on:
+       schedule:
+         - cron: '0 2 * * *'  # Daily at 2 AM UTC
+       workflow_dispatch:
+
+     jobs:
+       submit:
+         runs-on: ubuntu-latest
+         steps:
+           - name: Submit updated URLs to IndexNow
+             uses: bojieyang/indexnow-action@v2
+             with:
+               sitemap-location: 'https://quillabel.app/sitemap.xml'
+               key: ${{ secrets.INDEXNOW_KEY }}
+               since: 1
+               since-unit: day
+     
