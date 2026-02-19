@@ -1,0 +1,73 @@
+﻿import { getTranslations } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { generatePageMetadata } from '@/lib/metadata';
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  return generatePageMetadata({ locale, path: '/terms-of-service' });
+}
+
+export default async function TermsOfService({ params }: Props) {
+  const { locale } = await params; // not used, but keeps type consistency
+  const t = await getTranslations('TermsOfService');
+  const now = new Date();
+
+  return (
+    <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <div className="bg-[#463737] rounded-xl p-6 md:p-8">
+          <h1 className="text-3xl md:text-4xl font-bold mb-8">{t('title')}</h1>
+          
+          <div className="space-y-6">
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('acceptanceTitle')}</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('acceptanceText')}</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('serviceDescriptionTitle')}</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('serviceDescriptionText')}</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('affiliateDisclosureTitle')}</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('affiliateDisclosureText')}</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('prohibitedUsesTitle')}</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('prohibitedUsesIntro')}</p>
+              <ul className="list-disc pl-5 mt-2 space-y-2 text-[#FDEDD6]/90">
+                <li>{t('prohibitedUsesItem1')}</li>
+                <li>{t('prohibitedUsesItem2')}</li>
+                <li>{t('prohibitedUsesItem3')}</li>
+                <li>{t('prohibitedUsesItem4')}</li>
+                <li>{t('prohibitedUsesItem5')}</li>
+              </ul>
+              <p className="mt-3 text-[#FDEDD6]/90 leading-relaxed">{t('prohibitedUsesWarning')}</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('intellectualPropertyTitle')}</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('intellectualPropertyText1')}</p>
+              <p className="mt-2 text-[#FDEDD6]/90 leading-relaxed">{t('intellectualPropertyText2')}</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('liabilityTitle')}</h2>
+              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('liabilityText')}</p>
+            </section>
+
+            <div className="pt-6 border-t border-[#5a4848]">
+              <p className="text-sm text-[#FDEDD6]/70">
+                {t('lastUpdated', { date: now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) })}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

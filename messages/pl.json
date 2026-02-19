@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Wyszukaj, filtruj i porównaj różne produkty do pielęgnacji włosów.",
+    "searchPlaceholder": "Wyszukaj produkty...",
+    "tagline1": "Wyszukaj, filtruj i porównaj różne produkty do pielęgnacji włosów.",
+    "tagline2": "Przeglądaj szczegółowe specyfikacje, listy składników, opcje rozmiarów,",
+    "tagline3": "preferencje \"wolne od\" i więcej.",
+    "tagline4": "Zaawansowany indeks produktów dla skutecznego wyszukiwania."
+  },
+  "Product": {
+    "viewDetails": "Zobacz szczegóły",
+    "noImage": "Brak zdjęcia"
+  },
+  "Filters": {
+    "fragranceFree": "Bez zapachu",
+    "sulfateFree": "Bez siarczanów",
+    "siliconeFree": "Bez silikonów",
+    "specialFiltersLabel": "Filtry specjalne"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Wszelkie prawa zastrzeżone.",
+    "affiliateDisclosure": "Niektóre linki na tej stronie są linkami afiliacyjnymi.",
+    "learnMore": "Dowiedz się więcej",
+    "disclaimer": "Nazwy produktów, logo i marki są własnością ich właścicieli.",
+    "privacyPolicy": "Polityka prywatności",
+    "termsOfService": "Warunki użytkowania"
+  },
+  "ProductTypeFilter": {
+    "title": "Przeglądaj według typu produktu",
+    "noTypes": "Brak dostępnych typów produktów",
+    "selected": "Wybrane: {types}"
+  },
+  "Products": {
+    "title": "Produkty",
+    "titleWithFilter": "{filter} Produkty",
+    "titleWithSearch": "Produkty pasujące do \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} Produkty pasujące do \"{search}\"",
+    "productsFound": "(znaleziono {count} produktów)",
+    "noProducts": "Żadne produkty nie pasują do Twoich filtrów",
+    "noProductsDefault": "Nie znaleziono produktów",
+    "connectionError": "Błąd połączenia",
+    "connectionErrorMessage": "Nie można wczytać produktów. Sprawdź połączenie internetowe.",
+    "refreshHint": "Odśwież stronę po przywróceniu połączenia."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Maska do włosów",
+    "Hair Gel": "Żel do włosów",
+    "Hair Cream": "Krem do włosów",
+    "Hair Wax": "Wosk do włosów",
+    "Leave-In Conditioner": "Odżywka leave‑in",
+    "Heat Protectant": "Ochrona przed ciepłem",
+    "Dry Shampoo": "Suchy szampon",
+    "Mousse": "Pianka",
+    "Pomade": "Pomada",
+    "Hair Butter": "Masło do włosów",
+    "Hair Oil": "Olej do włosów",
+    "Shampoo": "Szampon",
+    "Edge Control Gel": "Żel do linii włosów",
+    "Hair Treatment": "Kuracja do włosów",
+    "Styling Spray": "Spray do stylizacji",
+    "Hair Conditioner": "Odżywka do włosów"
+  },
+  "ProductDetail": {
+    "unavailable": "Produkt niedostępny",
+    "unavailableMessage": "Ten produkt mógł zostać usunięty.",
+    "browseAll": "Przeglądaj wszystkie produkty",
+    "errorTitle": "Coś poszło nie tak",
+    "errorMessage": "Nie mogliśmy wczytać tego produktu. Spróbuj ponownie później.",
+    "backToProducts": "Powrót do produktów",
+    "noImage": "Brak dostępnego zdjęcia"
+  },
+  "Common": {
+    "search": "Szukaj",
+    "submit": "Wyślij",
+    "cancel": "Anuluj",
+    "reset": "Resetuj",
+    "loading": "Ładowanie...",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "back": "Wróć",
+    "close": "Zamknij",
+    "products": "Produkty",
+    "viewDetails": "Zobacz szczegóły",
+    "noImage": "Brak zdjęcia",
+    "error": "Coś poszło nie tak",
+    "productSearchPlaceholder": "Szukaj po nazwie produktu lub marce...",
+    "activeFilters": "Aktywne filtry",
+    "clearAll": "Wyczyść wszystko",
+    "browseProducts": "Przeglądaj produkty",
+    "na": "N/D",
+    "standard": "Standard",
+    "store": "Sklep"
+  },
+  "Pagination": {
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "pageInfo": "Strona {current} z {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Wybierz rozmiar",
+    "size": "Rozmiar",
+    "unit": "Jednostka",
+    "metric": "Metryczne",
+    "imperial": "Imperialne",
+    "unitSystem": "System jednostek",
+    "selectVariant": "Wybierz wariant"
+  },
+  "ProductTabs": {
+    "ingredients": "Składniki",
+    "alternatives": "Alternatywy",
+    "details": "Szczegóły",
+    "description": "Opis",
+    "similar": "Podobne produkty",
+    "noIngredients": "Brak składników wymienionych dla tego produktu.",
+    "similarIntro": "Podobne produkty od innych marek:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Dostępna aktualizacja",
+    "viewUpdate": "Zobacz aktualizację",
+    "updateMessage": "Nowa aktualizacja jest dostępna dla {productTitle}. Odśwież, aby zobaczyć najnowsze zmiany.",
+    "apply": "Zastosuj"
+  },
+  "BackButton": {
+    "back": "Powrót do wyników"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Filtruj według typu (automatyczne zastosowanie po kliknięciu)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Szczegóły produktu",
+    "type": "Typ",
+    "size": "Rozmiar",
+    "brand": "Marka",
+    "application": "Zastosowanie",
+    "seePackaging": "Zobacz opakowanie",
+    "whereToBuy": "Gdzie kupić",
+    "clickToVisit": "Kliknij, aby odwiedzić sklep",
+    "shopNow": "Kup teraz",
+    "showLess": "Pokaż mniej",
+    "showMore": "Pokaż jeszcze {count}...",
+    "affiliateNote1": "✓ To są bezpośrednie linki afiliacyjne, które wspierają naszą stronę przy zakupie.",
+    "affiliateNote2": "✓ Każdy link może mieć różnych sprzedawców, ceny lub opcje wysyłki."
+  },
+  "SimilarItemResult": {
+    "noImage": "Brak zdjęcia",
+    "brandLabel": "Marka:",
+    "viewDetails": "Zobacz szczegóły"
+  },
+  "UnitToggle": {
+    "units": "Jednostki",
+    "metric": "Metryczne",
+    "imperial": "Imperialne"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Szukaj na innych platformach",
+    "show": "Pokaż",
+    "hide": "Ukryj",
+    "platforms": "platformy",
+    "lazadaChooseCountry": "Lazada (Wybierz kraj)",
+    "searchTitle": "Szukaj \"{product}\" na {platform}",
+    "singapore": "Singapur",
+    "indonesia": "Indonezja",
+    "philippines": "Filipiny",
+    "vietnam": "Wietnam",
+    "thailand": "Tajlandia",
+    "malaysia": "Malezja"
+  },
+  "AffiliateDisclosure": {
+    "title": "Informacja o afiliacji",
+    "paragraph1": "Quillabel uczestniczy w różnych programach afiliacyjnych umożliwiających witrynom zarabianie poprzez reklamowanie i linkowanie do produktów. Otrzymujemy wynagrodzenie za kierowanie ruchu i transakcji do tych firm.",
+    "howItWorksTitle": "Jak to działa",
+    "howItWorksText": "Gdy klikniesz link afiliacyjny na tej stronie i dokonasz zakupu, możemy otrzymać niewielką prowizję — **bez dodatkowych kosztów dla Ciebie**. Pomaga to w utrzymaniu i rozwoju Quillabel.",
+    "transparencyTitle": "Przejrzystość",
+    "transparencyText": "Nasze rekomendacje opierają się na rzetelnych informacjach o produktach i badaniach użytkowników. Relacje afiliacyjne nie wpływają na produkty, które wymieniamy, ani na informacje, które dostarczamy. Wszystkie opinie wyrażone są nasze.",
+    "trademarkNoticeTitle": "Informacja o znakach towarowych",
+    "trademarkNoticeText": "Wszystkie nazwy produktów, logo i marki wymienione na tej stronie są własnością ich odpowiednich właścicieli. Wzmianka o nich nie oznacza poparcia ani powiązania.",
+    "compliance": "Niniejsze ujawnienie jest dokonywane zgodnie z 16 CFR, część 255 Federalnej Komisji Handlu (FTC): \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Polityka prywatności",
+    "lastUpdated": "Ostatnia aktualizacja: {date}",
+    "backToHome": "← Powrót do strony głównej",
+    "introductionTitle": "1. Wprowadzenie",
+    "introductionText": "Witamy w Quillabel. Twoja prywatność jest dla nas ważna. Niniejsza polityka wyjaśnia, jakie informacje gromadzimy, jak ich używamy i jakie masz prawa. Korzystając z naszej strony, wyrażasz zgodę na opisane tutaj praktyki.",
+    "collectTitle": "2. Jakie informacje zbieramy",
+    "collectLead": "Zbieramy minimalne informacje potrzebne do działania i ulepszania naszej strony:",
+    "collectItem1": "**Zanonimizowane dane użycia** – takie jak odsłony stron, typ przeglądarki i rozmiar ekranu – pomagają nam zrozumieć, jak użytkownicy wchodzą w interakcję z naszą stroną. Te dane nie pozwalają na identyfikację Ciebie.",
+    "collectItem2": "**Brak cookies, brak identyfikatorów osobistych, brak przechowywania IP.** Nie używamy technologii śledzących, które zapisują informacje na Twoim urządzeniu.",
+    "collectNote": "Nie zbieramy **imion**, adresów e‑mail, adresów pocztowych, numerów telefonu, danych płatniczych ani innych identyfikowalnych informacji osobowych.",
+    "useTitle": "3. Jak używamy informacji",
+    "useText": "Zanonimizowane dane są używane wyłącznie do ulepszania naszej strony – na przykład aby zobaczyć, które produkty są popularne i jak użytkownicy poruszają się po serwisie. Nie używamy ich do marketingu, profilowania ani automatycznego podejmowania decyzji.",
+    "affiliateLinksTitle": "4. Linki afiliacyjne",
+    "affiliateLinksText": "Niektóre linki na Quillabel są linkami afiliacyjnymi. Jeśli klikniesz i dokonasz zakupu, możemy otrzymać niewielką prowizję bez dodatkowych kosztów dla Ciebie. Jest to ujawnione w naszym {affiliateLink}.",
+    "affiliateDisclosureLinkText": "Informacja o afiliacji",
+    "cookiesTitle": "5. Cookies i śledzenie",
+    "cookiesText": "Nie używamy cookies, localStorage ani żadnych trwałych technologii śledzenia. Nasza strona działa bez przechowywania po stronie klienta.",
+    "sharingTitle": "6. Udostępnianie danych i strony trzecie",
+    "sharingText": "Nie sprzedajemy, nie wypożyczamy ani nie handlujemy Twoimi danymi. Nie udostępniamy danych stronom trzecim do celów marketingowych. Jeśli korzystamy z usług stron trzecich (np. analityki), będą one objęte surowymi umowami o poufności i przetwarzaniu danych.",
+    "rightsTitle": "7. Twoje prawa",
+    "rightsText": "W zależności od Twojej lokalizacji (np. UE zgodnie z GDPR, Kalifornia zgodnie z CCPA), możesz mieć prawo do dostępu do, poprawienia lub usunięcia swoich danych osobowych. Ponieważ nie zbieramy danych osobowych, prawa te w większości nie mają zastosowania. Jeśli masz pytania, skontaktuj się z nami na podany niżej e‑mail.",
+    "changesTitle": "8. Zmiany w polityce",
+    "changesText": "Możemy okresowo aktualizować tę politykę. Najnowsza wersja będzie zawsze zamieszczona tutaj z datą \"Ostatnia aktualizacja\". Znaczące zmiany mogą zostać ogłoszone na naszej stronie.",
+    "contactTitle": "9. Kontakt",
+    "contactText": "Jeśli masz pytania lub wątpliwości, napisz do nas: {email}."
+  },
+  "TermsOfService": {
+    "title": "Warunki użytkowania",
+    "acceptanceTitle": "Akceptacja warunków",
+    "acceptanceText": "Korzystając z Quillabel, akceptujesz te warunki użytkowania. Jeśli się nie zgadzasz, prosimy nie korzystać z naszej usługi.",
+    "serviceDescriptionTitle": "Opis usługi",
+    "serviceDescriptionText": "Quillabel to platforma porównująca produkty, która pomaga użytkownikom odkrywać i porównywać produkty do pielęgnacji włosów na wielu platformach e‑commerce. Udostępniamy informacje o produktach, specyfikacje i linki afiliacyjne do sprzedawców zewnętrznych.",
+    "affiliateDisclosureTitle": "Informacja o afiliacji",
+    "affiliateDisclosureText": "Nasza usługa zawiera linki afiliacyjne do sprzedawców takich jak AliExpress, Alibaba, Temu i Lazada. Możemy zarabiać prowizje z kwalifikujących się zakupów dokonanych przez te linki, bez dodatkowych kosztów dla Ciebie.",
+    "prohibitedUsesTitle": "Zabronione użycia",
+    "prohibitedUsesIntro": "Zobowiązujesz się nie:",
+    "prohibitedUsesItem1": "Pozyskiwać dane automatycznie (scraping, crawling) lub używać innych zautomatyzowanych środków do ekstrakcji danych z Quillabel",
+    "prohibitedUsesItem2": "Używać naszych danych do stworzenia konkurencyjnego produktu lub usługi",
+    "prohibitedUsesItem3": "Stosować inżynierię wsteczną, dekompilować lub rozkładać na części jakąkolwiek część naszej usługi",
+    "prohibitedUsesItem4": "Omijać jakiekolwiek środki techniczne lub limity szybkości, które wdrażamy",
+    "prohibitedUsesItem5": "Używać naszej usługi do generowania danych treningowych dla modeli AI",
+    "prohibitedUsesWarning": "Naruszenia mogą prowadzić do zakończenia dostępu i działań prawnych.",
+    "intellectualPropertyTitle": "Własność intelektualna",
+    "intellectualPropertyText1": "Baza danych Quillabel, informacje o produktach i projekt strony są własnością. Nie wolno kopiować, reprodukować ani tworzyć dzieł pochodnych bez zgody.",
+    "intellectualPropertyText2": "Nazwy produktów, logo i marki wyświetlane są znakami towarowymi ich odpowiednich właścicieli.",
+    "liabilityTitle": "Ograniczenie odpowiedzialności",
+    "liabilityText": "Quillabel jest dostarczany \"tak jak jest\" bez gwarancji. Nie ponosimy odpowiedzialności za dokładność informacji o produktach, ceny, dostępność ani transakcje dokonane za pośrednictwem sprzedawców zewnętrznych.",
+    "lastUpdated": "Ostatnia aktualizacja: {date}"
+  }
+}

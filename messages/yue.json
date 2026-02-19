@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "搵、篩選同比較各款護髮產品。",
+    "searchPlaceholder": "搜尋產品...",
+    "tagline1": "搵、篩選同比較各款護髮產品。",
+    "tagline2": "瀏覽詳細規格、成分名單、容量選項，",
+    "tagline3": "無添加偏好同其他資料。",
+    "tagline4": "一個進階嘅產品索引，方便精準搜尋。"
+  },
+  "Product": {
+    "viewDetails": "睇詳情",
+    "noImage": "冇相"
+  },
+  "Filters": {
+    "fragranceFree": "無香料",
+    "sulfateFree": "冇硫酸鹽",
+    "siliconeFree": "冇矽靈",
+    "specialFiltersLabel": "特別篩選"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel。版權所有。",
+    "affiliateDisclosure": "本站部分連結屬聯盟連結。",
+    "learnMore": "了解更多",
+    "disclaimer": "產品名、標誌同品牌係其各自擁有人嘅商標。",
+    "privacyPolicy": "私隱政策",
+    "termsOfService": "服務條款"
+  },
+  "ProductTypeFilter": {
+    "title": "按產品類型瀏覽",
+    "noTypes": "冇可用嘅產品類型",
+    "selected": "已揀：{types}"
+  },
+  "Products": {
+    "title": "產品",
+    "titleWithFilter": "{filter} 產品",
+    "titleWithSearch": "符合 \"{search}\" 嘅產品",
+    "titleWithFilterAndSearch": "{filter} 中符合 \"{search}\" 嘅產品",
+    "productsFound": "（搵到 {count} 件產品）",
+    "noProducts": "無產品符合你嘅篩選",
+    "noProductsDefault": "未搵到產品",
+    "connectionError": "連線錯誤",
+    "connectionErrorMessage": "載唔到產品。請檢查你嘅網絡。",
+    "refreshHint": "等連線復原之後請重新整理頁面。"
+  },
+  "ProductTypes": {
+    "Serum": "精華",
+    "Hair Mask": "髮膜",
+    "Hair Gel": "髮膠",
+    "Hair Cream": "髮霜",
+    "Hair Wax": "髮蠟",
+    "Leave-In Conditioner": "免沖洗護髮素",
+    "Heat Protectant": "抗熱保護",
+    "Dry Shampoo": "乾洗髮",
+    "Mousse": "慕絲",
+    "Pomade": "髮膏",
+    "Hair Butter": "髮油膏",
+    "Hair Oil": "護髮油",
+    "Shampoo": "洗髮水",
+    "Edge Control Gel": "髮際控制啫喱",
+    "Hair Treatment": "護髮處理",
+    "Styling Spray": "造型噴霧",
+    "Hair Conditioner": "潤髮乳"
+  },
+  "ProductDetail": {
+    "unavailable": "產品無法使用",
+    "unavailableMessage": "呢件產品可能已經被移除。",
+    "browseAll": "瀏覽所有產品",
+    "errorTitle": "出咗問題",
+    "errorMessage": "我哋攞唔到呢件產品嘅資料。請稍後再試。",
+    "backToProducts": "返轉去產品列表",
+    "noImage": "冇可用相片"
+  },
+  "Common": {
+    "search": "搜尋",
+    "submit": "提交",
+    "cancel": "取消",
+    "reset": "重設",
+    "loading": "載入緊...",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "back": "返返去",
+    "close": "關閉",
+    "products": "產品",
+    "viewDetails": "睇詳情",
+    "noImage": "冇相",
+    "error": "出咗錯",
+    "productSearchPlaceholder": "按產品名或品牌搜尋...",
+    "activeFilters": "已用篩選",
+    "clearAll": "清除所有",
+    "browseProducts": "瀏覽產品",
+    "na": "N/A",
+    "standard": "標準",
+    "store": "商店"
+  },
+  "Pagination": {
+    "previous": "上一頁",
+    "next": "下一頁",
+    "pageInfo": "第 {current} 頁，共 {total} 頁"
+  },
+  "SizeSelector": {
+    "selectSize": "揀尺寸",
+    "size": "容量/尺寸",
+    "unit": "單位",
+    "metric": "公制",
+    "imperial": "英制",
+    "unitSystem": "單位系統",
+    "selectVariant": "揀規格"
+  },
+  "ProductTabs": {
+    "ingredients": "成分",
+    "alternatives": "替代品",
+    "details": "詳情",
+    "description": "描述",
+    "similar": "相似貨品",
+    "noIngredients": "呢件產品冇列出成分。",
+    "similarIntro": "其他品牌相似嘅產品："
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "有更新可用",
+    "viewUpdate": "睇更新",
+    "updateMessage": "{productTitle} 有新更新。重新整理睇最新嘅變更。",
+    "apply": "套用"
+  },
+  "BackButton": {
+    "back": "返去結果"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "按類型篩選（點擊後自動套用）"
+  },
+  "ProductSpecs": {
+    "productDetails": "產品資料",
+    "type": "類型",
+    "size": "容量/尺寸",
+    "brand": "品牌",
+    "application": "用法",
+    "seePackaging": "睇包裝",
+    "whereToBuy": "邊度買",
+    "clickToVisit": "點擊去商店",
+    "shopNow": "即刻買",
+    "showLess": "顯示較少",
+    "showMore": "再顯示 {count} 項...",
+    "affiliateNote1": "✓ 呢啲係直接聯盟連結，當你購買會支持我哋網站。",
+    "affiliateNote2": "✓ 每個連結可能會有唔同賣家、價錢或運送選項。"
+  },
+  "SimilarItemResult": {
+    "noImage": "冇相",
+    "brandLabel": "品牌：",
+    "viewDetails": "睇詳情"
+  },
+  "UnitToggle": {
+    "units": "單位",
+    "metric": "公制",
+    "imperial": "英制"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "喺其他平台搜尋",
+    "show": "顯示",
+    "hide": "隱藏",
+    "platforms": "平台",
+    "lazadaChooseCountry": "Lazada（選國家）",
+    "searchTitle": "喺 {platform} 搜尋 \"{product}\"",
+    "singapore": "新加坡",
+    "indonesia": "印尼",
+    "philippines": "菲律賓",
+    "vietnam": "越南",
+    "thailand": "泰國",
+    "malaysia": "馬來西亞"
+  },
+  "AffiliateDisclosure": {
+    "title": "聯盟披露",
+    "paragraph1": "Quillabel 參與多個聯盟廣告計劃，透過推廣同連結產品協助網站賺取廣告費。當我哋把流量帶俾呢啲公司，我哋會得到報酬。",
+    "howItWorksTitle": "點運作",
+    "howItWorksText": "如果你喺本站點擊聯盟連結並完成購買，我哋可能會攞到少量佣金 — **對你冇額外收費**。呢啲收入幫助維護同開發 Quillabel。",
+    "transparencyTitle": "透明度",
+    "transparencyText": "我哋嘅推薦基於真實嘅產品資料同用戶研究。聯盟關係唔會影響我哋列出嘅產品或提供嘅資訊。所有意見均屬我哋自身。",
+    "trademarkNoticeTitle": "商標聲明",
+    "trademarkNoticeText": "本站提及嘅所有產品名稱、標誌同品牌都係其擁有人嘅財產。提到佢哋唔代表認可或隸屬。",
+    "compliance": "此披露符合美國聯邦貿易委員會 (FTC) 16 CFR 第 255 部分：\"關於在廣告中使用背書與見證的指引。\""
+  },
+  "PrivacyPolicy": {
+    "title": "私隱政策",
+    "lastUpdated": "最後更新：{date}",
+    "backToHome": "← 返回主頁",
+    "introductionTitle": "1. 介紹",
+    "introductionText": "歡迎使用 Quillabel。你嘅私隱好重要。本政策講明我哋收集啲咩資料、點用佢哋，仲有你嘅權利。使用本網站即代表你同意呢啲做法。",
+    "collectTitle": "2. 我哋收集啲咩資料",
+    "collectLead": "我哋只收集運行同改善網站所需嘅最少資料：",
+    "collectItem1": "**匿名使用數據** — 例如頁面瀏覽、瀏覽器類型同屏幕尺寸 — 幫助我哋了解訪客點使用網站。呢啲資料唔可以識別你本人。",
+    "collectItem2": "**無 cookies、無個人識別符號、無儲存 IP。** 我哋唔使用會喺你裝置儲存資料嘅追蹤技術。",
+    "collectNote": "我哋唔會收集姓名、電郵、郵寄地址、電話號碼、付款資料或其他可識別個人嘅資訊。",
+    "useTitle": "3. 我哋點用資料",
+    "useText": "匿名資料淨係用嚟改善網站 — 例如睇下邊啲產品受歡迎同用戶點瀏覽。唔會用嚟做市場推廣、建立個人檔案或自動化決策。",
+    "affiliateLinksTitle": "4. 聯盟連結",
+    "affiliateLinksText": "本站某啲連結係聯盟連結。如果你點咗之後買嘢，我哋可能會攞到少量佣金，對你唔會有額外收費。呢點會喺我哋嘅 {affiliateLink} 度披露。",
+    "affiliateDisclosureLinkText": "聯盟披露",
+    "cookiesTitle": "5. Cookies 同追蹤",
+    "cookiesText": "我哋唔使用 cookies、localStorage 或其他持久性追蹤技術。網站可以喺無客戶端儲存情況下運作。",
+    "sharingTitle": "6. 資料分享同第三方",
+    "sharingText": "我哋唔會賣、租或交換你嘅資料。亦唔會為市場推廣目的同第三方分享你嘅資料。如使用第三方服務（例如分析），佢哋會受嚴格嘅保密同資料處理協議約束。",
+    "rightsTitle": "7. 你嘅權利",
+    "rightsText": "根據你嘅所在地（例如歐盟 GDPR 或加州 CCPA），你可能有權存取、更正或刪除你嘅個人資料。由於我哋唔收集個人資料，呢啲權利大多唔適用。如有疑問，請透過電郵聯絡我哋。",
+    "changesTitle": "8. 本政策之變更",
+    "changesText": "我哋可能會不時更新本政策。最新版本會喺呢度列出，並標示「最後更新」日期。重大變更會喺網站公告。",
+    "contactTitle": "9. 聯絡我哋",
+    "contactText": "如有問題或疑慮，請電郵：{email}。"
+  },
+  "TermsOfService": {
+    "title": "服務條款",
+    "acceptanceTitle": "接受條款",
+    "acceptanceText": "使用或存取 Quillabel 即代表你同意受本服務條款約束。如不同意，請唔好使用本服務。",
+    "serviceDescriptionTitle": "服務說明",
+    "serviceDescriptionText": "Quillabel 係一個產品比較平台，幫用家喺多個電商平台搵同比較護髮產品。我哋提供產品資料、規格同第三方零售商嘅聯盟連結。",
+    "affiliateDisclosureTitle": "聯盟披露",
+    "affiliateDisclosureText": "本服務包含指向 AliExpress、Alibaba、Temu 同 Lazada 等零售商嘅聯盟連結。透過呢啲連結完成合資格購買，我哋可能會獲得佣金，唔會向你額外收費。",
+    "prohibitedUsesTitle": "禁止用途",
+    "prohibitedUsesIntro": "你同意唔會：",
+    "prohibitedUsesItem1": "用爬蟲或其他自動化工具抓取 Quillabel 嘅數據",
+    "prohibitedUsesItem2": "用我哋嘅數據去建立競爭性產品或服務",
+    "prohibitedUsesItem3": "逆向工程、反編譯或拆解我哋服務任何部分",
+    "prohibitedUsesItem4": "繞過我哋實施嘅技術措施或速率限制",
+    "prohibitedUsesItem5": "用我哋嘅服務去生成 AI 訓練數據",
+    "prohibitedUsesWarning": "違規可能會導致終止存取同法律行動。",
+    "intellectualPropertyTitle": "知識產權",
+    "intellectualPropertyText1": "Quillabel 嘅資料庫、產品資訊同網站設計係我哋嘅資產。未經授權唔可以複制、重製或衍生使用。",
+    "intellectualPropertyText2": "所示產品名稱、標誌同品牌係各自擁有人嘅商標。",
+    "liabilityTitle": "責任限制",
+    "liabilityText": "Quillabel 以現狀提供，唔作任何保證。我哋唔對產品資訊、價格、庫存或第三方零售商交易負責。",
+    "lastUpdated": "最後更新：{date}"
+  }
+}

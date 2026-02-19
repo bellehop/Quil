@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "다양한 헤어 제품을 검색, 필터링 및 비교하세요.",
+    "searchPlaceholder": "제품 검색...",
+    "tagline1": "다양한 헤어 제품을 검색, 필터링 및 비교하세요.",
+    "tagline2": "상세 사양, 성분 목록, 사이즈 옵션을 확인하세요,",
+    "tagline3": "무첨가 선호도 등 더 많은 정보를 제공합니다.",
+    "tagline4": "효율적인 검색을 위한 고급 제품 인덱스입니다."
+  },
+  "Product": {
+    "viewDetails": "상세보기",
+    "noImage": "이미지 없음"
+  },
+  "Filters": {
+    "fragranceFree": "향 무첨가",
+    "sulfateFree": "황산염 무첨가",
+    "siliconeFree": "실리콘 무첨가",
+    "specialFiltersLabel": "특별 필터"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. 모든 권리 보유.",
+    "affiliateDisclosure": "이 사이트의 일부 링크는 제휴 링크입니다.",
+    "learnMore": "자세히 알아보기",
+    "disclaimer": "제품명, 로고 및 브랜드는 각 소유자의 자산입니다.",
+    "privacyPolicy": "개인정보 처리방침",
+    "termsOfService": "이용약관"
+  },
+  "ProductTypeFilter": {
+    "title": "제품 유형별 탐색",
+    "noTypes": "사용 가능한 제품 유형이 없습니다",
+    "selected": "선택됨: {types}"
+  },
+  "Products": {
+    "title": "제품",
+    "titleWithFilter": "{filter} 제품",
+    "titleWithSearch": "\"{search}\"에 해당하는 제품",
+    "titleWithFilterAndSearch": "{filter} 중 \"{search}\"에 해당하는 제품",
+    "productsFound": "({count}개 제품 발견)",
+    "noProducts": "필터에 맞는 제품이 없습니다",
+    "noProductsDefault": "제품을 찾을 수 없습니다",
+    "connectionError": "연결 오류",
+    "connectionErrorMessage": "제품을 불러올 수 없습니다. 인터넷 연결을 확인하세요.",
+    "refreshHint": "연결이 복구되면 페이지를 새로고침하세요."
+  },
+  "ProductTypes": {
+    "Serum": "세럼",
+    "Hair Mask": "헤어 마스크",
+    "Hair Gel": "헤어 젤",
+    "Hair Cream": "헤어 크림",
+    "Hair Wax": "헤어 왁스",
+    "Leave-In Conditioner": "리브인 컨디셔너",
+    "Heat Protectant": "열 보호제",
+    "Dry Shampoo": "드라이 샴푸",
+    "Mousse": "무스",
+    "Pomade": "포마드",
+    "Hair Butter": "헤어 버터",
+    "Hair Oil": "헤어 오일",
+    "Shampoo": "샴푸",
+    "Edge Control Gel": "엣지 컨트롤 젤",
+    "Hair Treatment": "헤어 트리트먼트",
+    "Styling Spray": "스타일링 스프레이",
+    "Hair Conditioner": "컨디셔너"
+  },
+  "ProductDetail": {
+    "unavailable": "제품을 사용할 수 없음",
+    "unavailableMessage": "이 제품은 삭제되었을 수 있습니다.",
+    "browseAll": "모든 제품 보기",
+    "errorTitle": "문제가 발생했습니다",
+    "errorMessage": "이 제품을 불러올 수 없습니다. 나중에 다시 시도하세요.",
+    "backToProducts": "제품으로 돌아가기",
+    "noImage": "사용 가능한 이미지 없음"
+  },
+  "Common": {
+    "search": "검색",
+    "submit": "제출",
+    "cancel": "취소",
+    "reset": "재설정",
+    "loading": "불러오는 중...",
+    "previous": "이전",
+    "next": "다음",
+    "back": "뒤로",
+    "close": "닫기",
+    "products": "제품",
+    "viewDetails": "상세보기",
+    "noImage": "이미지 없음",
+    "error": "문제가 발생했습니다",
+    "productSearchPlaceholder": "제품명 또는 브랜드로 검색...",
+    "activeFilters": "적용된 필터",
+    "clearAll": "모두 지우기",
+    "browseProducts": "제품 탐색",
+    "na": "N/A",
+    "standard": "표준",
+    "store": "스토어"
+  },
+  "Pagination": {
+    "previous": "이전",
+    "next": "다음",
+    "pageInfo": "페이지 {current} / {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "사이즈 선택",
+    "size": "사이즈",
+    "unit": "단위",
+    "metric": "미터법",
+    "imperial": "야드파운드",
+    "unitSystem": "단위 시스템",
+    "selectVariant": "옵션 선택"
+  },
+  "ProductTabs": {
+    "ingredients": "성분",
+    "alternatives": "대체품",
+    "details": "상세정보",
+    "description": "설명",
+    "similar": "유사 상품",
+    "noIngredients": "이 제품에 대해 나열된 성분이 없습니다.",
+    "similarIntro": "다른 브랜드의 유사한 제품:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "업데이트 가능",
+    "viewUpdate": "업데이트 보기",
+    "updateMessage": "{productTitle}에 대해 새 업데이트가 있습니다. 최신 변경사항을 보려면 새로고침하세요.",
+    "apply": "적용"
+  },
+  "BackButton": {
+    "back": "결과로 돌아가기"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "유형별 필터 (클릭 시 자동 적용)"
+  },
+  "ProductSpecs": {
+    "productDetails": "제품 세부정보",
+    "type": "유형",
+    "size": "사이즈",
+    "brand": "브랜드",
+    "application": "사용법",
+    "seePackaging": "포장 보기",
+    "whereToBuy": "구매처",
+    "clickToVisit": "상점으로 이동하려면 클릭",
+    "shopNow": "지금 구매",
+    "showLess": "간략히 표시",
+    "showMore": "{count}개 더 보기...",
+    "affiliateNote1": "✓ 이 링크들은 직접적인 제휴 링크로, 구매 시 저희 사이트를 지원합니다.",
+    "affiliateNote2": "✓ 각 링크는 판매자, 가격 또는 배송 옵션이 다를 수 있습니다."
+  },
+  "SimilarItemResult": {
+    "noImage": "이미지 없음",
+    "brandLabel": "브랜드:",
+    "viewDetails": "상세보기"
+  },
+  "UnitToggle": {
+    "units": "단위",
+    "metric": "미터법",
+    "imperial": "야드파운드"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "다른 플랫폼에서 검색",
+    "show": "표시",
+    "hide": "숨기기",
+    "platforms": "플랫폼",
+    "lazadaChooseCountry": "Lazada (국가 선택)",
+    "searchTitle": "{platform}에서 \"{product}\" 검색",
+    "singapore": "싱가포르",
+    "indonesia": "인도네시아",
+    "philippines": "필리핀",
+    "vietnam": "베트남",
+    "thailand": "태국",
+    "malaysia": "말레이시아"
+  },
+  "AffiliateDisclosure": {
+    "title": "제휴 공개",
+    "paragraph1": "Quillabel은 제품을 홍보하고 링크하여 광고 수익을 얻을 수 있도록 설계된 다양한 제휴 광고 프로그램에 참여하고 있습니다. 우리는 이러한 회사들로 트래픽과 거래를 유도한 대가로 보상을 받습니다.",
+    "howItWorksTitle": "작동 원리",
+    "howItWorksText": "이 사이트의 제휴 링크를 클릭하여 구매하면 저희는 소액의 커미션을 받을 수 있습니다 — **추가 비용은 없습니다**. 이는 Quillabel의 유지 및 개발을 지원합니다.",
+    "transparencyTitle": "투명성",
+    "transparencyText": "저희 권장 항목은 실제 제품 정보와 사용자 조사에 기반합니다. 제휴 관계가 나열 제품이나 제공 정보에 영향을 주지 않습니다. 모든 의견은 저희의 것입니다.",
+    "trademarkNoticeTitle": "상표 고지",
+    "trademarkNoticeText": "이 사이트에 언급된 모든 제품명, 로고 및 브랜드는 각 소유자의 자산입니다. 언급이 승인 또는 제휴를 의미하지는 않습니다.",
+    "compliance": "이 공개는 Federal Trade Commission의 16 CFR, Part 255에 따른 안내문에 따라 제공됩니다: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "개인정보 처리방침",
+    "lastUpdated": "마지막 업데이트: {date}",
+    "backToHome": "← 홈으로 돌아가기",
+    "introductionTitle": "1. 소개",
+    "introductionText": "Quillabel에 오신 것을 환영합니다. 귀하의 개인정보는 저희에게 중요합니다. 이 정책은 우리가 수집하는 정보, 사용 방법 및 귀하의 권리를 설명합니다. 본 웹사이트를 사용함으로써 귀하는 본 문서에 설명된 관행에 동의하게 됩니다.",
+    "collectTitle": "2. 어떤 정보를 수집하나요",
+    "collectLead": "사이트 운영 및 개선을 위해 최소한의 정보를 수집합니다:",
+    "collectItem1": "**익명화된 사용 데이터** — 페이지 조회수, 브라우저 유형 및 화면 크기 등 — 방문자가 사이트와 상호작용하는 방식을 이해하는 데 도움이 됩니다. 이 데이터로는 개인을 식별할 수 없습니다.",
+    "collectItem2": "**쿠키 없음, 개인 식별자 없음, IP 저장 없음.** 장치에 정보를 저장하는 추적 기술을 사용하지 않습니다.",
+    "collectNote": "이름, 이메일 주소, 배송지 주소, 전화번호, 결제 정보 또는 기타 개인 식별 정보를 수집하지 않습니다.",
+    "useTitle": "3. 정보를 어떻게 사용하나요",
+    "useText": "익명화된 데이터는 사이트 개선 목적으로만 사용됩니다 — 예: 어떤 제품이 인기가 있는지, 사용자가 어떻게 탐색하는지 파악하기 위해. 마케팅, 프로파일링 또는 자동화된 의사결정에는 사용하지 않습니다.",
+    "affiliateLinksTitle": "4. 제휴 링크",
+    "affiliateLinksText": "Quillabel의 일부 링크는 제휴 링크입니다. 클릭 후 구매하면 수수료를 받을 수 있으며, 이는 귀하에게 추가 비용이 들지 않습니다. 이 내용은 {affiliateLink}에 공개되어 있습니다.",
+    "affiliateDisclosureLinkText": "제휴 공개",
+    "cookiesTitle": "5. 쿠키 및 추적",
+    "cookiesText": "쿠키, localStorage 또는 영속적 추적 기술을 사용하지 않습니다. 사이트는 클라이언트 측 저장 없이 작동합니다.",
+    "sharingTitle": "6. 데이터 공유 및 제3자",
+    "sharingText": "귀하의 정보를 판매, 대여 또는 교환하지 않습니다. 마케팅 목적으로 제3자와 데이터 공유를 하지 않습니다. 제3자 서비스를 사용하는 경우(예: 분석) 엄격한 기밀 유지 및 데이터 처리 계약의 적용을 받습니다.",
+    "rightsTitle": "7. 귀하의 권리",
+    "rightsText": "거주지에 따라(EU의 GDPR, 캘리포니아의 CCPA 등) 개인 데이터에 대한 접근, 수정 또는 삭제 권한이 있을 수 있습니다. 저희는 개인 데이터를 수집하지 않으므로 이러한 권리는 대부분 적용되지 않습니다. 문의 사항이 있으면 아래 이메일로 연락하세요.",
+    "changesTitle": "8. 정책 변경",
+    "changesText": "이 정책은 가끔 업데이트될 수 있습니다. 최신 버전은 항상 여기 '마지막 업데이트' 날짜와 함께 게시됩니다. 중요한 변경 사항은 웹사이트에 공지될 수 있습니다.",
+    "contactTitle": "9. 문의",
+    "contactText": "질문이나 우려 사항이 있으면 다음 이메일로 문의하세요: {email}."
+  },
+  "TermsOfService": {
+    "title": "이용약관",
+    "acceptanceTitle": "약관의 수락",
+    "acceptanceText": "Quillabel에 접속하고 사용함으로써 귀하는 이 이용약관에 동의하는 것으로 간주됩니다. 동의하지 않으면 서비스를 사용하지 마십시오.",
+    "serviceDescriptionTitle": "서비스 설명",
+    "serviceDescriptionText": "Quillabel은 여러 전자상거래 플랫폼에서 헤어 케어 제품을 발견하고 비교할 수 있도록 돕는 제품 비교 플랫폼입니다. 제품 정보, 사양 및 제3자 소매업체에 대한 제휴 링크를 제공합니다.",
+    "affiliateDisclosureTitle": "제휴 공개",
+    "affiliateDisclosureText": "당사 서비스에는 AliExpress, Alibaba, Temu 및 Lazada와 같은 소매업체에 대한 제휴 링크가 포함되어 있습니다. 이러한 링크를 통한 적격 구매에 대해 수수료를 얻을 수 있으며, 추가 비용은 없습니다.",
+    "prohibitedUsesTitle": "금지된 사용",
+    "prohibitedUsesIntro": "귀하는 다음을 하지 않을 것에 동의합니다:",
+    "prohibitedUsesItem1": "Quillabel의 데이터를 스크랩, 크롤 또는 자동화 수단으로 추출하는 것",
+    "prohibitedUsesItem2": "당사의 데이터를 사용해 경쟁 제품 또는 서비스를 만드는 것",
+    "prohibitedUsesItem3": "당사 서비스의 어떤 부분이든 리버스 엔지니어링, 디컴파일 또는 분해하는 것",
+    "prohibitedUsesItem4": "당사가 구현한 기술적 조치나 속도 제한을 우회하는 것",
+    "prohibitedUsesItem5": "당사 서비스를 AI 모델 학습 데이터 생성에 사용하는 것",
+    "prohibitedUsesWarning": "위반 시 접근 종료 및 법적 조치가 있을 수 있습니다.",
+    "intellectualPropertyTitle": "지식 재산권",
+    "intellectualPropertyText1": "Quillabel 데이터베이스, 제품 정보 및 웹사이트 디자인은 독점적 자산입니다. 허가 없이 복사, 재생산 또는 파생 저작물을 만들 수 없습니다.",
+    "intellectualPropertyText2": "표시된 제품명, 로고 및 브랜드는 각 소유자의 상표입니다.",
+    "liabilityTitle": "책임의 제한",
+    "liabilityText": "Quillabel은 어떠한 종류의 보증 없이 \"있는 그대로\" 제공됩니다. 제품 정보, 가격, 재고 또는 제3자 소매업체와의 거래에 대해 책임지지 않습니다.",
+    "lastUpdated": "마지막 업데이트: {date}"
+  }
+}

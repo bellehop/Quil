@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Tìm kiếm, lọc và so sánh các sản phẩm chăm sóc tóc.",
+    "searchPlaceholder": "Tìm sản phẩm...",
+    "tagline1": "Tìm kiếm, lọc và so sánh các sản phẩm chăm sóc tóc.",
+    "tagline2": "Duyệt thông số chi tiết, danh sách thành phần, tùy chọn kích thước,",
+    "tagline3": "tùy chọn không chứa thành phần và nhiều hơn thế.",
+    "tagline4": "Chỉ mục sản phẩm nâng cao cho tìm kiếm hiệu quả."
+  },
+  "Product": {
+    "viewDetails": "Xem chi tiết",
+    "noImage": "Không có hình"
+  },
+  "Filters": {
+    "fragranceFree": "Không mùi",
+    "sulfateFree": "Không chứa sulfate",
+    "siliconeFree": "Không chứa silicone",
+    "specialFiltersLabel": "Bộ lọc đặc biệt"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Đã đăng ký bản quyền.",
+    "affiliateDisclosure": "Một số liên kết trên trang này là liên kết tiếp thị liên kết.",
+    "learnMore": "Tìm hiểu thêm",
+    "disclaimer": "Tên sản phẩm, logo và thương hiệu là nhãn hiệu của chủ sở hữu tương ứng.",
+    "privacyPolicy": "Chính sách bảo mật",
+    "termsOfService": "Điều khoản dịch vụ"
+  },
+  "ProductTypeFilter": {
+    "title": "Duyệt theo loại sản phẩm",
+    "noTypes": "Không có loại sản phẩm",
+    "selected": "Đã chọn: {types}"
+  },
+  "Products": {
+    "title": "Sản phẩm",
+    "titleWithFilter": "{filter} Sản phẩm",
+    "titleWithSearch": "Sản phẩm khớp với \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} - Sản phẩm khớp với \"{search}\"",
+    "productsFound": "({count} sản phẩm tìm thấy)",
+    "noProducts": "Không có sản phẩm phù hợp với bộ lọc của bạn",
+    "noProductsDefault": "Không tìm thấy sản phẩm",
+    "connectionError": "Lỗi kết nối",
+    "connectionErrorMessage": "Không thể tải sản phẩm. Vui lòng kiểm tra kết nối internet.",
+    "refreshHint": "Làm mới trang khi kết nối được khôi phục."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Mặt nạ tóc",
+    "Hair Gel": "Gel vuốt tóc",
+    "Hair Cream": "Kem dưỡng tóc",
+    "Hair Wax": "Sáp vuốt tóc",
+    "Leave-In Conditioner": "Dầu xả không cần xả",
+    "Heat Protectant": "Sản phẩm chống nhiệt",
+    "Dry Shampoo": "Dầu gội khô",
+    "Mousse": "Mousse",
+    "Pomade": "Pomade",
+    "Hair Butter": "Bơ dưỡng tóc",
+    "Hair Oil": "Dầu dưỡng tóc",
+    "Shampoo": "Dầu gội",
+    "Edge Control Gel": "Gel cố định viền tóc",
+    "Hair Treatment": "Dưỡng tóc",
+    "Styling Spray": "Xịt tạo kiểu",
+    "Hair Conditioner": "Dầu xả"
+  },
+  "ProductDetail": {
+    "unavailable": "Sản phẩm không có sẵn",
+    "unavailableMessage": "Sản phẩm này có thể đã bị xóa.",
+    "browseAll": "Duyệt tất cả sản phẩm",
+    "errorTitle": "Đã xảy ra lỗi",
+    "errorMessage": "Chúng tôi không thể tải sản phẩm này. Vui lòng thử lại sau.",
+    "backToProducts": "Quay lại danh sách sản phẩm",
+    "noImage": "Không có hình ảnh"
+  },
+  "Common": {
+    "search": "Tìm",
+    "submit": "Gửi",
+    "cancel": "Hủy",
+    "reset": "Đặt lại",
+    "loading": "Đang tải...",
+    "previous": "Trước",
+    "next": "Sau",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "products": "Sản phẩm",
+    "viewDetails": "Xem chi tiết",
+    "noImage": "Không có hình",
+    "error": "Đã xảy ra lỗi",
+    "productSearchPlaceholder": "Tìm theo tên sản phẩm hoặc thương hiệu...",
+    "activeFilters": "Bộ lọc đang áp dụng",
+    "clearAll": "Xóa tất cả",
+    "browseProducts": "Duyệt sản phẩm",
+    "na": "N/A",
+    "standard": "Chuẩn",
+    "store": "Cửa hàng"
+  },
+  "Pagination": {
+    "previous": "Trước",
+    "next": "Sau",
+    "pageInfo": "Trang {current} / {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Chọn kích thước",
+    "size": "Kích thước",
+    "unit": "Đơn vị",
+    "metric": "Hệ mét",
+    "imperial": "Hệ Anh",
+    "unitSystem": "Hệ đơn vị",
+    "selectVariant": "Chọn biến thể"
+  },
+  "ProductTabs": {
+    "ingredients": "Thành phần",
+    "alternatives": "Sản phẩm thay thế",
+    "details": "Chi tiết",
+    "description": "Mô tả",
+    "similar": "Sản phẩm tương tự",
+    "noIngredients": "Không có thành phần nào được liệt kê cho sản phẩm này.",
+    "similarIntro": "Sản phẩm tương tự từ các thương hiệu khác:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Có bản cập nhật",
+    "viewUpdate": "Xem cập nhật",
+    "updateMessage": "Có bản cập nhật mới cho {productTitle}. Làm mới để xem thay đổi mới nhất.",
+    "apply": "Áp dụng"
+  },
+  "BackButton": {
+    "back": "Quay lại kết quả"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Lọc theo loại (Tự động áp dụng khi nhấp)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Thông tin sản phẩm",
+    "type": "Loại",
+    "size": "Kích thước",
+    "brand": "Thương hiệu",
+    "application": "Cách dùng",
+    "seePackaging": "Xem bao bì",
+    "whereToBuy": "Mua ở đâu",
+    "clickToVisit": "Nhấp để đến cửa hàng",
+    "shopNow": "Mua ngay",
+    "showLess": "Hiển thị ít hơn",
+    "showMore": "Hiển thị thêm {count}...",
+    "affiliateNote1": "✓ Đây là các liên kết tiếp thị liên kết trực tiếp hỗ trợ trang khi bạn mua hàng.",
+    "affiliateNote2": "✓ Mỗi liên kết có thể có nhà bán, giá hoặc tùy chọn vận chuyển khác nhau."
+  },
+  "SimilarItemResult": {
+    "noImage": "Không có hình",
+    "brandLabel": "Thương hiệu:",
+    "viewDetails": "Xem chi tiết"
+  },
+  "UnitToggle": {
+    "units": "Đơn vị",
+    "metric": "Hệ mét",
+    "imperial": "Hệ Anh"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Tìm trên các nền tảng khác",
+    "show": "Hiển thị",
+    "hide": "Ẩn",
+    "platforms": "nền tảng",
+    "lazadaChooseCountry": "Lazada (Chọn quốc gia)",
+    "searchTitle": "Tìm \"{product}\" trên {platform}",
+    "singapore": "Singapore",
+    "indonesia": "Indonesia",
+    "philippines": "Philippines",
+    "vietnam": "Việt Nam",
+    "thailand": "Thái Lan",
+    "malaysia": "Malaysia"
+  },
+  "AffiliateDisclosure": {
+    "title": "Tiết lộ liên kết",
+    "paragraph1": "Quillabel tham gia nhiều chương trình quảng cáo liên kết nhằm cung cấp phương thức để các trang web kiếm phí quảng cáo bằng cách quảng bá và liên kết tới sản phẩm. Chúng tôi được trả tiền khi giới thiệu lưu lượng truy cập và doanh thu cho các công ty này.",
+    "howItWorksTitle": "Cách hoạt động",
+    "howItWorksText": "Khi bạn nhấp vào một liên kết tiếp thị trên trang này và mua hàng, chúng tôi có thể nhận được một khoản hoa hồng nhỏ — **không phát sinh chi phí thêm cho bạn**. Điều này giúp hỗ trợ việc duy trì và phát triển Quillabel.",
+    "transparencyTitle": "Tính minh bạch",
+    "transparencyText": "Các đề xuất của chúng tôi dựa trên thông tin sản phẩm thực tế và nghiên cứu người dùng. Chúng tôi không để mối quan hệ liên kết ảnh hưởng đến các sản phẩm chúng tôi liệt kê hoặc thông tin cung cấp. Mọi ý kiến đều là của chúng tôi.",
+    "trademarkNoticeTitle": "Lưu ý về nhãn hiệu",
+    "trademarkNoticeText": "Tất cả tên sản phẩm, logo và thương hiệu được đề cập trên trang này là tài sản của chủ sở hữu tương ứng. Việc nhắc tới không ngụ ý sự chấp thuận hoặc liên kết.",
+    "compliance": "Thông tin này được cung cấp tuân thủ 16 CFR, Part 255 của Federal Trade Commission: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Chính sách bảo mật",
+    "lastUpdated": "Cập nhật lần cuối: {date}",
+    "backToHome": "← Quay về Trang chủ",
+    "introductionTitle": "1. Giới thiệu",
+    "introductionText": "Chào mừng đến với Quillabel. Quyền riêng tư của bạn quan trọng với chúng tôi. Chính sách này giải thích thông tin chúng tôi thu thập, cách chúng tôi sử dụng và quyền của bạn. Bằng cách sử dụng trang web, bạn đồng ý với các thực hành được mô tả ở đây.",
+    "collectTitle": "2. Thông tin chúng tôi thu thập",
+    "collectLead": "Chúng tôi thu thập tối thiểu thông tin để vận hành và cải thiện trang:",
+    "collectItem1": "**Dữ liệu sử dụng ẩn danh** – như lượt xem trang, loại trình duyệt và kích thước màn hình – để hiểu cách khách truy cập tương tác với trang. Dữ liệu này không thể dùng để nhận dạng bạn.",
+    "collectItem2": "**Không cookie, không định danh cá nhân, không lưu IP.** Chúng tôi không sử dụng công nghệ theo dõi lưu trữ thông tin trên thiết bị của bạn.",
+    "collectNote": "Chúng tôi không thu thập tên, địa chỉ email, địa chỉ giao hàng, số điện thoại, thông tin thanh toán hoặc bất kỳ thông tin nhận dạng cá nhân nào khác.",
+    "useTitle": "3. Cách chúng tôi sử dụng thông tin",
+    "useText": "Dữ liệu ẩn danh chỉ được dùng để cải thiện trang – ví dụ để xem sản phẩm nào phổ biến và người dùng điều hướng trang như thế nào. Chúng tôi không dùng để tiếp thị, phân loại hồ sơ hoặc ra quyết định tự động.",
+    "affiliateLinksTitle": "4. Liên kết liên kết",
+    "affiliateLinksText": "Một số liên kết trên Quillabel là liên kết tiếp thị liên kết. Nếu bạn nhấp vào và mua hàng, chúng tôi có thể nhận được khoản hoa hồng nhỏ, không phát sinh chi phí thêm cho bạn. Điều này được tiết lộ trong {affiliateLink} của chúng tôi.",
+    "affiliateDisclosureLinkText": "Tiết lộ liên kết",
+    "cookiesTitle": "5. Cookie và theo dõi",
+    "cookiesText": "Chúng tôi không sử dụng cookie, localStorage hoặc bất kỳ công nghệ theo dõi lâu dài nào. Trang hoạt động mà không cần lưu trữ phía khách.",
+    "sharingTitle": "6. Chia sẻ dữ liệu và bên thứ ba",
+    "sharingText": "Chúng tôi không bán, cho thuê hoặc trao đổi thông tin của bạn. Chúng tôi không chia sẻ dữ liệu với bên thứ ba cho mục đích tiếp thị. Nếu sử dụng dịch vụ bên thứ ba (ví dụ analytics), họ bị ràng buộc bởi các thỏa thuận bảo mật và xử lý dữ liệu nghiêm ngặt.",
+    "rightsTitle": "7. Quyền của bạn",
+    "rightsText": "Tùy vị trí của bạn (ví dụ: EU theo GDPR, California theo CCPA), bạn có thể có quyền truy cập, sửa hoặc xóa dữ liệu cá nhân. Vì chúng tôi không thu thập dữ liệu cá nhân, những quyền này thường không áp dụng. Nếu có câu hỏi, liên hệ chúng tôi tại {email}.",
+    "changesTitle": "8. Thay đổi chính sách này",
+    "changesText": "Chúng tôi có thể cập nhật chính sách này theo thời gian. Phiên bản mới nhất sẽ luôn được đăng ở đây kèm ngày \"Cập nhật lần cuối\". Các thay đổi quan trọng có thể được thông báo trên trang.",
+    "contactTitle": "9. Liên hệ",
+    "contactText": "Nếu bạn có câu hỏi hoặc thắc mắc, hãy email cho chúng tôi: {email}."
+  },
+  "TermsOfService": {
+    "title": "Điều khoản dịch vụ",
+    "acceptanceTitle": "Chấp nhận điều khoản",
+    "acceptanceText": "Bằng việc truy cập và sử dụng Quillabel, bạn chấp nhận bị ràng buộc bởi các Điều khoản dịch vụ này. Nếu bạn không đồng ý, vui lòng không sử dụng dịch vụ.",
+    "serviceDescriptionTitle": "Mô tả dịch vụ",
+    "serviceDescriptionText": "Quillabel là nền tảng so sánh sản phẩm giúp người dùng khám phá và so sánh sản phẩm chăm sóc tóc trên nhiều nền tảng thương mại điện tử. Chúng tôi cung cấp thông tin sản phẩm, thông số và liên kết tiếp thị tới nhà bán lẻ bên thứ ba.",
+    "affiliateDisclosureTitle": "Tiết lộ liên kết",
+    "affiliateDisclosureText": "Dịch vụ của chúng tôi chứa các liên kết tiếp thị tới các nhà bán lẻ như AliExpress, Alibaba, Temu và Lazada. Chúng tôi có thể kiếm hoa hồng trên các giao dịch đủ điều kiện thông qua những liên kết này, không phát sinh chi phí thêm cho bạn.",
+    "prohibitedUsesTitle": "Các sử dụng bị cấm",
+    "prohibitedUsesIntro": "Bạn đồng ý không:",
+    "prohibitedUsesItem1": "Thu thập dữ liệu từ Quillabel bằng scraping, crawling hoặc phương tiện tự động",
+    "prohibitedUsesItem2": "Sử dụng dữ liệu của chúng tôi để tạo sản phẩm hoặc dịch vụ cạnh tranh",
+    "prohibitedUsesItem3": "Phân tích ngược, giải mã hoặc tháo rời bất kỳ phần nào của dịch vụ",
+    "prohibitedUsesItem4": "Vượt qua các biện pháp kỹ thuật hoặc giới hạn tốc độ mà chúng tôi áp dụng",
+    "prohibitedUsesItem5": "Sử dụng dịch vụ để tạo dữ liệu huấn luyện cho mô hình AI",
+    "prohibitedUsesWarning": "Vi phạm có thể dẫn đến chấm dứt truy cập và hành động pháp lý.",
+    "intellectualPropertyTitle": "Sở hữu trí tuệ",
+    "intellectualPropertyText1": "Cơ sở dữ liệu Quillabel, thông tin sản phẩm và thiết kế trang web là sở hữu riêng. Bạn không được sao chép, tái tạo hoặc tạo tác phẩm phái sinh mà không có phép.",
+    "intellectualPropertyText2": "Tên sản phẩm, logo và thương hiệu hiển thị là nhãn hiệu của chủ sở hữu tương ứng.",
+    "liabilityTitle": "Giới hạn trách nhiệm",
+    "liabilityText": "Quillabel được cung cấp \"như hiện có\" mà không có bất kỳ bảo đảm nào. Chúng tôi không chịu trách nhiệm về độ chính xác của thông tin sản phẩm, giá cả, tình trạng tồn kho hoặc bất kỳ giao dịch nào được thực hiện qua nhà bán lẻ bên thứ ba.",
+    "lastUpdated": "Cập nhật lần cuối: {date}"
+  }
+}

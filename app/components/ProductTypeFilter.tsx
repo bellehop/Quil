@@ -1,6 +1,7 @@
 ﻿"use client"
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 interface ProductTypeFilterProps {
   productTypes: string[]
@@ -8,6 +9,8 @@ interface ProductTypeFilterProps {
 }
 
 export default function ProductTypeFilter({ productTypes, onTypesChange }: ProductTypeFilterProps) {
+  const t = useTranslations('ProductTypeFilter')
+  const tProductTypes = useTranslations('ProductTypes')
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
 
   const handleTypeClick = (type: string) => {
@@ -24,19 +27,15 @@ export default function ProductTypeFilter({ productTypes, onTypesChange }: Produ
   if (!productTypes || productTypes.length === 0) {
     return (
       <div className="w-full max-w-2xl mx-auto mt-8">
-        <h3 className="text-lg font-semibold mb-3 text-[#FDEDD6]">
-          Browse by Product Type
-        </h3>
-        <p className="text-[#FDEDD6]/70">No product types available</p>
+        <h3 className="text-lg font-semibold mb-3 text-[#FDEDD6]">{t('title')}</h3>
+        <p className="text-[#FDEDD6]/70">{t('noTypes')}</p>
       </div>
     )
   }
 
   return (
     <div className="w-full max-w-2xl mx-auto mt-8">
-      <h3 className="text-lg font-semibold mb-3 text-[#FDEDD6]">
-        Browse by Product Type
-      </h3>
+      <h3 className="text-lg font-semibold mb-3 text-[#FDEDD6]">{t('title')}</h3>
       
       <div className="flex flex-wrap gap-2">
         {productTypes.map((type) => (
@@ -50,14 +49,14 @@ export default function ProductTypeFilter({ productTypes, onTypesChange }: Produ
                 : 'bg-[#463737] text-[#FDEDD6] hover:bg-[#5a4848]'
             }`}
           >
-            {type}
+            {tProductTypes(type, { default: type })}
           </button>
         ))}
       </div>
       
       {selectedTypes.length > 0 && (
         <div className="mt-4 text-sm text-[#FDEDD6]/70">
-          Selected: {selectedTypes.join(', ')}
+          {t('selected', { types: selectedTypes.join(', ') })}
         </div>
       )}
     </div>

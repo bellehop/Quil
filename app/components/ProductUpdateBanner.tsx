@@ -1,7 +1,8 @@
 ﻿"use client"
 
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabase"
 
 export default function ProductUpdateBanner({ 
@@ -11,19 +12,20 @@ export default function ProductUpdateBanner({
   productId: string 
   productTitle: string 
 }) {
+  const t = useTranslations('ProductUpdateBanner')
   const [show, setShow] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
     const channel = supabase
-      .channel(`product-${productId}`) // fixed: template literal
+      .channel(`product-${productId}`)
       .on(
         'postgres_changes',
         {
           event: 'UPDATE',
           schema: 'public',
           table: 'products',
-          filter: `id=eq.${productId}` // fixed: template literal with productId
+          filter: `id=eq.${productId}`
         },
         () => {
           setShow(true)
@@ -41,8 +43,7 @@ export default function ProductUpdateBanner({
   return (
     <div className="fixed top-0 left-0 right-0 bg-blue-600 text-white px-4 py-3 text-center z-50 shadow-md flex items-center justify-center gap-4">
       <span>
-        A new update is available for <strong>{productTitle}</strong>.
-        Refresh to see the latest changes.
+        {t('updateMessage', { productTitle })}
       </span>
       <button
         onClick={() => {
@@ -51,7 +52,7 @@ export default function ProductUpdateBanner({
         }}
         className="bg-white text-blue-600 px-4 py-1 rounded hover:bg-blue-50 transition"
       >
-        Apply
+        {t('apply')}
       </button>
     </div>
   )

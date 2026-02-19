@@ -1,7 +1,8 @@
-﻿"use client"
+﻿'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import SearchInput from "./SearchInput"
 import ProductTypeFilter from "./ProductTypeFilter"
 
@@ -11,6 +12,7 @@ interface HomeFormProps {
 
 export default function HomeForm({ productTypes }: HomeFormProps) {
   const router = useRouter()
+  const t = useTranslations('Common')
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
 
@@ -39,17 +41,17 @@ export default function HomeForm({ productTypes }: HomeFormProps) {
 
   return (
     <form onSubmit={handleSearch} className="w-full max-w-2xl mx-auto">
-      {/* Search Container - ORIGINAL STRUCTURE, EXTRACTED LOGIC */}
+      {/* Search Container */}
       <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] mb-8">
         <SearchInput
           searchTerm={searchTerm}
           onSearchTermChange={setSearchTerm}
           onReset={handleReset}
-          placeholder="Search Product"
+          placeholder={t('productSearchPlaceholder')}
         />
       </div>
       
-      {/* Product Type Filter - UNCHANGED */}
+      {/* Product Type Filter */}
       <div className="mb-8">
         <ProductTypeFilter 
           productTypes={productTypes}
@@ -59,4 +61,3 @@ export default function HomeForm({ productTypes }: HomeFormProps) {
     </form>
   )
 }
-

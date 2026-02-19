@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Søk, filtrer og sammenlign ulike hårprodukter.",
+    "searchPlaceholder": "Søk produkter...",
+    "tagline1": "Søk, filtrer og sammenlign ulike hårprodukter.",
+    "tagline2": "Bla gjennom detaljerte spesifikasjoner, ingredienslister, størrelsesvalg,",
+    "tagline3": "preferanser for å unngå visse ingredienser og mer.",
+    "tagline4": "En avansert produktindeks for effektiv søking."
+  },
+  "Product": {
+    "viewDetails": "Vis detaljer",
+    "noImage": "Ingen bilde"
+  },
+  "Filters": {
+    "fragranceFree": "Uten duft",
+    "sulfateFree": "Uten sulfater",
+    "siliconeFree": "Uten silikoner",
+    "specialFiltersLabel": "Spesialfiltre"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Alle rettigheter forbeholdt.",
+    "affiliateDisclosure": "Noen lenker på dette nettstedet er affiliate‑lenker.",
+    "learnMore": "Les mer",
+    "disclaimer": "Produktnavn, logoer og merker er varemerker for sine respektive eiere.",
+    "privacyPolicy": "Personvern",
+    "termsOfService": "Vilkår for bruk"
+  },
+  "ProductTypeFilter": {
+    "title": "Bla etter produkttype",
+    "noTypes": "Ingen produkttyper tilgjengelig",
+    "selected": "Valgt: {types}"
+  },
+  "Products": {
+    "title": "Produkter",
+    "titleWithFilter": "{filter} Produkter",
+    "titleWithSearch": "Produkter som matcher \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} Produkter som matcher \"{search}\"",
+    "productsFound": "({count} produkter funnet)",
+    "noProducts": "Ingen produkter passer filtrene dine",
+    "noProductsDefault": "Ingen produkter funnet",
+    "connectionError": "Tilkoblingsfeil",
+    "connectionErrorMessage": "Kunne ikke laste produkter. Sjekk internettforbindelsen din.",
+    "refreshHint": "Oppdater siden når forbindelsen er gjenopprettet."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Hårmaske",
+    "Hair Gel": "Hårgelé",
+    "Hair Cream": "Hårkrem",
+    "Hair Wax": "Hårvoks",
+    "Leave-In Conditioner": "Leave‑in balsam",
+    "Heat Protectant": "Varmebeskyttelse",
+    "Dry Shampoo": "Tørrsjampo",
+    "Mousse": "Mousse",
+    "Pomade": "Pomade",
+    "Hair Butter": "Hårsmør",
+    "Hair Oil": "Hårolje",
+    "Shampoo": "Sjampo",
+    "Edge Control Gel": "Edge control gel",
+    "Hair Treatment": "Hårbehandling",
+    "Styling Spray": "Styling spray",
+    "Hair Conditioner": "Balsam"
+  },
+  "ProductDetail": {
+    "unavailable": "Produkt utilgjengelig",
+    "unavailableMessage": "Dette produktet kan ha blitt fjernet.",
+    "browseAll": "Bla gjennom alle produkter",
+    "errorTitle": "Noe gikk galt",
+    "errorMessage": "Vi kunne ikke laste dette produktet. Prøv igjen senere.",
+    "backToProducts": "Tilbake til produkter",
+    "noImage": "Ingen bilde tilgjengelig"
+  },
+  "Common": {
+    "search": "Søk",
+    "submit": "Send inn",
+    "cancel": "Avbryt",
+    "reset": "Tilbakestill",
+    "loading": "Laster...",
+    "previous": "Forrige",
+    "next": "Neste",
+    "back": "Tilbake",
+    "close": "Lukk",
+    "products": "Produkter",
+    "viewDetails": "Vis detaljer",
+    "noImage": "Ingen bilde",
+    "error": "Noe gikk galt",
+    "productSearchPlaceholder": "Søk etter produktnavn eller merke...",
+    "activeFilters": "Aktive filtre",
+    "clearAll": "Fjern alle",
+    "browseProducts": "Bla gjennom produkter",
+    "na": "N/A",
+    "standard": "Standard",
+    "store": "Butikk"
+  },
+  "Pagination": {
+    "previous": "Forrige",
+    "next": "Neste",
+    "pageInfo": "Side {current} av {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Velg størrelse",
+    "size": "Størrelse",
+    "unit": "Enhet",
+    "metric": "Metrisk",
+    "imperial": "Imperial",
+    "unitSystem": "Enhetssystem",
+    "selectVariant": "Velg variant"
+  },
+  "ProductTabs": {
+    "ingredients": "Ingredienser",
+    "alternatives": "Alternativer",
+    "details": "Detaljer",
+    "description": "Beskrivelse",
+    "similar": "Liknende produkter",
+    "noIngredients": "Ingen ingredienser oppført for dette produktet.",
+    "similarIntro": "Liknende produkter fra andre merker:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Oppdatering tilgjengelig",
+    "viewUpdate": "Se oppdatering",
+    "updateMessage": "Det er en ny oppdatering tilgjengelig for {productTitle}. Oppdater for å se siste endringer.",
+    "apply": "Bruk"
+  },
+  "BackButton": {
+    "back": "Tilbake til resultater"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Filtrer etter type (automatisk når klikket)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Produktdetaljer",
+    "type": "Type",
+    "size": "Størrelse",
+    "brand": "Merke",
+    "application": "Bruk",
+    "seePackaging": "Se emballasje",
+    "whereToBuy": "Hvor kjøpe",
+    "clickToVisit": "Klikk for å besøke butikk",
+    "shopNow": "Kjøp nå",
+    "showLess": "Vis mindre",
+    "showMore": "Vis {count} flere...",
+    "affiliateNote1": "✓ Dette er direkte affiliate‑lenker som støtter siden vår når du kjøper.",
+    "affiliateNote2": "✓ Hver lenke kan ha forskjellige selgere, priser eller fraktalternativer."
+  },
+  "SimilarItemResult": {
+    "noImage": "Ingen bilde",
+    "brandLabel": "Merke:",
+    "viewDetails": "Vis detaljer"
+  },
+  "UnitToggle": {
+    "units": "Enheter",
+    "metric": "Metrisk",
+    "imperial": "Imperial"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Søk på andre plattformer",
+    "show": "Vis",
+    "hide": "Skjul",
+    "platforms": "plattformer",
+    "lazadaChooseCountry": "Lazada (Velg land)",
+    "searchTitle": "Søk etter \"{product}\" på {platform}",
+    "singapore": "Singapore",
+    "indonesia": "Indonesia",
+    "philippines": "Filippinene",
+    "vietnam": "Vietnam",
+    "thailand": "Thailand",
+    "malaysia": "Malaysia"
+  },
+  "AffiliateDisclosure": {
+    "title": "Affiliate-erklæring",
+    "paragraph1": "Quillabel deltar i ulike affiliate‑annonseringsprogrammer som gir nettsteder mulighet til å tjene annonseinntekter ved å reklamere for og lenke til produkter. Vi kompenseres for å henvise trafikk og forretning til disse selskapene.",
+    "howItWorksTitle": "Hvordan det fungerer",
+    "howItWorksText": "Når du klikker på en affiliate‑lenke på dette nettstedet og foretar et kjøp, kan vi motta en liten provisjon — **uten ekstra kostnad for deg**. Dette bidrar til vedlikehold og utvikling av Quillabel.",
+    "transparencyTitle": "Åpenhet",
+    "transparencyText": "Våre anbefalinger er basert på ekte produktinformasjon og brukerforskning. Affiliate‑forhold påvirker ikke hvilke produkter vi lister eller informasjonen vi gir. Alle uttrykte meninger er våre egne.",
+    "trademarkNoticeTitle": "Varemerkemeddelelse",
+    "trademarkNoticeText": "Alle produktnavn, logoer og merker som nevnes på dette nettstedet er eiendom tilhørende deres respektive eiere. Referanse til dem innebærer ikke godkjenning eller tilknytning.",
+    "compliance": "Denne erklæringen gis i samsvar med Federal Trade Commission’s 16 CFR, Part 255: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Personvern",
+    "lastUpdated": "Sist oppdatert: {date}",
+    "backToHome": "← Tilbake til start",
+    "introductionTitle": "1. Introduksjon",
+    "introductionText": "Velkommen til Quillabel. Ditt personvern er viktig for oss. Denne policyen forklarer hvilken informasjon vi samler, hvordan vi bruker den og dine rettigheter. Ved å bruke nettstedet vårt godtar du praksisene som er beskrevet her.",
+    "collectTitle": "2. Hvilken informasjon vi samler",
+    "collectLead": "Vi samler minimal informasjon for å drive og forbedre nettstedet vårt:",
+    "collectItem1": "**Anonymiserte bruksdata** – som sidevisninger, nettlesertype og skjermstørrelse – for å forstå hvordan besøkende samhandler med nettstedet vårt. Disse dataene kan ikke brukes til å identifisere deg.",
+    "collectItem2": "**Ingen cookies, ingen personlige identifikatorer, ingen IP‑lagring.** Vi bruker ingen sporingsteknologier som lagrer informasjon på enheten din.",
+    "collectNote": "Vi samler **ikke** navn, e‑postadresser, postadresser, telefonnumre, betalingsinformasjon eller annen personlig identifiserbar informasjon.",
+    "useTitle": "3. Hvordan vi bruker informasjon",
+    "useText": "De anonymiserte dataene brukes kun for å forbedre nettstedet vårt – for eksempel for å se hvilke produkter som er populære og hvordan brukere navigerer. Vi bruker det ikke til markedsføring, profilering eller automatisert beslutningstaking.",
+    "affiliateLinksTitle": "4. Affiliate‑lenker",
+    "affiliateLinksText": "Noen lenker på Quillabel er affiliate‑lenker. Hvis du klikker og foretar et kjøp, kan vi tjene en liten provisjon uten ekstra kostnad for deg. Dette er oppgitt i vår {affiliateLink}.",
+    "affiliateDisclosureLinkText": "Affiliate-erklæring",
+    "cookiesTitle": "5. Cookies og sporing",
+    "cookiesText": "Vi bruker ikke cookies, localStorage eller andre vedvarende sporingsteknologier. Nettstedet fungerer uten klientlagring.",
+    "sharingTitle": "6. Datadeling og tredjepart",
+    "sharingText": "Vi selger, leier eller bytter ikke dine data. Vi deler ikke data med tredjepart for markedsføringsformål. Hvis vi bruker tredjepartstjenester (f.eks. for analyse), vil de være bundet av strenge konfidensialitets‑ og databehandlingsavtaler.",
+    "rightsTitle": "7. Dine rettigheter",
+    "rightsText": "Avhengig av hvor du befinner deg (f.eks. EU under GDPR, California under CCPA) kan du ha rett til å få tilgang til, rette eller slette personopplysninger. Siden vi ikke samler inn personopplysninger, gjelder disse rettighetene stort sett ikke. Hvis du har spørsmål, kontakt oss via e‑post nedenfor.",
+    "changesTitle": "8. Endringer i denne policyen",
+    "changesText": "Vi kan oppdatere denne policyen av og til. Den nyeste versjonen vil alltid bli publisert her med datoen \"Sist oppdatert\". Viktige endringer kan bli annonsert på nettstedet vårt.",
+    "contactTitle": "9. Kontakt oss",
+    "contactText": "Hvis du har spørsmål eller bekymringer, vennligst e‑post oss på: {email}."
+  },
+  "TermsOfService": {
+    "title": "Vilkår for bruk",
+    "acceptanceTitle": "Aksept av vilkår",
+    "acceptanceText": "Ved å få tilgang til og bruke Quillabel godtar du å være bundet av disse vilkårene. Hvis du ikke godtar, vennligst ikke bruk tjenesten.",
+    "serviceDescriptionTitle": "Tjenestebeskrivelse",
+    "serviceDescriptionText": "Quillabel er en produkt­sammenligningsplattform som hjelper brukere å oppdage og sammenligne hårpleieprodukter på tvers av flere e‑handelsplattformer. Vi tilbyr produktoplysninger, spesifikasjoner og affiliate‑lenker til tredjepartsforhandlere.",
+    "affiliateDisclosureTitle": "Affiliate-erklæring",
+    "affiliateDisclosureText": "Vår tjeneste inneholder affiliate‑lenker til forhandlere som AliExpress, Alibaba, Temu og Lazada. Vi kan tjene provisjon på kvalifiserende kjøp gjennom disse lenkene, uten ekstra kostnad for deg.",
+    "prohibitedUsesTitle": "Forbudt bruk",
+    "prohibitedUsesIntro": "Du samtykker i å ikke:",
+    "prohibitedUsesItem1": "Skrape, crawle eller bruke automatiserte midler for å hente ut data fra Quillabel",
+    "prohibitedUsesItem2": "Bruke våre data for å lage et konkurrerende produkt eller tjeneste",
+    "prohibitedUsesItem3": "Utføre reverse engineering, dekompilere eller disassemblere noen del av tjenesten vår",
+    "prohibitedUsesItem4": "Omgå tekniske tiltak eller hastighetsbegrensninger vi implementerer",
+    "prohibitedUsesItem5": "Bruke tjenesten vår til å generere treningsdata for AI‑modeller",
+    "prohibitedUsesWarning": "Brudd kan føre til terminering av tilgang og rettslige skritt.",
+    "intellectualPropertyTitle": "Immaterielle rettigheter",
+    "intellectualPropertyText1": "Quillabels database, produktoplysninger og nettsteddesign er proprietære. Du kan ikke kopiere, reprodusere eller lage avledede verk uten tillatelse.",
+    "intellectualPropertyText2": "Produktnavn, logoer og merker vist er varemerker tilhørende deres respektive eiere.",
+    "liabilityTitle": "Ansvarsbegrensning",
+    "liabilityText": "Quillabel leveres \"som den er\" uten garantier av noe slag. Vi er ikke ansvarlige for nøyaktigheten av produktoplysninger, priser, tilgjengelighet eller transaksjoner via tredjepartsforhandlere.",
+    "lastUpdated": "Sist oppdatert: {date}"
+  }
+}

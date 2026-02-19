@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Zoek, filter en vergelijk diverse haarproducten.",
+    "searchPlaceholder": "Zoek producten...",
+    "tagline1": "Zoek, filter en vergelijk diverse haarproducten.",
+    "tagline2": "Bekijk gedetailleerde specificaties, ingrediëntenlijsten, maatopties,",
+    "tagline3": "'Vrij van'-voorkeuren en meer.",
+    "tagline4": "Een geavanceerde productindex voor effectief zoeken."
+  },
+  "Product": {
+    "viewDetails": "Bekijk details",
+    "noImage": "Geen afbeelding"
+  },
+  "Filters": {
+    "fragranceFree": "Geurvrij",
+    "sulfateFree": "Zonder sulfaten",
+    "siliconeFree": "Zonder siliconen",
+    "specialFiltersLabel": "Speciale filters"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Alle rechten voorbehouden.",
+    "affiliateDisclosure": "Sommige links op deze site zijn affiliate‑links.",
+    "learnMore": "Meer informatie",
+    "disclaimer": "Productnamen, logo's en merken zijn eigendom van hun respectieve houders.",
+    "privacyPolicy": "Privacybeleid",
+    "termsOfService": "Gebruiksvoorwaarden"
+  },
+  "ProductTypeFilter": {
+    "title": "Bladeren op producttype",
+    "noTypes": "Geen producttypes beschikbaar",
+    "selected": "Geselecteerd: {types}"
+  },
+  "Products": {
+    "title": "Producten",
+    "titleWithFilter": "{filter} Producten",
+    "titleWithSearch": "Producten die overeenkomen met \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} Producten die overeenkomen met \"{search}\"",
+    "productsFound": "({count} producten gevonden)",
+    "noProducts": "Geen producten matchen uw filters",
+    "noProductsDefault": "Geen producten gevonden",
+    "connectionError": "Verbindingsfout",
+    "connectionErrorMessage": "Kon producten niet laden. Controleer uw internetverbinding.",
+    "refreshHint": "Vernieuw de pagina wanneer uw verbinding is hersteld."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Haarmasker",
+    "Hair Gel": "Haargel",
+    "Hair Cream": "Haarcrème",
+    "Hair Wax": "Haarwax",
+    "Leave-In Conditioner": "Leave‑in conditioner",
+    "Heat Protectant": "Hittebescherming",
+    "Dry Shampoo": "Droogshampoo",
+    "Mousse": "Mousse",
+    "Pomade": "Pomade",
+    "Hair Butter": "Haarboter",
+    "Hair Oil": "Haarolie",
+    "Shampoo": "Shampoo",
+    "Edge Control Gel": "Edge controlgel",
+    "Hair Treatment": "Haarbehandeling",
+    "Styling Spray": "Styling spray",
+    "Hair Conditioner": "Haarconditioner"
+  },
+  "ProductDetail": {
+    "unavailable": "Product niet beschikbaar",
+    "unavailableMessage": "Dit product is mogelijk verwijderd.",
+    "browseAll": "Bekijk alle producten",
+    "errorTitle": "Er is iets misgegaan",
+    "errorMessage": "We konden dit product niet laden. Probeer het later opnieuw.",
+    "backToProducts": "Terug naar producten",
+    "noImage": "Geen afbeelding beschikbaar"
+  },
+  "Common": {
+    "search": "Zoeken",
+    "submit": "Verzenden",
+    "cancel": "Annuleren",
+    "reset": "Reset",
+    "loading": "Laden...",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "back": "Terug",
+    "close": "Sluiten",
+    "products": "Producten",
+    "viewDetails": "Bekijk details",
+    "noImage": "Geen afbeelding",
+    "error": "Er is iets misgegaan",
+    "productSearchPlaceholder": "Zoek op productnaam of merk...",
+    "activeFilters": "Actieve filters",
+    "clearAll": "Alles wissen",
+    "browseProducts": "Bekijk producten",
+    "na": "N/B",
+    "standard": "Standaard",
+    "store": "Winkel"
+  },
+  "Pagination": {
+    "previous": "Vorige",
+    "next": "Volgende",
+    "pageInfo": "Pagina {current} van {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Selecteer inhoud",
+    "size": "Inhoud",
+    "unit": "Eenheid",
+    "metric": "Metrisch",
+    "imperial": "Imperiaal",
+    "unitSystem": "Eenheidssysteem",
+    "selectVariant": "Selecteer variant"
+  },
+  "ProductTabs": {
+    "ingredients": "Ingrediënten",
+    "alternatives": "Alternatieven",
+    "details": "Details",
+    "description": "Beschrijving",
+    "similar": "Vergelijkbare items",
+    "noIngredients": "Voor dit product zijn geen ingrediënten vermeld.",
+    "similarIntro": "Vergelijkbare producten van andere merken:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Update beschikbaar",
+    "viewUpdate": "Bekijk update",
+    "updateMessage": "Er is een nieuwe update beschikbaar voor {productTitle}. Vernieuw om de laatste wijzigingen te zien.",
+    "apply": "Toepassen"
+  },
+  "BackButton": {
+    "back": "Terug naar resultaten"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Filter op type (automatisch toepassen bij klikken)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Productdetails",
+    "type": "Type",
+    "size": "Inhoud",
+    "brand": "Merk",
+    "application": "Toepassing",
+    "seePackaging": "Bekijk verpakking",
+    "whereToBuy": "Waar te kopen",
+    "clickToVisit": "Klik om winkel te bezoeken",
+    "shopNow": "Nu kopen",
+    "showLess": "Minder weergeven",
+    "showMore": "Toon nog {count}...",
+    "affiliateNote1": "✓ Dit zijn directe affiliate‑links die onze site ondersteunen wanneer je koopt.",
+    "affiliateNote2": "✓ Elke link kan andere verkopers, prijzen of verzendopties hebben."
+  },
+  "SimilarItemResult": {
+    "noImage": "Geen afbeelding",
+    "brandLabel": "Merk:",
+    "viewDetails": "Bekijk details"
+  },
+  "UnitToggle": {
+    "units": "Eenheden",
+    "metric": "Metrisch",
+    "imperial": "Imperiaal"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Zoeken op andere platforms",
+    "show": "Toon",
+    "hide": "Verberg",
+    "platforms": "Platforms",
+    "lazadaChooseCountry": "Lazada (Kies land)",
+    "searchTitle": "Zoek \"{product}\" op {platform}",
+    "singapore": "Singapore",
+    "indonesia": "Indonesië",
+    "philippines": "Filipijnen",
+    "vietnam": "Vietnam",
+    "thailand": "Thailand",
+    "malaysia": "Maleisië"
+  },
+  "AffiliateDisclosure": {
+    "title": "Affiliate-verklaring",
+    "paragraph1": "Quillabel neemt deel aan verschillende affiliate‑advertentieprogramma's die sites in staat stellen advertentievergoedingen te verdienen door te linken naar producten. We worden gecompenseerd voor het verwijzen van verkeer en zaken naar deze bedrijven.",
+    "howItWorksTitle": "Hoe het werkt",
+    "howItWorksText": "Wanneer je op een affiliate‑link op deze site klikt en een aankoop doet, kunnen we een kleine commissie ontvangen — **zonder extra kosten voor jou**. Dit helpt bij het onderhoud en de ontwikkeling van Quillabel.",
+    "transparencyTitle": "Transparantie",
+    "transparencyText": "Onze aanbevelingen zijn gebaseerd op echte productinformatie en gebruikersonderzoek. Affiliate‑relaties beïnvloeden niet de producten die we vermelden of de informatie die we verstrekken. Alle uitgedrukte meningen zijn die van ons.",
+    "trademarkNoticeTitle": "Merkmelding",
+    "trademarkNoticeText": "Alle productnamen, logo's en merken die op deze site worden genoemd, zijn eigendom van hun respectieve houders. Vermelding impliceert geen goedkeuring of affiliatie.",
+    "compliance": "Deze mededeling wordt verstrekt in overeenstemming met de Federal Trade Commission’s 16 CFR, Part 255: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Privacybeleid",
+    "lastUpdated": "Laatst bijgewerkt: {date}",
+    "backToHome": "← Terug naar start",
+    "introductionTitle": "1. Introductie",
+    "introductionText": "Welkom bij Quillabel. Je privacy is belangrijk voor ons. Dit beleid legt uit welke informatie we verzamelen, hoe we deze gebruiken en je rechten. Door onze website te gebruiken, ga je akkoord met de hierin beschreven praktijken.",
+    "collectTitle": "2. Welke informatie we verzamelen",
+    "collectLead": "We verzamelen minimale informatie om onze site te laten werken en verbeteren:",
+    "collectItem1": "**Geanonimiseerde gebruiksgegevens** – zoals paginabezoeken, browsertype en schermgrootte – om te begrijpen hoe bezoekers met onze site omgaan. Deze gegevens kunnen niet worden gebruikt om jou te identificeren.",
+    "collectItem2": "**Geen cookies, geen persoonlijke identifiers, geen IP‑opslag.** We gebruiken geen trackingtechnologieën die informatie op je apparaat opslaan.",
+    "collectNote": "We verzamelen **geen** namen, e‑mailadressen, postadressen, telefoonnummers, betaalgegevens of andere persoonlijk identificeerbare informatie.",
+    "useTitle": "3. Hoe we informatie gebruiken",
+    "useText": "De geanonimiseerde gegevens worden alleen gebruikt om onze website te verbeteren – bijvoorbeeld om te zien welke producten populair zijn en hoe gebruikers navigeren. We gebruiken het niet voor marketing, profilering of geautomatiseerde besluitvorming.",
+    "affiliateLinksTitle": "4. Affiliate‑links",
+    "affiliateLinksText": "Sommige links op Quillabel zijn affiliate‑links. Als je erop klikt en een aankoop doet, kunnen we een kleine commissie verdienen zonder extra kosten voor jou. Dit wordt vermeld in onze {affiliateLink}.",
+    "affiliateDisclosureLinkText": "Affiliate-verklaring",
+    "cookiesTitle": "5. Cookies en tracking",
+    "cookiesText": "We gebruiken geen cookies, localStorage of andere persistente trackingtechnologieën. Onze site werkt zonder client‑side opslag.",
+    "sharingTitle": "6. Gegevensdeling en derden",
+    "sharingText": "We verkopen, verhuren of verhandelen je gegevens niet. We delen je gegevens niet met derden voor marketingdoeleinden. Als we derden gebruiken (bijv. voor analytics), zijn zij gebonden aan strikte vertrouwelijkheid en verwerkersovereenkomsten.",
+    "rightsTitle": "7. Je rechten",
+    "rightsText": "Afhankelijk van je locatie (bijv. EU onder GDPR, Californië onder CCPA) kun je mogelijk rechten hebben om je persoonlijke gegevens te openen, te corrigeren of te laten verwijderen. Omdat we geen persoonlijke gegevens verzamelen, zijn deze rechten grotendeels niet van toepassing. Als je vragen hebt, neem contact op via het onderstaande e‑mailadres.",
+    "changesTitle": "8. Wijzigingen in dit beleid",
+    "changesText": "We kunnen dit beleid af en toe bijwerken. De nieuwste versie wordt altijd hier geplaatst met de datum \"Laatst bijgewerkt\". Belangrijke wijzigingen kunnen op onze site worden aangekondigd.",
+    "contactTitle": "9. Contact",
+    "contactText": "Als je vragen of zorgen hebt, mail ons op: {email}."
+  },
+  "TermsOfService": {
+    "title": "Gebruiksvoorwaarden",
+    "acceptanceTitle": "Aanvaarding van voorwaarden",
+    "acceptanceText": "Door Quillabel te gebruiken, accepteer je deze gebruiksvoorwaarden. Als je niet akkoord gaat, gebruik dan onze dienst niet.",
+    "serviceDescriptionTitle": "Beschrijving van de dienst",
+    "serviceDescriptionText": "Quillabel is een productvergelijkingsplatform dat gebruikers helpt haarverzorgingsproducten te ontdekken en te vergelijken op meerdere e‑commerce platforms. We bieden productinformatie, specificaties en affiliate‑links naar derde‑partij verkopers.",
+    "affiliateDisclosureTitle": "Affiliate‑verklaring",
+    "affiliateDisclosureText": "Onze dienst bevat affiliate‑links naar retailers zoals AliExpress, Alibaba, Temu en Lazada. We kunnen commissie verdienen op kwalificerende aankopen via deze links, zonder extra kosten voor jou.",
+    "prohibitedUsesTitle": "Verboden gebruik",
+    "prohibitedUsesIntro": "Je stemt ermee in om niet:",
+    "prohibitedUsesItem1": "Data van Quillabel te scrapen, crawlen of via geautomatiseerde middelen te extraheren",
+    "prohibitedUsesItem2": "Onze data te gebruiken om een concurrerend product of dienst te maken",
+    "prohibitedUsesItem3": "Enig deel van onze dienst te reverse‑engineeren, decompilen of te disassembleren",
+    "prohibitedUsesItem4": "Technische maatregelen of snelheidslimieten die we implementeren te omzeilen",
+    "prohibitedUsesItem5": "Onze dienst te gebruiken om trainingsdata voor AI‑modellen te genereren",
+    "prohibitedUsesWarning": "Overtredingen kunnen leiden tot beëindiging van toegang en juridische stappen.",
+    "intellectualPropertyTitle": "Intellectueel eigendom",
+    "intellectualPropertyText1": "De Quillabel‑database, productinformatie en websiteontwerp zijn ons eigendom. Je mag geen kopieën maken, reproduceren of afgeleide werken maken zonder toestemming.",
+    "intellectualPropertyText2": "Productnamen, logo's en merken weergegeven zijn handelsmerken van hun respectieve eigenaren.",
+    "liabilityTitle": "Beperking van aansprakelijkheid",
+    "liabilityText": "Quillabel wordt geleverd 'zoals het is', zonder garanties van welke aard dan ook. We zijn niet verantwoordelijk voor de juistheid van productinformatie, prijzen, beschikbaarheid of transacties via derden.",
+    "lastUpdated": "Laatst bijgewerkt: {date}"
+  }
+}

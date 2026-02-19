@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Otsi, filtreeri ja võrdle erinevaid juuksehooldustooteid.",
+    "searchPlaceholder": "Otsi tooteid...",
+    "tagline1": "Otsi, filtreeri ja võrdle erinevaid juuksehooldustooteid.",
+    "tagline2": "Sirvige üksikasjalikke spetsifikatsioone, koostisosade loendeid, suuruse valikuid,",
+    "tagline3": "lisandivabad eelistusi ja palju muud.",
+    "tagline4": "Tõhusaks otsimiseks täiustatud tooteloend."
+  },
+  "Product": {
+    "viewDetails": "Vaata üksikasju",
+    "noImage": "Pilt puudub"
+  },
+  "Filters": {
+    "fragranceFree": "Lõhnatu",
+    "sulfateFree": "Ilma sulfaatideta",
+    "siliconeFree": "Ilma silikoonideta",
+    "specialFiltersLabel": "Erifiltrid"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Kõik õigused kaitstud.",
+    "affiliateDisclosure": "Mõned selle saidi lingid on affiliate‑lingid.",
+    "learnMore": "Lisateave",
+    "disclaimer": "Tootenimed, logod ja kaubamärgid kuuluvad nende vastavatele omanikele.",
+    "privacyPolicy": "Privaatsuspoliitika",
+    "termsOfService": "Kasutustingimused"
+  },
+  "ProductTypeFilter": {
+    "title": "Sirvi toote tüübi järgi",
+    "noTypes": "Tootetüüpe pole saadaval",
+    "selected": "Valitud: {types}"
+  },
+  "Products": {
+    "title": "Tooted",
+    "titleWithFilter": "{filter} Tooted",
+    "titleWithSearch": "Tooted, mis vastavad \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} Tooted, mis vastavad \"{search}\"",
+    "productsFound": "({count} toodet leitud)",
+    "noProducts": "Ükski toode ei vasta teie filtritele",
+    "noProductsDefault": "Tooteid ei leitud",
+    "connectionError": "Ühenduse viga",
+    "connectionErrorMessage": "Tooteid ei saanud laadida. Kontrollige oma internetiühendust.",
+    "refreshHint": "Värskendage lehte, kui ühendus taastub."
+  },
+  "ProductTypes": {
+    "Serum": "Seerum",
+    "Hair Mask": "Juuksemask",
+    "Hair Gel": "Juuksegeel",
+    "Hair Cream": "Juuksekreem",
+    "Hair Wax": "Juuksevaha",
+    "Leave-In Conditioner": "Leave‑in palsam",
+    "Heat Protectant": "Kuumakaitse",
+    "Dry Shampoo": "Kuivšampoon",
+    "Mousse": "Vahukreem",
+    "Pomade": "Pomade",
+    "Hair Butter": "Juuksevõi",
+    "Hair Oil": "Juukseõli",
+    "Shampoo": "Šampoon",
+    "Edge Control Gel": "Juuksepiiri kujundusgeel",
+    "Hair Treatment": "Juuksehooldus",
+    "Styling Spray": "Stiilisprei",
+    "Hair Conditioner": "Palsam"
+  },
+  "ProductDetail": {
+    "unavailable": "Toode pole saadaval",
+    "unavailableMessage": "See toode võidi eemaldada.",
+    "browseAll": "Sirvi kõiki tooteid",
+    "errorTitle": "Midagi läks valesti",
+    "errorMessage": "Me ei saanud seda toodet laadida. Proovige hiljem uuesti.",
+    "backToProducts": "Tagasi toodete juurde",
+    "noImage": "Pilt pole saadaval"
+  },
+  "Common": {
+    "search": "Otsi",
+    "submit": "Esita",
+    "cancel": "Tühista",
+    "reset": "Lähtesta",
+    "loading": "Laadimine...",
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "back": "Tagasi",
+    "close": "Sulge",
+    "products": "Tooted",
+    "viewDetails": "Vaata üksikasju",
+    "noImage": "Pilt puudub",
+    "error": "Midagi läks valesti",
+    "productSearchPlaceholder": "Otsi toote nime või brändi järgi...",
+    "activeFilters": "Aktiivsed filtrid",
+    "clearAll": "Tühjenda kõik",
+    "browseProducts": "Sirvi tooteid",
+    "na": "N/P",
+    "standard": "Standard",
+    "store": "Pood"
+  },
+  "Pagination": {
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "pageInfo": "Leht {current} / {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Vali suurus",
+    "size": "Suurus",
+    "unit": "Ühik",
+    "metric": "Metriline",
+    "imperial": "Imperiaalne",
+    "unitSystem": "Ühikute süsteem",
+    "selectVariant": "Vali variant"
+  },
+  "ProductTabs": {
+    "ingredients": "Koostisosad",
+    "alternatives": "Alternatiivid",
+    "details": "Üksikasjad",
+    "description": "Kirjeldus",
+    "similar": "Sarnased tooted",
+    "noIngredients": "Selle toote kohta pole koostisosade loendit.",
+    "similarIntro": "Sarnased tooted teistelt brändidelt:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Uuendus saadaval",
+    "viewUpdate": "Vaata uuendust",
+    "updateMessage": "{productTitle} jaoks on saadaval uus uuendus. Värskendage, et näha viimaseid muudatusi.",
+    "apply": "Rakenda"
+  },
+  "BackButton": {
+    "back": "Tagasi tulemuste juurde"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Filtreeri tüübi järgi (klõpsamisel rakendub automaatselt)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Toote üksikasjad",
+    "type": "Tüüp",
+    "size": "Suurus",
+    "brand": "Bränd",
+    "application": "Kasutamine",
+    "seePackaging": "Vaata pakendit",
+    "whereToBuy": "Kus osta",
+    "clickToVisit": "Klõpsake, et külastada poodi",
+    "shopNow": "Osta nüüd",
+    "showLess": "Näita vähem",
+    "showMore": "Näita veel {count}...",
+    "affiliateNote1": "✓ Need on otsesed affiliate‑lingid, mis toetavad meie saidi tööd, kui ostate.",
+    "affiliateNote2": "✓ Iga link võib viia erinevate müüjate, hindade või saatmisvõimalusteni."
+  },
+  "SimilarItemResult": {
+    "noImage": "Pilt puudub",
+    "brandLabel": "Bränd:",
+    "viewDetails": "Vaata üksikasju"
+  },
+  "UnitToggle": {
+    "units": "Ühikud",
+    "metric": "Metriline",
+    "imperial": "Imperiaalne"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Otsi teistel platvormidel",
+    "show": "Näita",
+    "hide": "Peida",
+    "platforms": "platvormid",
+    "lazadaChooseCountry": "Lazada (Vali riik)",
+    "searchTitle": "Otsi \"{product}\" platvormil {platform}",
+    "singapore": "Singapore",
+    "indonesia": "Indoneesia",
+    "philippines": "Filipiinid",
+    "vietnam": "Vietnam",
+    "thailand": "Tai",
+    "malaysia": "Malaisia"
+  },
+  "AffiliateDisclosure": {
+    "title": "Affiliate avaldus",
+    "paragraph1": "Quillabel osaleb mitmetes affiliate reklaamiprogrammides, mis annavad saitidele võimaluse teenida reklaamitulusid, reklaamides ja lingites tooteid. Meile makstakse tasu, kui suuname neile ettevõtetele liiklust ja tehinguid.",
+    "howItWorksTitle": "Kuidas see toimib",
+    "howItWorksText": "Kui klõpsate sellel saidil affiliate‑lingil ja sooritate ostu, võime saada väikese komisjonitasu — **ilma lisatasuta teie jaoks**. See aitab toetada Quillabeli hooldust ja arengut.",
+    "transparencyTitle": "Läbipaistvus",
+    "transparencyText": "Meie soovitused põhinevad tõelistel tooteteabelitel ja kasutusuuringutel. Affiliate‑suhted ei mõjuta tooteid, mida loetleme, ega teavet, mida anname. Kõik avaldatud arvamused on meie endi omad.",
+    "trademarkNoticeTitle": "Kaubamärgi teade",
+    "trademarkNoticeText": "Kõik sellel saidil mainitud tootenimed, logod ja kaubamärgid kuuluvad nende vastavatele omanikele.",
+    "compliance": "See avaldus on esitatud vastavuses Federal Trade Commissioni 16 CFR, osa 255 juhistega: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Privaatsuspoliitika",
+    "lastUpdated": "Viimati uuendatud: {date}",
+    "backToHome": "← Tagasi avalehele",
+    "introductionTitle": "1. Sissejuhatus",
+    "introductionText": "Tere tulemast Quillabeli. Teie privaatsus on meile oluline. See poliitika selgitab, milliseid andmeid me kogume, kuidas me neid kasutame ja millised on teie õigused. Kasutades meie veebisaiti nõustute siin kirjeldatud tavadega.",
+    "collectTitle": "2. Milliseid andmeid me kogume",
+    "collectLead": "Me kogume minimaalse hulga andmeid saidi toimimiseks ja parendamiseks:",
+    "collectItem1": "**Anonümiseeritud kasutusandmed** – nagu lehevaatamised, brauseri tüüp ja ekraanisuurus – aitavad meil mõista, kuidas külastajad meie saidiga suhtlevad. Neid andmeid ei saa kasutada teie tuvastamiseks.",
+    "collectItem2": "**Pole küpsiseid, pole isikustatud identifikaatoreid, pole IP‑salvestust.** Me ei kasuta jälgimistehnoloogiaid, mis salvestavad teavet teie seadmesse.",
+    "collectNote": "Me ei kogu **nimesid, e‑posti aadresse, postiaadresse, telefoninumbreid, makseandmeid ega muid isikut tuvastavaid andmeid.**",
+    "useTitle": "3. Kuidas me andmeid kasutame",
+    "useText": "Anonümiseeritud andmeid kasutatakse ainult saidi parendamiseks – näiteks et näha, millised tooted on populaarsed ja kuidas kasutajad navigeerivad. Me ei kasuta neid turunduseks, profiliseerimiseks ega automatiseeritud otsusteks.",
+    "affiliateLinksTitle": "4. Affiliate lingid",
+    "affiliateLinksText": "Mõned lingid Quillabelis on affiliate‑lingid. Kui klõpsate ja teete ostu, võime saada väikese komisjonitasu ilma täiendavate kuludeta teile. See on avalikustatud meie {affiliateLink}.",
+    "affiliateDisclosureLinkText": "Affiliate avaldus",
+    "cookiesTitle": "5. Küpsised ja jälgimine",
+    "cookiesText": "Me ei kasuta küpsiseid, localStorage'i ega muid püsivaid jälgimistehnoloogiaid. Meie sait töötab ilma kliendipoolse salvestuseta.",
+    "sharingTitle": "6. Andmete jagamine ja kolmandad osapooled",
+    "sharingText": "Me ei müü, laena ega vaheta teie andmeid. Me ei jaga teie andmeid kolmandate osapooltega turunduseks. Kui kasutame kolmanda osapoole teenuseid (nt analüütika), on nad seotud rangete konfidentsiaalsus‑ ja andmetöötluslepingutega.",
+    "rightsTitle": "7. Teie õigused",
+    "rightsText": "Sõltuvalt teie asukohast (nt EL GDPR või California CCPA) võite omada õigust juurdepääsule, parandamisele või oma isikuandmete kustutamisele. Kuna me ei kogu isikuandmeid, ei ole need õigused enamasti kohaldatavad. Kui teil on küsimusi, võtke ühendust alloleva e‑posti aadressi kaudu.",
+    "changesTitle": "8. Muudatused selles poliitikas",
+    "changesText": "Võime seda poliitikat aeg‑ajalt uuendada. Viimane versioon postitatakse alati siia koos \"Viimati uuendatud\" kuupäevaga. Olulisi muudatusi võidakse teatada saidil.",
+    "contactTitle": "9. Võtke meiega ühendust",
+    "contactText": "Kui teil on küsimusi või muresid, palun saatke e‑post: {email}."
+  },
+  "TermsOfService": {
+    "title": "Kasutustingimused",
+    "acceptanceTitle": "Tingimuste aktsepteerimine",
+    "acceptanceText": "Quillabeli kasutamine tähendab, et nõustute nende kasutustingimustega. Kui te ei nõustu, ärge kasutage meie teenust.",
+    "serviceDescriptionTitle": "Teenuse kirjeldus",
+    "serviceDescriptionText": "Quillabel on toodete võrdlusplatvorm, mis aitab kasutajatel leida ja võrrelda juuksehooldustooteid mitmelt e‑kaubanduse platvormilt. Pakume tooteinfot, spetsifikatsioone ja affiliate‑linke kolmandate osapoolte jaemüüjate juurde.",
+    "affiliateDisclosureTitle": "Affiliate avaldus",
+    "affiliateDisclosureText": "Meie teenus sisaldab affiliate‑linke jaemüüjate juurde nagu AliExpress, Alibaba, Temu ja Lazada. Võime teenida komisjoni kvalifitseeruvate ostude pealt nende linkide kaudu, ilma et see maksaks teile lisaks.",
+    "prohibitedUsesTitle": "Keelatud kasutus",
+    "prohibitedUsesIntro": "Kohustute mitte:",
+    "prohibitedUsesItem1": "kraapima, indekseerima või kasutama automaatseid vahendeid andmete eraldamiseks Quillabelist",
+    "prohibitedUsesItem2": "kasutama meie andmeid konkureeriva toote või teenuse loomiseks",
+    "prohibitedUsesItem3": "teostama pöördprojekteerimist, dekompileerima või lahti võtma meie teenuse ühtki osa",
+    "prohibitedUsesItem4": "ületama tehnilisi kaitsemeetmeid või kiirusepiiranguid, mida me rakendame",
+    "prohibitedUsesItem5": "kasutama meie teenust AI-mudelite treeningandmete genereerimiseks",
+    "prohibitedUsesWarning": "Rikkumised võivad viia juurdepääsu lõpetamiseni ja õiguslike abinõudeni.",
+    "intellectualPropertyTitle": "Intellektuaalomand",
+    "intellectualPropertyText1": "Quillabeli andmebaas, tooteinfo ja veebisaidi kujundus on omand. Ilma loata ei tohi kopeerida, reprodutseerida ega luua tuletatud teoseid.",
+    "intellectualPropertyText2": "Kuvatud tootenimed, logod ja kaubamärgid on nende vastavate omanike kaubamärgid.",
+    "liabilityTitle": "Vastutuse piiramine",
+    "liabilityText": "Quillabel esitatakse \"nagu on\" ilma igasuguste garantiideta. Me ei vastuta tooteinfo, hindade, saadavuse ega kolmandate osapoolte tehingute täpsuse eest.",
+    "lastUpdated": "Viimati uuendatud: {date}"
+  }
+}

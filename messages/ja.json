@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "ヘアケア製品を検索、フィルタ、比較します。",
+    "searchPlaceholder": "製品を検索...",
+    "tagline1": "ヘアケア製品を検索、フィルタ、比較します。",
+    "tagline2": "詳細な仕様、成分リスト、サイズオプションを閲覧、",
+    "tagline3": "無香料、ノン硫酸、シリコンフリー等の好みも確認できます。",
+    "tagline4": "効率的な検索のための高度な製品インデックス。"
+  },
+  "Product": {
+    "viewDetails": "詳細を見る",
+    "noImage": "画像なし"
+  },
+  "Filters": {
+    "fragranceFree": "無香料",
+    "sulfateFree": "硫酸塩フリー",
+    "siliconeFree": "シリコンフリー",
+    "specialFiltersLabel": "特別フィルター"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel。All rights reserved.",
+    "affiliateDisclosure": "本サイトの一部リンクはアフィリエイトリンクです。",
+    "learnMore": "詳しくはこちら",
+    "disclaimer": "製品名、ロゴ、ブランドは各所有者の商標です。",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約"
+  },
+  "ProductTypeFilter": {
+    "title": "製品タイプで閲覧",
+    "noTypes": "利用可能な製品タイプがありません",
+    "selected": "選択済み：{types}"
+  },
+  "Products": {
+    "title": "製品",
+    "titleWithFilter": "{filter} 製品",
+    "titleWithSearch": "「{search}」に一致する製品",
+    "titleWithFilterAndSearch": "{filter} 内の「{search}」に一致する製品",
+    "productsFound": "（{count} 件見つかりました）",
+    "noProducts": "フィルタに一致する製品はありません",
+    "noProductsDefault": "製品が見つかりません",
+    "connectionError": "接続エラー",
+    "connectionErrorMessage": "製品を読み込めません。ネットワークを確認してください。",
+    "refreshHint": "接続が回復したらページを更新してください。"
+  },
+  "ProductTypes": {
+    "Serum": "セラム",
+    "Hair Mask": "ヘアマスク",
+    "Hair Gel": "ヘアジェル",
+    "Hair Cream": "ヘアクリーム",
+    "Hair Wax": "ヘアワックス",
+    "Leave-In Conditioner": "洗い流さないトリートメント",
+    "Heat Protectant": "ヒートプロテクト",
+    "Dry Shampoo": "ドライシャンプー",
+    "Mousse": "ムース",
+    "Pomade": "ポマード",
+    "Hair Butter": "ヘアバター",
+    "Hair Oil": "ヘアオイル",
+    "Shampoo": "シャンプー",
+    "Edge Control Gel": "エッジコントロールジェル",
+    "Hair Treatment": "ヘアトリートメント",
+    "Styling Spray": "スタイリングスプレー",
+    "Hair Conditioner": "コンディショナー"
+  },
+  "ProductDetail": {
+    "unavailable": "製品は利用できません",
+    "unavailableMessage": "この製品は削除された可能性があります。",
+    "browseAll": "すべての製品を閲覧",
+    "errorTitle": "エラーが発生しました",
+    "errorMessage": "製品情報を取得できませんでした。後でもう一度お試しください。",
+    "backToProducts": "製品一覧に戻る",
+    "noImage": "利用可能な画像がありません"
+  },
+  "Common": {
+    "search": "検索",
+    "submit": "送信",
+    "cancel": "キャンセル",
+    "reset": "リセット",
+    "loading": "読み込み中...",
+    "previous": "前へ",
+    "next": "次へ",
+    "back": "戻る",
+    "close": "閉じる",
+    "products": "製品",
+    "viewDetails": "詳細を見る",
+    "noImage": "画像なし",
+    "error": "エラー",
+    "productSearchPlaceholder": "製品名またはブランドで検索...",
+    "activeFilters": "適用中のフィルター",
+    "clearAll": "すべてクリア",
+    "browseProducts": "製品を閲覧",
+    "na": "該当なし",
+    "standard": "標準",
+    "store": "ショップ"
+  },
+  "Pagination": {
+    "previous": "前へ",
+    "next": "次へ",
+    "pageInfo": "{current} / {total} ページ"
+  },
+  "SizeSelector": {
+    "selectSize": "サイズを選択",
+    "size": "サイズ",
+    "unit": "単位",
+    "metric": "メートル法",
+    "imperial": "インペリアル",
+    "unitSystem": "単位系",
+    "selectVariant": "バリアントを選択"
+  },
+  "ProductTabs": {
+    "ingredients": "成分",
+    "alternatives": "代替品",
+    "details": "詳細",
+    "description": "説明",
+    "similar": "類似製品",
+    "noIngredients": "この製品の成分は記載されていません。",
+    "similarIntro": "他ブランドの類似製品："
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "更新があります",
+    "viewUpdate": "更新を見る",
+    "updateMessage": "{productTitle} に更新があります。最新の変更を見るには更新してください。",
+    "apply": "適用"
+  },
+  "BackButton": {
+    "back": "結果に戻る"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "タイプでフィルタ（クリックで自動適用）"
+  },
+  "ProductSpecs": {
+    "productDetails": "製品情報",
+    "type": "タイプ",
+    "size": "サイズ",
+    "brand": "ブランド",
+    "application": "使用方法",
+    "seePackaging": "パッケージを見る",
+    "whereToBuy": "購入先",
+    "clickToVisit": "ストアに移動",
+    "shopNow": "今すぐ購入",
+    "showLess": "表示を減らす",
+    "showMore": "さらに {count} 件を表示...",
+    "affiliateNote1": "✓ これらはアフィリエイトリンクです。購入がサイトをサポートします。",
+    "affiliateNote2": "✓ 各リンクは販売者、価格、配送オプションが異なる場合があります。"
+  },
+  "SimilarItemResult": {
+    "noImage": "画像なし",
+    "brandLabel": "ブランド：",
+    "viewDetails": "詳細を見る"
+  },
+  "UnitToggle": {
+    "units": "単位",
+    "metric": "メトリック",
+    "imperial": "インペリアル"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "他のプラットフォームで検索",
+    "show": "表示",
+    "hide": "非表示",
+    "platforms": "プラットフォーム",
+    "lazadaChooseCountry": "Lazada（国を選択）",
+    "searchTitle": "{platform}で「{product}」を検索",
+    "singapore": "シンガポール",
+    "indonesia": "インドネシア",
+    "philippines": "フィリピン",
+    "vietnam": "ベトナム",
+    "thailand": "タイ",
+    "malaysia": "マレーシア"
+  },
+  "AffiliateDisclosure": {
+    "title": "アフィリエイト開示",
+    "paragraph1": "Quillabelは複数のアフィリエイト広告プログラムに参加しており、製品の宣伝やリンクを通じて手数料を得ることがあります。これらの企業にトラフィックや販売をもたらした場合、報酬を受け取ることがあります。",
+    "howItWorksTitle": "仕組み",
+    "howItWorksText": "当サイトのアフィリエイトリンクをクリックして購入が行われた場合、少額の手数料を受け取ることがあります — **追加料金は発生しません**。この収益はQuillabelの運営・開発に役立ちます。",
+    "transparencyTitle": "透明性",
+    "transparencyText": "当社の推奨は製品情報とユーザー調査に基づいており、アフィリエイト関係が掲載製品や情報に影響を与えることはありません。意見は当社のものです。",
+    "trademarkNoticeTitle": "商標に関する注意",
+    "trademarkNoticeText": "当サイトで言及されている製品名、ロゴ、ブランドはそれぞれの所有者の財産です。言及は推奨や提携を意味するものではありません。",
+    "compliance": "この開示はFTCの 16 CFR Part 255: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising\" に準拠しています。"
+  },
+  "PrivacyPolicy": {
+    "title": "プライバシーポリシー",
+    "lastUpdated": "最終更新：{date}",
+    "backToHome": "← ホームに戻る",
+    "introductionTitle": "1. はじめに",
+    "introductionText": "Quillabelへようこそ。お客様のプライバシーは重要です。本ポリシーでは当社が収集する情報、使用方法、およびお客様の権利について説明します。本サイトを使用することで、本ポリシーに同意したものとみなされます。",
+    "collectTitle": "2. 収集する情報",
+    "collectLead": "当社はサイト運営と改善のために最小限の情報のみを収集します：",
+    "collectItem1": "**匿名化された使用データ** — ページビュー、ブラウザ種別、画面サイズなど。訪問者の行動理解に使用され、個人を特定することはできません。",
+    "collectItem2": "**クッキーなし、個人識別子なし、IP保存なし。** デバイスに情報を保存するトラッキング技術は使用していません。",
+    "collectNote": "氏名、メールアドレス、郵送先、電話番号、支払情報またはその他の個人識別情報は収集しません。",
+    "useTitle": "3. 情報の使用方法",
+    "useText": "匿名データはサイト改善のためにのみ使用します — どの製品が人気か、ユーザーの閲覧方法などを把握するためです。マーケティング、プロファイリング、自動決定には使用しません。",
+    "affiliateLinksTitle": "4. アフィリエイトリンク",
+    "affiliateLinksText": "Quillabelの一部リンクはアフィリエイトリンクです。クリック後に購入が発生した場合、当社は手数料を受け取る場合があります（追加料金は発生しません）。これは当社の {affiliateLink} に示されています。",
+    "affiliateDisclosureLinkText": "アフィリエイト開示",
+    "cookiesTitle": "5. クッキーとトラッキング",
+    "cookiesText": "クッキー、localStorage、または恒久的なトラッキング技術は使用していません。クライアント側の保存がなくてもサイトは動作します。",
+    "sharingTitle": "6. データ共有と第三者",
+    "sharingText": "当社はお客様の情報を販売、賃貸、交換することはありません。マーケティング目的で第三者と共有することもありません。分析等に第三者サービスを利用する場合、厳格な機密保持とデータ処理契約が適用されます。",
+    "rightsTitle": "7. お客様の権利",
+    "rightsText": "居住地に応じて（例：EUのGDPR、カリフォルニアのCCPA）個人データへのアクセス、訂正、削除の権利を有する場合があります。当社は個人データを収集していないため、これらの権利は一般的に適用されませんが、ご質問があればメールでお問い合わせください。",
+    "changesTitle": "8. ポリシーの変更",
+    "changesText": "本ポリシーは随時更新されることがあります。最新バージョンは常にここに掲載され「最終更新」日が記載されます。重要な変更はサイト上で告知されます。",
+    "contactTitle": "9. お問い合わせ",
+    "contactText": "ご質問や懸念がある場合は、次のメールアドレスまでご連絡ください：{email}。"
+  },
+  "TermsOfService": {
+    "title": "利用規約",
+    "acceptanceTitle": "利用の承諾",
+    "acceptanceText": "Quillabelの利用またはアクセスにより、本利用規約に同意したものとみなされます。異議がある場合はサービスを利用しないでください。",
+    "serviceDescriptionTitle": "サービスの説明",
+    "serviceDescriptionText": "Quillabelは製品比較プラットフォームであり、複数のECプラットフォームでヘアケア製品を見つけて比較するのに役立ちます。製品情報、仕様、サードパーティ小売業者へのアフィリエイトリンクを提供します。",
+    "affiliateDisclosureTitle": "アフィリエイト開示",
+    "affiliateDisclosureText": "当サービスにはAliExpress、Alibaba、Temu、Lazadaなどの小売業者へのアフィリエイトリンクが含まれます。これらのリンク経由の適格な購入により手数料を得る場合がありますが、追加費用は発生しません。",
+    "prohibitedUsesTitle": "禁止事項",
+    "prohibitedUsesIntro": "以下の行為を行わないことに同意します：",
+    "prohibitedUsesItem1": "Quillabelからデータをスクレイピング、クロール、または自動化手段で抽出すること",
+    "prohibitedUsesItem2": "当社のデータを使用して競合する製品やサービスを作成すること",
+    "prohibitedUsesItem3": "当社サービスの一部をリバースエンジニアリング、デコンパイル、または分解すること",
+    "prohibitedUsesItem4": "当社が実装した技術的手段やレート制限を回避すること",
+    "prohibitedUsesItem5": "当社のサービスを使用してAIモデルのトレーニング用データを生成すること",
+    "prohibitedUsesWarning": "違反した場合、アクセスの停止や法的措置につながる可能性があります。",
+    "intellectualPropertyTitle": "知的財産",
+    "intellectualPropertyText1": "Quillabelのデータベース、製品情報、サイトデザインは当社の資産です。許可なくコピー、複製、派生物の作成を行うことはできません。",
+    "intellectualPropertyText2": "表示される製品名、ロゴ、ブランドは各所有者の商標です。",
+    "liabilityTitle": "責任の制限",
+    "liabilityText": "Quillabelは現状有姿で提供され、いかなる種類の保証も行いません。製品情報、価格、在庫、またはサードパーティ小売業者を通じた取引に関して当社は責任を負いません。",
+    "lastUpdated": "最終更新：{date}"
+  }
+}

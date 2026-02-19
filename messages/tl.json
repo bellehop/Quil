@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Maghanap, i-filter, at ihambing ang iba't ibang produkto para sa buhok.",
+    "searchPlaceholder": "Maghanap ng mga produkto...",
+    "tagline1": "Maghanap, i-filter, at ihambing ang iba't ibang produkto para sa buhok.",
+    "tagline2": "Mag-browse ng detalyadong specs, listahan ng sangkap, mga opsyon sa sukat,",
+    "tagline3": "mga preference na free‑from, at iba pa.",
+    "tagline4": "Isang advanced na product index para sa epektibong paghahanap."
+  },
+  "Product": {
+    "viewDetails": "Tingnan ang Detalye",
+    "noImage": "Walang Larawan"
+  },
+  "Filters": {
+    "fragranceFree": "Walang Amoy",
+    "sulfateFree": "Walang Sulfate",
+    "siliconeFree": "Walang Silicone",
+    "specialFiltersLabel": "Mga Espesyal na Filter"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Lahat ng karapatan ay nakalaan.",
+    "affiliateDisclosure": "Ang ilan sa mga link sa site na ito ay affiliate links.",
+    "learnMore": "Alamin pa",
+    "disclaimer": "Ang mga pangalan ng produkto, logo, at tatak ay trademark ng kani-kanilang may-ari.",
+    "privacyPolicy": "Patakaran sa Privacy",
+    "termsOfService": "Mga Tuntunin ng Serbisyo"
+  },
+  "ProductTypeFilter": {
+    "title": "Mag-browse ayon sa Uri ng Produkto",
+    "noTypes": "Walang available na uri ng produkto",
+    "selected": "Napili: {types}"
+  },
+  "Products": {
+    "title": "Mga Produkto",
+    "titleWithFilter": "{filter} Mga Produkto",
+    "titleWithSearch": "Mga produktong tumutugma sa \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} - Mga produktong tumutugma sa \"{search}\"",
+    "productsFound": "({count} mga produktong nahanap)",
+    "noProducts": "Walang mga produkto na tumutugma sa iyong mga filter",
+    "noProductsDefault": "Walang nahanap na produkto",
+    "connectionError": "Error sa Koneksyon",
+    "connectionErrorMessage": "Hindi ma-load ang mga produkto. Pakisuri ang iyong internet connection.",
+    "refreshHint": "I-refresh ang pahina kapag naibalik ang koneksyon."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Hair Mask",
+    "Hair Gel": "Hair Gel",
+    "Hair Cream": "Hair Cream",
+    "Hair Wax": "Hair Wax",
+    "Leave-In Conditioner": "Leave-In Conditioner",
+    "Heat Protectant": "Heat Protectant",
+    "Dry Shampoo": "Dry Shampoo",
+    "Mousse": "Mousse",
+    "Pomade": "Pomade",
+    "Hair Butter": "Hair Butter",
+    "Hair Oil": "Hair Oil",
+    "Shampoo": "Shampoo",
+    "Edge Control Gel": "Edge Control Gel",
+    "Hair Treatment": "Hair Treatment",
+    "Styling Spray": "Styling Spray",
+    "Hair Conditioner": "Hair Conditioner"
+  },
+  "ProductDetail": {
+    "unavailable": "Hindi Available ang Produkto",
+    "unavailableMessage": "Maaaring naalis na ang produktong ito.",
+    "browseAll": "I-browse ang Lahat ng Produkto",
+    "errorTitle": "May Nagkamali",
+    "errorMessage": "Hindi namin ma-load ang produktong ito. Pakisubukang muli mamaya.",
+    "backToProducts": "Bumalik sa Mga Produkto",
+    "noImage": "Walang Larawang Available"
+  },
+  "Common": {
+    "search": "Hanapin",
+    "submit": "I-submit",
+    "cancel": "Kanselahin",
+    "reset": "I-reset",
+    "loading": "Naglo-load...",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "back": "Bumalik",
+    "close": "Isara",
+    "products": "Mga Produkto",
+    "viewDetails": "Tingnan ang Detalye",
+    "noImage": "Walang Larawan",
+    "error": "May Nagkamali",
+    "productSearchPlaceholder": "Maghanap ayon sa pangalan ng produkto o tatak...",
+    "activeFilters": "Aktibong Mga Filter",
+    "clearAll": "I-clear ang lahat",
+    "browseProducts": "I-browse ang Mga Produkto",
+    "na": "N/A",
+    "standard": "Standard",
+    "store": "Tindahan"
+  },
+  "Pagination": {
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "pageInfo": "Pahina {current} ng {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Pumili ng Sukat",
+    "size": "Sukat",
+    "unit": "Yunit",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "unitSystem": "Unit System",
+    "selectVariant": "Pumili ng Variant"
+  },
+  "ProductTabs": {
+    "ingredients": "Mga Sangkap",
+    "alternatives": "Mga Alternatibo",
+    "details": "Detalye",
+    "description": "Paglalarawan",
+    "similar": "Kahawig na Item",
+    "noIngredients": "Walang nakalistang sangkap para sa produktong ito.",
+    "similarIntro": "Kahawig na produkto mula sa ibang mga tatak:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "May Update",
+    "viewUpdate": "Tingnan ang Update",
+    "updateMessage": "May bagong update para sa {productTitle}. I-refresh para makita ang pinakabagong pagbabago.",
+    "apply": "I-apply"
+  },
+  "BackButton": {
+    "back": "Bumalik sa mga resulta"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "I-filter ayon sa Uri (Auto-apply kapag na-click)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Detalye ng Produkto",
+    "type": "Uri",
+    "size": "Sukat",
+    "brand": "Tatak",
+    "application": "Application",
+    "seePackaging": "Tingnan ang packaging",
+    "whereToBuy": "Saan Bibili",
+    "clickToVisit": "I-click para bumisita sa tindahan",
+    "shopNow": "Mamili Ngayon",
+    "showLess": "Ipakita nang mas kaunti",
+    "showMore": "Ipakita pa ang {count}...",
+    "affiliateNote1": "✓ Ito ay mga direktang affiliate links na sumusuporta sa aming site kapag bumili ka.",
+    "affiliateNote2": "✓ Bawat link ay maaaring may iba't ibang seller, presyo, o opsyon sa pagpapadala."
+  },
+  "SimilarItemResult": {
+    "noImage": "Walang Larawan",
+    "brandLabel": "Tatak:",
+    "viewDetails": "Tingnan ang Detalye"
+  },
+  "UnitToggle": {
+    "units": "Mga Yunit",
+    "metric": "Metric",
+    "imperial": "Imperial"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Maghanap sa Ibang Platform",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "platforms": "mga platform",
+    "lazadaChooseCountry": "Lazada (Pumili ng Bansa)",
+    "searchTitle": "Maghanap ng \"{product}\" sa {platform}",
+    "singapore": "Singapore",
+    "indonesia": "Indonesia",
+    "philippines": "Pilipinas",
+    "vietnam": "Vietnam",
+    "thailand": "Thailand",
+    "malaysia": "Malaysia"
+  },
+  "AffiliateDisclosure": {
+    "title": "Affiliate Disclosure",
+    "paragraph1": "Ang Quillabel ay kalahok sa iba't ibang affiliate advertising programs na nagbibigay-daan para kumita ng advertising fees sa pamamagitan ng pag-aadvertise at pag-link sa mga produkto. Kami ay binabayaran para sa pagre-refer ng traffic at negosyo sa mga kumpanyang ito.",
+    "howItWorksTitle": "Paano Ito Gumagana",
+    "howItWorksText": "Kapag nag-click ka sa isang affiliate link sa site na ito at bumili, maaari kaming makatanggap ng maliit na komisyon — **walang karagdagang gastos sa iyo**. Nakakatulong ito sa pagpapanatili at pag-develop ng Quillabel.",
+    "transparencyTitle": "Transparency",
+    "transparencyText": "Ang aming mga rekomendasyon ay nakabase sa tunay na impormasyon ng produkto at user research. Hindi namin pinapayagan ang affiliate relationships na makaapekto sa mga produktong inililista namin o sa impormasyong ibinibigay namin. Ang lahat ng opinyon ay sa amin.",
+    "trademarkNoticeTitle": "Trademark Notice",
+    "trademarkNoticeText": "Ang lahat ng pangalan ng produkto, mga logo, at mga tatak na binanggit sa site na ito ay pag-aari ng kani-kanilang mga may-ari. Ang pagbanggit sa kanila ay hindi nagpapahiwatig ng pag-endorso o pagiging kaakibat.",
+    "compliance": "Ang disclosure na ito ay ibinibigay alinsunod sa Federal Trade Commission’s 16 CFR, Part 255: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Huling na-update: {date}",
+    "backToHome": "← Bumalik sa Home",
+    "introductionTitle": "1. Panimula",
+    "introductionText": "Maligayang pagdating sa Quillabel. Mahalaga sa amin ang iyong privacy. Ipinapaliwanag ng patakarang ito kung anong impormasyon ang kinokolekta namin, paano namin ito ginagamit, at ang iyong mga karapatan. Sa paggamit ng aming website, sumasang-ayon ka sa mga practices na inilarawan dito.",
+    "collectTitle": "2. Anong Impormasyon ang Kinokolekta Namin",
+    "collectLead": "Kinokolekta namin ang minimal na impormasyon para patakbuhin at pagbutihin ang aming site:",
+    "collectItem1": "**Anonymized usage data** – tulad ng page views, browser type, at screen size – para maunawaan kung paano nakikipag-interact ang mga bisita sa aming site. Hindi maaaring gamitin ang data na ito para tukuyin ka.",
+    "collectItem2": "**No cookies, no personal identifiers, no IP storage.** Hindi kami gumagamit ng anumang tracking technologies na nag-iimbak ng impormasyon sa iyong device.",
+    "collectNote": "Hindi kami nangongolekta ng pangalan, email address, postal address, phone number, payment information, o anumang iba pang personally identifiable information.",
+    "useTitle": "3. Paano namin Ginagamit ang Impormasyon",
+    "useText": "Ginagamit lamang ang anonymized data para pagbutihin ang aming website – halimbawa para makita kung aling mga produkto ang popular at kung paano nagna-navigate ang mga user. Hindi namin ito ginagamit para sa marketing, profiling, o automated decision‑making.",
+    "affiliateLinksTitle": "4. Affiliate Links",
+    "affiliateLinksText": "Ang ilang mga link sa Quillabel ay affiliate links. Kung mag-click ka at bumili, maaari kaming kumita ng maliit na komisyon nang walang karagdagang gastos sa iyo. Ito ay nakasaad sa aming {affiliateLink}.",
+    "affiliateDisclosureLinkText": "Affiliate Disclosure",
+    "cookiesTitle": "5. Cookies at Tracking",
+    "cookiesText": "Hindi kami gumagamit ng cookies, localStorage, o anumang persistent tracking technologies. Gumagana ang aming website nang walang client‑side storage.",
+    "sharingTitle": "6. Pagbabahagi ng Data at Third Parties",
+    "sharingText": "Hindi namin ibinebenta, nirerenta, o ipinagpapalit ang iyong impormasyon. Hindi namin ibinabahagi ang iyong data sa anumang third parties para sa marketing purposes. Kung gagamit kami ng third‑party services (hal., analytics), sila ay sasailalim sa mahigpit na confidentiality at data processing agreements.",
+    "rightsTitle": "7. Ang Iyong Mga Karapatan",
+    "rightsText": "Depende sa iyong lokasyon (hal., EU sa ilalim ng GDPR, California sa ilalim ng CCPA), maaaring mayroon kang mga karapatan na i-access, itama, o i-delete ang iyong personal data. Dahil hindi kami nangongolekta ng personal data, ang mga karapatang ito ay kadalasang hindi naaangkop. Kung mayroon kang mga tanong, makipag-ugnayan sa amin sa {email}.",
+    "changesTitle": "8. Mga Pagbabago sa Patakarang Ito",
+    "changesText": "Maaari naming i-update paminsan‑minsan ang patakarang ito. Ang pinakabagong bersyon ay palaging ilalathala dito na may \"Huling na-update\" na petsa. Ang mga makabuluhang pagbabago ay maaaring i-anunsyo sa aming website.",
+    "contactTitle": "9. Makipag-ugnayan sa Amin",
+    "contactText": "Kung mayroon kang anumang mga tanong o alalahanin, i-email kami sa: {email}."
+  },
+  "TermsOfService": {
+    "title": "Terms of Service",
+    "acceptanceTitle": "Pagtanggap ng Mga Tuntunin",
+    "acceptanceText": "Sa pag-access at paggamit ng Quillabel, tinatanggap at sumasang-ayon ka na masaklaw ng mga Terms of Service na ito. Kung hindi ka sang-ayon, huwag gamitin ang aming serbisyo.",
+    "serviceDescriptionTitle": "Paglalarawan ng Serbisyo",
+    "serviceDescriptionText": "Ang Quillabel ay isang product comparison platform na tumutulong sa mga user na matuklasan at ihambing ang mga produkto para sa hair care sa maraming e‑commerce platforms. Nagbibigay kami ng impormasyon ng produkto, specifications, at affiliate links sa third‑party retailers.",
+    "affiliateDisclosureTitle": "Affiliate Disclosure",
+    "affiliateDisclosureText": "Ang aming serbisyo ay maaaring maglaman ng affiliate links sa mga retailers tulad ng AliExpress, Alibaba, Temu, at Lazada. Maaari kaming kumita ng komisyon sa mga kwalipikadong pagbili na ginawa sa pamamagitan ng mga link na ito, nang walang karagdagang gastos sa iyo.",
+    "prohibitedUsesTitle": "Ipinagbabawal na Mga Paggamit",
+    "prohibitedUsesIntro": "Sang-ayon ka na hindi mo gagawin ang mga sumusunod:",
+    "prohibitedUsesItem1": "I-scrape, i-crawl, o gumamit ng automated means para kunin ang data mula sa Quillabel",
+    "prohibitedUsesItem2": "Gamitin ang aming data para lumikha ng competing product o service",
+    "prohibitedUsesItem3": "I-reverse engineer, i-decompile, o i-disassemble ang anumang bahagi ng aming serbisyo",
+    "prohibitedUsesItem4": "I-bypass ang anumang technical measures o rate limits na ipinatutupad namin",
+    "prohibitedUsesItem5": "Gamitin ang aming serbisyo para gumawa ng training data para sa AI models",
+    "prohibitedUsesWarning": "Ang mga paglabag ay maaaring magresulta sa termination ng access at legal action.",
+    "intellectualPropertyTitle": "Intellectual Property",
+    "intellectualPropertyText1": "Ang Quillabel database, impormasyon ng produkto, at disenyo ng website ay proprietary. Hindi mo maaaring kopyahin, i-reproduce, o gumawa ng derivative works nang walang pahintulot.",
+    "intellectualPropertyText2": "Ang mga pangalan ng produkto, logo, at mga tatak na ipinapakita ay trademarks ng kanilang mga may-ari.",
+    "liabilityTitle": "Limitation of Liability",
+    "liabilityText": "Ang Quillabel ay ibinibigay \"as is\" nang walang mga warranty ng anumang uri. Hindi kami responsable para sa katumpakan ng impormasyon ng produkto, presyo, availability, o anumang transaksyon na ginawa sa pamamagitan ng third‑party retailers.",
+    "lastUpdated": "Huling na-update: {date}"
+  }
+}

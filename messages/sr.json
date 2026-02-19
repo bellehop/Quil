@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Pretražite, filtrirajte i uporedite razne proizvode za kosu.",
+    "searchPlaceholder": "Pretraži proizvode...",
+    "tagline1": "Pretražite, filtrirajte i uporedite razne proizvode za kosu.",
+    "tagline2": "Pregledajte detaljne specifikacije, liste sastojaka, opcije veličina,",
+    "tagline3": "preferencije bez određenih sastojaka i još mnogo toga.",
+    "tagline4": "Napredni indeks proizvoda za efikasno pretraživanje."
+  },
+  "Product": {
+    "viewDetails": "Pogledaj detalje",
+    "noImage": "Nema slike"
+  },
+  "Filters": {
+    "fragranceFree": "Bez mirisa",
+    "sulfateFree": "Bez sulfata",
+    "siliconeFree": "Bez silikona",
+    "specialFiltersLabel": "Specijalni filteri"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Sva prava zadržana.",
+    "affiliateDisclosure": "Neki linkovi na ovom sajtu su affiliate linkovi.",
+    "learnMore": "Saznaj više",
+    "disclaimer": "Nazivi proizvoda, logotipi i brendovi su trgovački znakovi njihovih vlasnika.",
+    "privacyPolicy": "Politika privatnosti",
+    "termsOfService": "Uslovi korišćenja"
+  },
+  "ProductTypeFilter": {
+    "title": "Pretraži po tipu proizvoda",
+    "noTypes": "Nema dostupnih tipova proizvoda",
+    "selected": "Izabrano: {types}"
+  },
+  "Products": {
+    "title": "Proizvodi",
+    "titleWithFilter": "{filter} Proizvodi",
+    "titleWithSearch": "Proizvodi koji odgovaraju \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} - proizvodi koji odgovaraju \"{search}\"",
+    "productsFound": "({count} pronađeno)",
+    "noProducts": "Nema proizvoda koji odgovaraju vašim filterima",
+    "noProductsDefault": "Nema pronađenih proizvoda",
+    "connectionError": "Greška veze",
+    "connectionErrorMessage": "Nije moguće učitati proizvode. Proverite internet konekciju.",
+    "refreshHint": "Osvežite stranicu kada se konekcija vrati."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Maska za kosu",
+    "Hair Gel": "Gel za kosu",
+    "Hair Cream": "Krema za kosu",
+    "Hair Wax": "Vosak za kosu",
+    "Leave-In Conditioner": "Regenerator koji se ne ispira",
+    "Heat Protectant": "Zaštita od toplote",
+    "Dry Shampoo": "Suvi šampon",
+    "Mousse": "Musa",
+    "Pomade": "Pomada",
+    "Hair Butter": "Puter za kosu",
+    "Hair Oil": "Ulje za kosu",
+    "Shampoo": "Šampon",
+    "Edge Control Gel": "Gel za ivice",
+    "Hair Treatment": "Tretman za kosu",
+    "Styling Spray": "Sprej za stilizovanje",
+    "Hair Conditioner": "Regenerator"
+  },
+  "ProductDetail": {
+    "unavailable": "Proizvod nije dostupan",
+    "unavailableMessage": "Ovaj proizvod je možda uklonjen.",
+    "browseAll": "Pregledaj sve proizvode",
+    "errorTitle": "Nešto je pošlo po zlu",
+    "errorMessage": "Nismo uspeli da učitamo ovaj proizvod. Pokušajte kasnije.",
+    "backToProducts": "Nazad na proizvode",
+    "noImage": "Slika nije dostupna"
+  },
+  "Common": {
+    "search": "Pretraga",
+    "submit": "Pošalji",
+    "cancel": "Otkaži",
+    "reset": "Resetuj",
+    "loading": "Učitavanje...",
+    "previous": "Prethodno",
+    "next": "Sledeće",
+    "back": "Nazad",
+    "close": "Zatvori",
+    "products": "Proizvodi",
+    "viewDetails": "Pogledaj detalje",
+    "noImage": "Nema slike",
+    "error": "Došlo je do greške",
+    "productSearchPlaceholder": "Pretraži po nazivu proizvoda ili brendu...",
+    "activeFilters": "Aktivni filteri",
+    "clearAll": "Obriši sve",
+    "browseProducts": "Pregled proizvoda",
+    "na": "N/A",
+    "standard": "Standard",
+    "store": "Prodavnica"
+  },
+  "Pagination": {
+    "previous": "Prethodno",
+    "next": "Sledeće",
+    "pageInfo": "Strana {current} od {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Izaberite veličinu",
+    "size": "Veličina",
+    "unit": "Jedinica",
+    "metric": "Metrički",
+    "imperial": "Imperijalni",
+    "unitSystem": "Sistem jedinica",
+    "selectVariant": "Izaberite varijantu"
+  },
+  "ProductTabs": {
+    "ingredients": "Sastojci",
+    "alternatives": "Alternative",
+    "details": "Detalji",
+    "description": "Opis",
+    "similar": "Slični proizvodi",
+    "noIngredients": "Nema navedenih sastojaka za ovaj proizvod.",
+    "similarIntro": "Slični proizvodi od drugih brendova:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Dostupno ažuriranje",
+    "viewUpdate": "Pogledaj ažuriranje",
+    "updateMessage": "Novo ažuriranje je dostupno za {productTitle}. Osvežite da biste videli najnovije promene.",
+    "apply": "Primeni"
+  },
+  "BackButton": {
+    "back": "Nazad na rezultate"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Filtriraj po tipu (automatski primeni klikom)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Detalji proizvoda",
+    "type": "Tip",
+    "size": "Veličina",
+    "brand": "Brend",
+    "application": "Primena",
+    "seePackaging": "Pogledaj pakovanje",
+    "whereToBuy": "Gde kupiti",
+    "clickToVisit": "Kliknite za posetu prodavnici",
+    "shopNow": "Kupi sada",
+    "showLess": "Pokaži manje",
+    "showMore": "Pokaži još {count}...",
+    "affiliateNote1": "✓ Ovo su direktni affiliate linkovi koji podržavaju naš sajt kada kupite.",
+    "affiliateNote2": "✓ Svaki link može imati različite prodavce, cene ili opcije isporuke."
+  },
+  "SimilarItemResult": {
+    "noImage": "Nema slike",
+    "brandLabel": "Brend:",
+    "viewDetails": "Pogledaj detalje"
+  },
+  "UnitToggle": {
+    "units": "Jedinice",
+    "metric": "Metrički",
+    "imperial": "Imperijalni"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Pretraži na drugim platformama",
+    "show": "Prikaži",
+    "hide": "Sakrij",
+    "platforms": "platforme",
+    "lazadaChooseCountry": "Lazada (izaberite zemlju)",
+    "searchTitle": "Pretraži \"{product}\" na {platform}",
+    "singapore": "Singapur",
+    "indonesia": "Indonezija",
+    "philippines": "Filipini",
+    "vietnam": "Vijetnam",
+    "thailand": "Tajland",
+    "malaysia": "Malezija"
+  },
+  "AffiliateDisclosure": {
+    "title": "Affiliate obaveštenje",
+    "paragraph1": "Quillabel učestvuje u različitim affiliate programima oglašavanja kako bi omogućio sajtovima da zarađuju oglasne naknade promovišući i povezivanjem ka proizvodima. Kompenzovani smo za preporučivanje saobraćaja i prodaje ovim kompanijama.",
+    "howItWorksTitle": "Kako funkcioniše",
+    "howItWorksText": "Kada kliknete na affiliate link na ovom sajtu i obavite kupovinu, možemo primiti malu proviziju — **bez dodatnih troškova za vas**. Ovo pomaže održavanju i razvoju Quillabel-a.",
+    "transparencyTitle": "Transparentnost",
+    "transparencyText": "Naše preporuke zasnovane su na istinitim informacijama o proizvodu i istraživanju korisnika. Ne dozvoljavamo da affiliate odnosi utiču na proizvode koje listamo ili informacije koje pružamo. Sva mišljenja su naša.",
+    "trademarkNoticeTitle": "Napomena o zaštitnom znaku",
+    "trademarkNoticeText": "Svi nazivi proizvoda, logotipi i brendovi pomenuti na ovom sajtu su vlasništvo njihovih odgovarajućih vlasnika. Pominjanje ne podrazumeva podršku ili povezanost.",
+    "compliance": "Ovo otkrivanje pruženo je u skladu sa 16 CFR, Part 255 Federal Trade Commission: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Politika privatnosti",
+    "lastUpdated": "Poslednje ažurirano: {date}",
+    "backToHome": "← Nazad na početnu",
+    "introductionTitle": "1. Uvod",
+    "introductionText": "Dobrodošli u Quillabel. Vaša privatnost nam je važna. Ova politika objašnjava koje informacije prikupljamo, kako ih koristimo i vaša prava. Korišćenjem našeg sajta prihvatate prakse opisane ovde.",
+    "collectTitle": "2. Koje informacije prikupljamo",
+    "collectLead": "Prikupljamo minimalne informacije za rad i poboljšanje sajta:",
+    "collectItem1": "**Anonimizovani podaci o korišćenju** – poput pregleda stranica, tipa pretraživača i veličine ekrana – kako bismo razumeli kako posetioci koriste sajt. Ovi podaci ne mogu identifikovati vas.",
+    "collectItem2": "**Nema kolačića, nema ličnih identifikatora, nema čuvanja IP adresa.** Ne koristimo tehnologije praćenja koje skladište informacije na vašem uređaju.",
+    "collectNote": "Ne prikupljamo imena, email adrese, poštanske adrese, telefonske brojeve, podatke o plaćanju ili bilo koje druge lično identifikacione informacije.",
+    "useTitle": "3. Kako koristimo informacije",
+    "useText": "Anonimizovani podaci se koriste samo za poboljšanje sajta – na primer da vidimo koji proizvodi su popularni i kako korisnici navigiraju. Ne koristimo ih za marketing, profilisanje ili automatsko donošenje odluka.",
+    "affiliateLinksTitle": "4. Affiliate linkovi",
+    "affiliateLinksText": "Neki linkovi na Quillabel-u su affiliate linkovi. Ako kliknete i izvršite kupovinu, možemo zaraditi malu proviziju bez dodatnih troškova za vas. Ovo je navedeno u našem {affiliateLink}.",
+    "affiliateDisclosureLinkText": "Affiliate obaveštenje",
+    "cookiesTitle": "5. Kolačići i praćenje",
+    "cookiesText": "Ne koristimo kolačiće, localStorage ili bilo koje perzistentne tehnologije praćenja. Naš sajt funkcioniše bez čuvanja podataka na klijentskoj strani.",
+    "sharingTitle": "6. Deljenje podataka i treće strane",
+    "sharingText": "Ne prodajemo, ne iznajmljujemo niti razmenjujemo vaše informacije. Ne delimo vaše podatke sa trećim stranama u marketinške svrhe. Ako koristimo usluge trećih strana (npr. analytics), one su obavezane strogim ugovorima o poverljivosti i obradi podataka.",
+    "rightsTitle": "7. Vaša prava",
+    "rightsText": "U zavisnosti od vaše lokacije (npr. EU prema GDPR-u, Kalifornija prema CCPA), možete imati prava na pristup, ispravku ili brisanje vaših ličnih podataka. Pošto ne prikupljamo lične podatke, ova prava su uglavnom neprimenljiva. Ako imate pitanja, kontaktirajte nas na {email}.",
+    "changesTitle": "8. Izmene ove politike",
+    "changesText": "Možemo povremeno ažurirati ovu politiku. Najnovija verzija će uvek biti objavljena ovde sa datumom \"Poslednje ažurirano\". Značajne promene mogu biti objavljene na sajtu.",
+    "contactTitle": "9. Kontakt",
+    "contactText": "Ako imate pitanja ili nedoumice, pošaljite nam email: {email}."
+  },
+  "TermsOfService": {
+    "title": "Uslovi korišćenja",
+    "acceptanceTitle": "Prihvatanje uslova",
+    "acceptanceText": "Pristupanjem i korišćenjem Quillabel-a prihvatate da budete vezani ovim Uslovima korišćenja. Ako se ne slažete, nemojte koristiti našu uslugu.",
+    "serviceDescriptionTitle": "Opis usluge",
+    "serviceDescriptionText": "Quillabel je platforma za poređenje proizvoda koja pomaže korisnicima da otkriju i uporede proizvode za negu kose preko više e‑commerce platformi. Pružamo informacije o proizvodima, specifikacije i affiliate linkove ka trećim prodavcima.",
+    "affiliateDisclosureTitle": "Affiliate obaveštenje",
+    "affiliateDisclosureText": "Naša usluga može sadržati affiliate linkove ka prodavcima kao što su AliExpress, Alibaba, Temu i Lazada. Možemo zaraditi proviziju na kvalifikovanim kupovinama putem ovih linkova, bez dodatnih troškova za vas.",
+    "prohibitedUsesTitle": "Zabranjena upotreba",
+    "prohibitedUsesIntro": "Saglasni ste da nećete:",
+    "prohibitedUsesItem1": "Skrejpovati, krulovati ili koristiti automatizovana sredstva za izvlačenje podataka sa Quillabel-a",
+    "prohibitedUsesItem2": "Koristiti naše podatke za kreiranje konkurentskog proizvoda ili usluge",
+    "prohibitedUsesItem3": "Vršiti reverz inženjering, dekompajlirati ili razdvajati bilo koji deo naše usluge",
+    "prohibitedUsesItem4": "Zaobilaziti tehničke mere ili ograničenja koje uvedemo",
+    "prohibitedUsesItem5": "Koristiti našu uslugu za generisanje trening podataka za AI modele",
+    "prohibitedUsesWarning": "Prekršaji mogu rezultirati prekidom pristupa i pravnim postupcima.",
+    "intellectualPropertyTitle": "Intelektualna svojina",
+    "intellectualPropertyText1": "Quillabel baza podataka, informacije o proizvodima i dizajn sajta su vlasnički. Ne smete kopirati, reprodukovati ili praviti izvedena dela bez dozvole.",
+    "intellectualPropertyText2": "Nazivi proizvoda, logotipi i brendovi su zaštitni znaci njihovih vlasnika.",
+    "liabilityTitle": "Ograničenje odgovornosti",
+    "liabilityText": "Quillabel se pruža \"as is\" bez bilo kakvih garancija. Ne odgovaramo za tačnost informacija o proizvodima, cene, dostupnost ili bilo kakve transakcije preko trećih prodavaca.",
+    "lastUpdated": "Poslednje ažurirano: {date}"
+  }
+}

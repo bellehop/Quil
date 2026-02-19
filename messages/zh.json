@@ -1,0 +1,230 @@
+﻿{
+  "Home": {
+    "title": "搜索、筛选和比较各种护发产品。",
+    "searchPlaceholder": "搜索产品...",
+    "tagline1": "搜索、筛选和比较各种护发产品。",
+    "tagline2": "浏览详细规格、成分列表、尺寸选项、",
+    "tagline3": "无香精、无硫酸盐、无硅油偏好等更多内容。",
+    "tagline4": "一个用于高效搜索的高级产品索引。"
+  },
+  "Product": {
+    "viewDetails": "查看详情",
+    "noImage": "无图片"
+  },
+  "Filters": {
+    "fragranceFree": "无香精",
+    "sulfateFree": "无硫酸盐",
+    "siliconeFree": "无硅油",
+    "specialFiltersLabel": "特殊筛选"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel。保留所有权利。",
+    "affiliateDisclosure": "本站部分链接为联盟链接。",
+    "learnMore": "了解更多",
+    "disclaimer": "产品名称、标识和品牌均为其各自所有者的商标。",
+    "privacyPolicy": "隐私政策",
+    "termsOfService": "服务条款"
+  },
+  "ProductTypeFilter": {
+    "title": "按产品类型浏览",
+    "noTypes": "暂无产品类型",
+    "selected": "已选择：{types}"
+  },
+  "Products": {
+    "title": "产品",
+    "titleWithFilter": "{filter}产品",
+    "titleWithSearch": "匹配“{search}”的产品",
+    "titleWithFilterAndSearch": "{filter}产品 匹配“{search}”",
+    "productsFound": "（共{count}件产品）",
+    "noProducts": "没有符合筛选条件的产品",
+    "noProductsDefault": "未找到产品",
+    "connectionError": "连接错误",
+    "connectionErrorMessage": "无法加载产品，请检查网络连接。",
+    "refreshHint": "连接恢复后刷新页面。"
+  },
+  "ProductTypes": {
+    "Serum": "精华液",
+    "Hair Mask": "发膜",
+    "Hair Gel": "发胶",
+    "Hair Cream": "发乳",
+    "Hair Wax": "发蜡",
+    "Leave-In Conditioner": "免洗护发素",
+    "Heat Protectant": "热防护喷雾",
+    "Dry Shampoo": "干洗发喷雾",
+    "Mousse": "摩丝",
+    "Pomade": "润发膏",
+    "Hair Butter": "发霜",
+    "Hair Oil": "发油",
+    "Shampoo": "洗发水",
+    "Edge Control Gel": "边缘定型凝胶",
+    "Hair Treatment": "护发精华",
+    "Styling Spray": "造型喷雾",
+    "Hair Conditioner": "护发素"
+  },
+  "ProductDetail": {
+    "unavailable": "产品不可用",
+    "unavailableMessage": "该产品可能已被移除。",
+    "browseAll": "浏览所有产品",
+    "errorTitle": "出错了",
+    "errorMessage": "无法加载产品，请稍后重试。",
+    "backToProducts": "返回产品列表",
+    "noImage": "暂无图片"
+  },
+  "Common": {
+    "search": "搜索",
+    "submit": "提交",
+    "cancel": "取消",
+    "reset": "重置",
+    "loading": "加载中...",
+    "previous": "上一页",
+    "next": "下一页",
+    "back": "返回",
+    "close": "关闭",
+    "products": "产品",
+    "viewDetails": "查看详情",
+    "noImage": "无图片",
+    "error": "出错了",
+    "productSearchPlaceholder": "按产品名称或品牌搜索...",
+    "activeFilters": "当前筛选",
+    "clearAll": "清除全部",
+    "browseProducts": "浏览产品",
+    "na": "暂无",
+    "standard": "标准",
+    "store": "商店"
+  },
+  "Pagination": {
+    "previous": "上一页",
+    "next": "下一页",
+    "pageInfo": "第 {current} 页，共 {total} 页"
+  },
+  "SizeSelector": {
+    "selectSize": "选择规格",
+    "size": "规格",
+    "unit": "单位",
+    "metric": "公制",
+    "imperial": "英制",
+    "unitSystem": "单位制",
+    "selectVariant": "选择变体"
+  },
+  "ProductTabs": {
+    "ingredients": "成分",
+    "alternatives": "替代品",
+    "details": "详情",
+    "description": "描述",
+    "similar": "相似产品",
+    "noIngredients": "未列出成分。",
+    "similarIntro": "来自其他品牌的相似产品："
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "有更新",
+    "viewUpdate": "查看更新",
+    "updateMessage": "产品“{productTitle}”有更新。刷新页面以查看最新变化。",
+    "apply": "应用"
+  },
+  "BackButton": {
+    "back": "返回结果"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "按类型筛选（点击自动应用）"
+  },
+  "ProductSpecs": {
+    "productDetails": "产品详情",
+    "type": "类型",
+    "size": "规格",
+    "brand": "品牌",
+    "application": "用途",
+    "seePackaging": "参见包装",
+    "whereToBuy": "购买渠道",
+    "clickToVisit": "点击访问商店",
+    "shopNow": "立即购买",
+    "showLess": "收起",
+    "showMore": "显示{count}个更多...",
+    "affiliateNote1": "✓ 这些是直接联盟链接，您的购买将支持本站。",
+    "affiliateNote2": "✓ 每个链接可能对应不同的卖家、价格或运费。"
+  },
+  "SimilarItemResult": {
+    "noImage": "无图片",
+    "brandLabel": "品牌：",
+    "viewDetails": "查看详情"
+  },
+  "UnitToggle": {
+    "units": "单位",
+    "metric": "公制",
+    "imperial": "英制"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "在其他平台搜索",
+    "show": "显示",
+    "hide": "隐藏",
+    "platforms": "平台",
+    "lazadaChooseCountry": "Lazada（选择国家）",
+    "searchTitle": "在{platform}搜索“{product}”",
+    "singapore": "新加坡",
+    "indonesia": "印度尼西亚",
+    "philippines": "菲律宾",
+    "vietnam": "越南",
+    "thailand": "泰国",
+    "malaysia": "马来西亚"
+  },
+  "AffiliateDisclosure": {
+    "title": "联盟营销披露",
+    "paragraph1": "Quillabel 是各种联盟广告计划的参与者，旨在为网站提供通过广告和链接产品赚取广告费的方式。我们会因推荐流量和业务给这些公司而获得补偿。",
+    "howItWorksTitle": "运作方式",
+    "howItWorksText": "当您点击本站的联盟链接并购买商品时，我们可能会获得一小笔佣金——**您无需支付额外费用**。这有助于支持 Quillabel 的维护和开发。",
+    "transparencyTitle": "透明度",
+    "transparencyText": "我们的推荐基于真实的产品信息和用户研究。我们不允许联盟关系影响我们列出的产品或提供的信息。所有观点均为我们自己的观点。",
+    "trademarkNoticeTitle": "商标声明",
+    "trademarkNoticeText": "本站提及的所有产品名称、标识和品牌均为其各自所有者的财产。提及它们不代表认可或关联。",
+    "compliance": "本披露符合联邦贸易委员会 16 CFR 第 255 部分：“关于在广告中使用背书和证明的指南”。"
+  },
+  "PrivacyPolicy": {
+    "title": "隐私政策",
+    "lastUpdated": "最后更新：{date}",
+    "backToHome": "← 返回主页",
+    "introductionTitle": "1. 引言",
+    "introductionText": "欢迎访问 Quillabel。您的隐私对我们很重要。本政策解释了我们收集哪些信息、如何使用这些信息以及您的权利。使用我们的网站即表示您同意此处所述的做法。",
+    "collectTitle": "2. 我们收集哪些信息",
+    "collectLead": "我们收集最少的信息以运营和改进网站：",
+    "collectItem1": "**匿名使用数据** – 例如页面浏览量、浏览器类型和屏幕尺寸 – 以了解访问者如何与我们的网站互动。这些数据无法用于识别您的身份。",
+    "collectItem2": "**无 Cookie、无个人标识符、无 IP 存储。** 我们不使用任何在您的设备上存储信息的跟踪技术。",
+    "collectNote": "我们**不**收集姓名、电子邮件地址、邮寄地址、电话号码、付款信息或任何其他个人身份信息。",
+    "useTitle": "3. 我们如何使用信息",
+    "useText": "匿名数据仅用于改进我们的网站——例如，查看哪些产品受欢迎以及用户如何浏览网站。我们不会将其用于营销、画像或自动化决策。",
+    "affiliateLinksTitle": "4. 联盟链接",
+    "affiliateLinksText": "Quillabel 上的某些链接是联盟链接。如果您点击并购买，我们可能会赚取少量佣金（您无需支付额外费用）。这在我们的 {affiliateLink} 中披露。",
+    "affiliateDisclosureLinkText": "联盟营销披露",
+    "cookiesTitle": "5. Cookie 和跟踪",
+    "cookiesText": "我们不使用 Cookie、localStorage 或任何持久性跟踪技术。我们的网站无需任何客户端存储即可运行。",
+    "sharingTitle": "6. 数据共享和第三方",
+    "sharingText": "我们不会出售、出租或交易您的信息。我们不会出于营销目的与任何第三方共享您的数据。如果我们将来使用第三方服务（例如用于分析），他们将受到严格的保密和数据处理协议的约束。",
+    "rightsTitle": "7. 您的权利",
+    "rightsText": "根据您所在的位置（例如欧盟 GDPR、加利福尼亚 CCPA），您可能有权访问、更正或删除您的个人数据。由于我们不收集个人数据，这些权利基本上不适用。但如果您有疑问，请通过下面的电子邮件联系我们。",
+    "changesTitle": "8. 政策变更",
+    "changesText": "我们可能会不时更新本政策。最新版本将始终在此处发布，并附有“最后更新”日期。重大变更可能会在我们的网站上公布。",
+    "contactTitle": "9. 联系我们",
+    "contactText": "如有任何疑问，请发送电子邮件至：{email}。"
+  },
+  "TermsOfService": {
+    "title": "服务条款",
+    "acceptanceTitle": "条款接受",
+    "acceptanceText": "访问和使用 Quillabel 即表示您接受并同意受这些服务条款的约束。如果您不同意，请勿使用我们的服务。",
+    "serviceDescriptionTitle": "服务描述",
+    "serviceDescriptionText": "Quillabel 是一个产品比较平台，帮助用户发现和比较多个电商平台上的护发产品。我们提供产品信息、规格以及第三方零售商的联盟链接。",
+    "affiliateDisclosureTitle": "联盟营销披露",
+    "affiliateDisclosureText": "我们的服务包含指向 AliExpress、Alibaba、Temu 和 Lazada 等零售商的联盟链接。我们可能通过此类链接产生的合格购买中获得佣金，您无需支付额外费用。",
+    "prohibitedUsesTitle": "禁止用途",
+    "prohibitedUsesIntro": "您同意不会：",
+    "prohibitedUsesItem1": "抓取、爬取或使用自动化方式从 Quillabel 提取数据",
+    "prohibitedUsesItem2": "使用我们的数据创建竞争产品或服务",
+    "prohibitedUsesItem3": "逆向工程、反编译或分解我们服务的任何部分",
+    "prohibitedUsesItem4": "绕过我们实施的任何技术措施或速率限制",
+    "prohibitedUsesItem5": "使用我们的服务为 AI 模型生成训练数据",
+    "prohibitedUsesWarning": "违反规定可能导致访问终止和法律诉讼。",
+    "intellectualPropertyTitle": "知识产权",
+    "intellectualPropertyText1": "Quillabel 数据库、产品信息和网站设计均为专有。未经许可，不得复制、转载或创作衍生作品。",
+    "intellectualPropertyText2": "显示的产品名称、标识和品牌均为其各自所有者的商标。",
+    "liabilityTitle": "责任限制",
+    "liabilityText": "Quillabel 按“现状”提供，不作任何形式的保证。我们对产品信息、定价、可用性的准确性或通过第三方零售商进行的任何交易概不负责。",
+    "lastUpdated": "最后更新：{date}"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "Home": {
+    "title": "Cari, tapis dan bandingkan pelbagai produk rambut.",
+    "searchPlaceholder": "Cari produk...",
+    "tagline1": "Cari, tapis dan bandingkan pelbagai produk rambut.",
+    "tagline2": "Layari spesifikasi terperinci, senarai ramuan, pilihan saiz,",
+    "tagline3": "keutamaan tanpa bahan tertentu dan banyak lagi.",
+    "tagline4": "Indeks produk maju untuk carian yang berkesan."
+  },
+  "Product": {
+    "viewDetails": "Lihat butiran",
+    "noImage": "Tiada imej"
+  },
+  "Filters": {
+    "fragranceFree": "Tiada wangian",
+    "sulfateFree": "Tiada sulfat",
+    "siliconeFree": "Tiada silikon",
+    "specialFiltersLabel": "Penapis khas"
+  },
+  "Footer": {
+    "copyright": "© {year} Quillabel. Semua hak terpelihara.",
+    "affiliateDisclosure": "Sesetengah pautan di laman ini ialah pautan afiliasi.",
+    "learnMore": "Ketahui lebih lanjut",
+    "disclaimer": "Nama produk, logo dan jenama ialah tanda dagangan pemilik masing‑masing.",
+    "privacyPolicy": "Dasar Privasi",
+    "termsOfService": "Terma Perkhidmatan"
+  },
+  "ProductTypeFilter": {
+    "title": "Layari mengikut jenis produk",
+    "noTypes": "Tiada jenis produk tersedia",
+    "selected": "Dipilih: {types}"
+  },
+  "Products": {
+    "title": "Produk",
+    "titleWithFilter": "{filter} Produk",
+    "titleWithSearch": "Produk yang sepadan dengan \"{search}\"",
+    "titleWithFilterAndSearch": "{filter} Produk yang sepadan dengan \"{search}\"",
+    "productsFound": "({count} produk ditemui)",
+    "noProducts": "Tiada produk sepadan dengan penapis anda",
+    "noProductsDefault": "Tiada produk ditemui",
+    "connectionError": "Ralat sambungan",
+    "connectionErrorMessage": "Tidak dapat memuatkan produk. Sila semak sambungan internet anda.",
+    "refreshHint": "Segarkan halaman apabila sambungan anda pulih."
+  },
+  "ProductTypes": {
+    "Serum": "Serum",
+    "Hair Mask": "Topeng rambut",
+    "Hair Gel": "Gel rambut",
+    "Hair Cream": "Krim rambut",
+    "Hair Wax": "Wax rambut",
+    "Leave-In Conditioner": "Pelembap tanpa bilas",
+    "Heat Protectant": "Pelindung haba",
+    "Dry Shampoo": "Syampu kering",
+    "Mousse": "Mousse",
+    "Pomade": "Pomade",
+    "Hair Butter": "Mentega rambut",
+    "Hair Oil": "Minyak rambut",
+    "Shampoo": "Syampu",
+    "Edge Control Gel": "Gel kawalan tepi",
+    "Hair Treatment": "Rawatan rambut",
+    "Styling Spray": "Spray gaya",
+    "Hair Conditioner": "Pelembap rambut"
+  },
+  "ProductDetail": {
+    "unavailable": "Produk tidak tersedia",
+    "unavailableMessage": "Produk ini mungkin telah dikeluarkan.",
+    "browseAll": "Layari semua produk",
+    "errorTitle": "Ada yang tidak kena",
+    "errorMessage": "Kami tidak dapat memuatkan produk ini. Sila cuba lagi kemudian.",
+    "backToProducts": "Kembali ke produk",
+    "noImage": "Imej tidak tersedia"
+  },
+  "Common": {
+    "search": "Cari",
+    "submit": "Hantar",
+    "cancel": "Batal",
+    "reset": "Tetapkan semula",
+    "loading": "Memuatkan...",
+    "previous": "Sebelum",
+    "next": "Seterusnya",
+    "back": "Kembali",
+    "close": "Tutup",
+    "products": "Produk",
+    "viewDetails": "Lihat butiran",
+    "noImage": "Tiada imej",
+    "error": "Ada yang tidak kena",
+    "productSearchPlaceholder": "Cari mengikut nama produk atau jenama...",
+    "activeFilters": "Penapis aktif",
+    "clearAll": "Kosongkan semua",
+    "browseProducts": "Layari produk",
+    "na": "T/T",
+    "standard": "Standard",
+    "store": "Kedai"
+  },
+  "Pagination": {
+    "previous": "Sebelum",
+    "next": "Seterusnya",
+    "pageInfo": "Halaman {current} dari {total}"
+  },
+  "SizeSelector": {
+    "selectSize": "Pilih saiz",
+    "size": "Saiz",
+    "unit": "Unit",
+    "metric": "Metrik",
+    "imperial": "Imperial",
+    "unitSystem": "Sistem unit",
+    "selectVariant": "Pilih varian"
+  },
+  "ProductTabs": {
+    "ingredients": "Bahan",
+    "alternatives": "Alternatif",
+    "details": "Butiran",
+    "description": "Penerangan",
+    "similar": "Barangan serupa",
+    "noIngredients": "Tiada bahan disenaraikan untuk produk ini.",
+    "similarIntro": "Produk serupa dari jenama lain:"
+  },
+  "ProductUpdateBanner": {
+    "updateAvailable": "Kemas kini tersedia",
+    "viewUpdate": "Lihat kemas kini",
+    "updateMessage": "Terdapat kemas kini baru untuk {productTitle}. Segarkan untuk melihat perubahan terkini.",
+    "apply": "Guna"
+  },
+  "BackButton": {
+    "back": "Kembali ke keputusan"
+  },
+  "SearchAndFilter": {
+    "filterByTypeLabel": "Tapis mengikut jenis (Digunakan automatik apabila diklik)"
+  },
+  "ProductSpecs": {
+    "productDetails": "Butiran produk",
+    "type": "Jenis",
+    "size": "Saiz",
+    "brand": "Jenama",
+    "application": "Aplikasi",
+    "seePackaging": "Lihat pembungkusan",
+    "whereToBuy": "Di mana untuk membeli",
+    "clickToVisit": "Klik untuk melawat kedai",
+    "shopNow": "Beli sekarang",
+    "showLess": "Tunjuk kurang",
+    "showMore": "Tunjuk {count} lagi...",
+    "affiliateNote1": "✓ Ini ialah pautan afiliasi terus yang menyokong laman kami apabila anda membeli.",
+    "affiliateNote2": "✓ Setiap pautan mungkin mempunyai penjual, harga atau pilihan penghantaran berbeza."
+  },
+  "SimilarItemResult": {
+    "noImage": "Tiada imej",
+    "brandLabel": "Jenama:",
+    "viewDetails": "Lihat butiran"
+  },
+  "UnitToggle": {
+    "units": "Unit",
+    "metric": "Metrik",
+    "imperial": "Imperial"
+  },
+  "PlatformSearch": {
+    "searchOnPlatforms": "Cari di platform lain",
+    "show": "Tunjuk",
+    "hide": "Sembunyi",
+    "platforms": "platform",
+    "lazadaChooseCountry": "Lazada (Pilih negara)",
+    "searchTitle": "Cari \"{product}\" di {platform}",
+    "singapore": "Singapura",
+    "indonesia": "Indonesia",
+    "philippines": "Filipina",
+    "vietnam": "Vietnam",
+    "thailand": "Thailand",
+    "malaysia": "Malaysia"
+  },
+  "AffiliateDisclosure": {
+    "title": "Pendedahan Afiliasi",
+    "paragraph1": "Quillabel mengambil bahagian dalam pelbagai program pengiklanan afiliasi yang direka untuk menyediakan cara bagi laman memperoleh bayaran iklan dengan mengiklankan dan menautkan produk. Kami diberi pampasan untuk merujuk trafik dan perniagaan kepada syarikat‑syarikat ini.",
+    "howItWorksTitle": "Bagaimana Ia Berfungsi",
+    "howItWorksText": "Apabila anda mengklik pautan afiliasi di laman ini dan membuat pembelian, kami mungkin menerima komisen kecil — **tanpa kos tambahan untuk anda**. Ini membantu menyokong penyelenggaraan dan pembangunan Quillabel.",
+    "transparencyTitle": "Ketelusan",
+    "transparencyText": "Cadangan kami berdasarkan maklumat produk sebenar dan penyelidikan pengguna. Kami tidak membenarkan hubungan afiliasi mempengaruhi produk yang kami senaraikan atau maklumat yang kami berikan. Semua pendapat yang dinyatakan adalah milik kami.",
+    "trademarkNoticeTitle": "Notis Tanda Dagangan",
+    "trademarkNoticeText": "Semua nama produk, logo dan jenama yang disebut di laman ini adalah hak pemilik masing‑masing. Rujukan kepada mereka tidak bermakna sokongan atau penggabungan.",
+    "compliance": "Pendedahan ini disediakan mematuhi 16 CFR, Bahagian 255 Suruhanjaya Perdagangan Persekutuan: \"Garis Panduan mengenai penggunaan sokongan dan testimoni dalam pengiklanan.\""
+  },
+  "PrivacyPolicy": {
+    "title": "Dasar Privasi",
+    "lastUpdated": "Terakhir dikemas kini: {date}",
+    "backToHome": "← Kembali ke Laman Utama",
+    "introductionTitle": "1. Pengenalan",
+    "introductionText": "Selamat datang ke Quillabel. Privasi anda penting kepada kami. Polisi ini menerangkan maklumat apa yang kami kumpul, bagaimana kami menggunakannya, dan hak anda. Dengan menggunakan laman kami, anda bersetuju dengan amalan yang diterangkan di sini.",
+    "collectTitle": "2. Maklumat yang kami kumpul",
+    "collectLead": "Kami mengumpul maklumat minimum untuk mengendalikan dan memperbaiki laman kami:",
+    "collectItem1": "**Data penggunaan dianonimkan** – seperti paparan halaman, jenis pelayar dan saiz skrin – untuk memahami bagaimana pelawat berinteraksi dengan laman kami. Data ini tidak boleh digunakan untuk mengenal pasti anda.",
+    "collectItem2": "**Tiada cookie, tiada pengecam peribadi, tiada penyimpanan IP.** Kami tidak menggunakan teknologi penjejakan yang menyimpan maklumat pada peranti anda.",
+    "collectNote": "Kami tidak mengumpul nama, alamat e‑mel, alamat pos, nombor telefon, maklumat pembayaran atau data peribadi lain.",
+    "useTitle": "3. Bagaimana Kami Menggunakan Maklumat",
+    "useText": "Data yang dianonimkan digunakan hanya untuk meningkatkan laman kami – contohnya, untuk melihat produk mana yang popular dan bagaimana pengguna menavigasi. Kami tidak menggunakannya untuk pemasaran, pemprofilan atau pembuatan keputusan automatik.",
+    "affiliateLinksTitle": "4. Pautan Afiliasi",
+    "affiliateLinksText": "Sesetengah pautan di Quillabel ialah pautan afiliasi. Jika anda mengklik dan membuat pembelian, kami mungkin memperoleh komisen kecil tanpa kos tambahan untuk anda. Ini didedahkan dalam {affiliateLink} kami.",
+    "affiliateDisclosureLinkText": "Pendedahan Afiliasi",
+    "cookiesTitle": "5. Cookies dan Penjejakan",
+    "cookiesText": "Kami tidak menggunakan cookie, localStorage atau teknologi penjejakan yang berterusan. Laman kami berfungsi tanpa penyimpanan sisi klien.",
+    "sharingTitle": "6. Perkongsian Data dan Pihak Ketiga",
+    "sharingText": "Kami tidak menjual, menyewakan atau menukar maklumat anda. Kami tidak berkongsi data anda dengan pihak ketiga untuk tujuan pemasaran. Jika kami menggunakan perkhidmatan pihak ketiga (contohnya untuk analitik), mereka akan terikat perjanjian kerahsiaan dan pemprosesan data yang ketat.",
+    "rightsTitle": "7. Hak Anda",
+    "rightsText": "Bergantung pada lokasi anda (contohnya EU di bawah GDPR, California di bawah CCPA), anda mungkin mempunyai hak untuk mengakses, membetulkan atau memadam data peribadi anda. Oleh kerana kami tidak mengumpul data peribadi, hak ini sebahagian besarnya tidak terpakai. Namun jika anda mempunyai soalan, hubungi kami melalui e‑mel.",
+    "changesTitle": "8. Perubahan pada Polisi Ini",
+    "changesText": "Kami mungkin mengemas kini polisi ini dari semasa ke semasa. Versi terkini akan sentiasa dipaparkan di sini dengan tarikh \"Terakhir dikemas kini\". Perubahan penting mungkin diumumkan di laman kami.",
+    "contactTitle": "9. Hubungi Kami",
+    "contactText": "Jika anda mempunyai soalan atau kebimbangan, hantarkan e‑mel kepada kami di: {email}."
+  },
+  "TermsOfService": {
+    "title": "Terma Perkhidmatan",
+    "acceptanceTitle": "Penerimaan Terma",
+    "acceptanceText": "Dengan mengakses dan menggunakan Quillabel, anda menerima dan bersetuju untuk terikat dengan Terma Perkhidmatan ini. Jika anda tidak bersetuju, sila jangan gunakan perkhidmatan kami.",
+    "serviceDescriptionTitle": "Penerangan Perkhidmatan",
+    "serviceDescriptionText": "Quillabel ialah platform perbandingan produk yang membantu pengguna menemui dan membandingkan produk penjagaan rambut merentas pelbagai platform e‑dagang. Kami menyediakan maklumat produk, spesifikasi dan pautan afiliasi ke peruncit pihak ketiga.",
+    "affiliateDisclosureTitle": "Pendedahan Afiliasi",
+    "affiliateDisclosureText": "Perkhidmatan kami mengandungi pautan afiliasi ke peruncit seperti AliExpress, Alibaba, Temu dan Lazada. Kami mungkin memperoleh komisen atas pembelian yang layak dibuat menerusi pautan ini, tanpa kos tambahan untuk anda.",
+    "prohibitedUsesTitle": "Kegunaan yang Dilarang",
+    "prohibitedUsesIntro": "Anda bersetuju untuk tidak:",
+    "prohibitedUsesItem1": "Mengikis (scrape), merayap (crawl) atau menggunakan kaedah automatik untuk mengekstrak data dari Quillabel",
+    "prohibitedUsesItem2": "Menggunakan data kami untuk mencipta produk atau perkhidmatan pesaing",
+    "prohibitedUsesItem3": "Melakukan kejuruteraan songsang, menyahkompil, atau menyahhimpun mana‑mana bahagian perkhidmatan kami",
+    "prohibitedUsesItem4": "Mengelakkan langkah teknikal atau had kadar yang kami laksanakan",
+    "prohibitedUsesItem5": "Menggunakan perkhidmatan kami untuk menghasilkan data latihan untuk model AI",
+    "prohibitedUsesWarning": "Pelanggaran boleh mengakibatkan pemberhentian akses dan tindakan undang‑undang.",
+    "intellectualPropertyTitle": "Harta Intelek",
+    "intellectualPropertyText1": "Pangkalan data Quillabel, maklumat produk dan reka bentuk tapak web adalah hak milik. Anda tidak boleh menyalin, menggandakan atau mencipta karya terbitan tanpa kebenaran.",
+    "intellectualPropertyText2": "Nama produk, logo dan jenama yang dipaparkan adalah tanda dagangan pemilik masing‑masing.",
+    "liabilityTitle": "Had Liabiliti",
+    "liabilityText": "Quillabel disediakan \"sebagaimana adanya\" tanpa sebarang jaminan. Kami tidak bertanggungjawab terhadap ketepatan maklumat produk, harga, ketersediaan atau sebarang transaksi yang dibuat melalui peruncit pihak ketiga.",
+    "lastUpdated": "Terakhir dikemas kini: {date}"
+  }
+}
