@@ -2,7 +2,8 @@ export const revalidate = 300 // 5 minutes cache
 
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
-import { redirect } from "@/i18n/navigation"
+import { redirect } from "next/navigation"
+
 import { getTranslations } from 'next-intl/server'
 import BackButton from "./components/BackButton"
 import SizeSelector from "../components/SizeSelector"
@@ -116,18 +117,18 @@ export default async function ProductDetail({
       notFound()
     }
 
-    const params = new URLSearchParams()
-    params.set('specId', primarySpecId)
-    if (q) params.set('q', q)
-    if (typeArray) typeArray.forEach(t => params.append('type', t))
-    if (fragranceFreeBool) params.set('fragranceFree', 'true')
-    if (sulfateFreeBool) params.set('sulfateFree', 'true')
-    if (siliconeFreeBool) params.set('siliconeFree', 'true')
-    if (unitSystem === 'imperial') params.set('unit', 'imperial')
-    if (page) params.set('page', page)
+const params = new URLSearchParams()
+params.set('specId', primarySpecId)
+if (q) params.set('q', q)
+if (typeArray) typeArray.forEach(t => params.append('type', t))
+if (fragranceFreeBool) params.set('fragranceFree', 'true')
+if (sulfateFreeBool) params.set('sulfateFree', 'true')
+if (siliconeFreeBool) params.set('siliconeFree', 'true')
+if (unitSystem === 'imperial') params.set('unit', 'imperial')
+if (page) params.set('page', page)
 
-    redirect(`/products/${id}?${params.toString()}`)
-  }
+// ✅ Add the locale prefix
+redirect(`/${locale}/products/${id}?${params.toString()}`)
 
 // ---------- STEP 3: Fetch alternatives (parallel, non‑critical) ----------
 let whiteLabelAlternatives: any[] = []
