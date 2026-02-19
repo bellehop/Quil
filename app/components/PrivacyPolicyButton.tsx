@@ -1,11 +1,10 @@
-"use client";
-
-import { useRouter } from .@/i18n/navigation.;
+'use client';
+import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
 export default function PrivacyPolicyButton() {
   const router = useRouter();
-  const t = useTranslations('Footer'); // reuse Footer namespace
+  const t = useTranslations('Footer');
 
   const goToPrivacyPolicy = () => {
     router.push('/privacy-policy');

@@ -1,5 +1,5 @@
 ﻿'use client';
-import { Link } from .@/i18n/navigation.;
+import { Link } from '@/i18n/navigation';
 import { useParams } from 'next/navigation';
 
 export default function LocaleLink({ href, children, ...props }) {
