@@ -104,31 +104,30 @@ export default async function ProductDetail({
   const allSpecs = product.specs || []
 
   // ---------- STEP 2: Determine active spec (with fallback redirect) ----------
-  // FIX: compare specId from URL with s.id (from specs table)
-  const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
-  let activeSpec
+const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
+let activeSpec
 
-  if (requestedSpec) {
-    activeSpec = requestedSpec
-  } else {
-    const primarySpecId = getPrimarySpecId(allSpecs)
-    if (!primarySpecId) {
-      console.error(`No specs found for product ${id}`)
-      notFound()
-    }
+if (requestedSpec) {
+  activeSpec = requestedSpec
+} else {
+  const primarySpecId = getPrimarySpecId(allSpecs)
+  if (!primarySpecId) {
+    console.error(`No specs found for product ${id}`)
+    notFound()
+  }
 
-const params = new URLSearchParams()
-params.set('specId', primarySpecId)
-if (q) params.set('q', q)
-if (typeArray) typeArray.forEach(t => params.append('type', t))
-if (fragranceFreeBool) params.set('fragranceFree', 'true')
-if (sulfateFreeBool) params.set('sulfateFree', 'true')
-if (siliconeFreeBool) params.set('siliconeFree', 'true')
-if (unitSystem === 'imperial') params.set('unit', 'imperial')
-if (page) params.set('page', page)
+  const params = new URLSearchParams()
+  params.set('specId', primarySpecId)
+  if (q) params.set('q', q)
+  if (typeArray) typeArray.forEach(t => params.append('type', t))
+  if (fragranceFreeBool) params.set('fragranceFree', 'true')
+  if (sulfateFreeBool) params.set('sulfateFree', 'true')
+  if (siliconeFreeBool) params.set('siliconeFree', 'true')
+  if (unitSystem === 'imperial') params.set('unit', 'imperial')
+  if (page) params.set('page', page)
 
-// ✅ Add the locale prefix
-redirect(`/${locale}/products/${id}?${params.toString()}`)
+  redirect(`/${locale}/products/${id}?${params.toString()}`)
+} // ← THIS WAS MISSING
 
 // ---------- STEP 3: Fetch alternatives (parallel, non‑critical) ----------
 let whiteLabelAlternatives: any[] = []
@@ -139,18 +138,15 @@ try {
 
   if (rpcResult.data && !rpcResult.error) {
     const uniqueIds = new Set()
-    
-    // Map the raw RPC result to match the WhiteLabelItem interface
     whiteLabelAlternatives = rpcResult.data
       .map((item: any) => ({
-        id: item.product_id,                // product_id → id
+        id: item.product_id,
         title: item.title,
         brand_name: item.brand_name,
-        image_url: item.display_image_url,  // display_image_url → image_url
-        primary_spec_id: item.spec_id,      // spec_id → primary_spec_id
-        // product_types may not be present in RPC; if missing, it will be undefined (handled gracefully)
+        image_url: item.display_image_url,
+        primary_spec_id: item.spec_id,
       }))
-      .filter((item: any) => item.id !== id)                  // Exclude current product
+      .filter((item: any) => item.id !== id)
       .filter((item: any) => {
         if (uniqueIds.has(item.id)) return false
         uniqueIds.add(item.id)
