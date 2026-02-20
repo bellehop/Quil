@@ -133,8 +133,9 @@ if (requestedSpec) {
 let whiteLabelAlternatives: any[] = []
 try {
   const rpcResult = await supabase.rpc('get_white_label_alternatives', {
-    current_product_id: id
-  })
+  current_product_id: id,
+  p_locale: locale   // <-- add this line
+});
 
   if (rpcResult.data && !rpcResult.error) {
     const uniqueIds = new Set()

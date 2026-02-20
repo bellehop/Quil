@@ -191,7 +191,7 @@
     "useTitle": "3. 我们如何使用信息",
     "useText": "匿名数据仅用于改进我们的网站——例如，查看哪些产品受欢迎以及用户如何浏览网站。我们不会将其用于营销、画像或自动化决策。",
     "affiliateLinksTitle": "4. 联盟链接",
-    "affiliateLinksText": "Quillabel 上的某些链接是联盟链接。如果您点击并购买，我们可能会赚取少量佣金（您无需支付额外费用）。这在我们的 {affiliateLink} 中披露。",
+    "affiliateLinksText": "Quillabel 上的某些链接是联盟链接。如果您点击并购买，我们可能会赚取少量佣金（您无需支付额外费用）。这在我们的 <affiliateLink>联盟营销披露</affiliateLink> 中披露。",
     "affiliateDisclosureLinkText": "联盟营销披露",
     "cookiesTitle": "5. Cookie 和跟踪",
     "cookiesText": "我们不使用 Cookie、localStorage 或任何持久性跟踪技术。我们的网站无需任何客户端存储即可运行。",
