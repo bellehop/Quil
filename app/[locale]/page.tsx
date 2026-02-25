@@ -16,33 +16,41 @@ export default async function Home() {
   const t = await getTranslations('Home');
 
   return (
-    <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="text-center pt-12">
-          <Logo />
-        </div>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      {/* flex-1 makes this container fill available space, justify-center vertically centers content */}
+      <div className="flex-1 flex flex-col justify-center items-center px-4 py-8">
+        <div className="w-full max-w-7xl mx-auto">
+          
+          {/* Logo - pt-12 removed, centering handled by parent */}
+          <div className="flex justify-center">
+            <Logo />
+          </div>
 
-        <div className="text-center max-w-3xl mx-auto mt-8 px-4 space-y-2">
-          <p className="text-lg text-[#FDEDD6]/80 leading-relaxed">
-            {t('tagline1')}
-          </p>
-          <p className="text-lg text-[#FDEDD6]/80 leading-relaxed">
-            {t('tagline2')}
-          </p>
-          <p className="text-lg text-[#FDEDD6]/80 leading-relaxed">
-            {t('tagline3')}
-          </p>
-          <p className="text-lg text-[#FDEDD6]/80 leading-relaxed">
-            {t('tagline4')}
-          </p>
-        </div>
+          {/* Taglines */}
+          <div className="text-center max-w-3xl mx-auto mt-8 space-y-2">
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              {t('tagline1')}
+            </p>
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              {t('tagline2')}
+            </p>
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              {t('tagline3')}
+            </p>
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              {t('tagline4')}
+            </p>
+          </div>
 
-        <div className="mt-12 mb-8">
-          <ButtonGroup />
-        </div>
+          {/* Button Group - slightly reduced margin for balance */}
+          <div className="mt-10 flex justify-center">
+            <ButtonGroup />
+          </div>
 
-        <div className="mt-8">
-          <HomeForm productTypes={productTypes} />
+          {/* Home Form */}
+          <div className="mt-10">
+            <HomeForm productTypes={productTypes} />
+          </div>
         </div>
       </div>
     </div>

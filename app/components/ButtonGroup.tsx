@@ -14,7 +14,7 @@ export default function ButtonGroup() {
     <div className="text-center">
       <button
         onClick={handleBrowseProducts}
-        className="bg-[#e26139] hover:bg-[#d4532e] text-white font-semibold py-4 px-8 rounded-lg text-xl transition-colors"
+        className="bg-surface border border-border hover:bg-surface-hover text-foreground font-semibold py-4 px-8 rounded-lg text-xl transition-colors"
       >
         {t('browseProducts')}
       </button>

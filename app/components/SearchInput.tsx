@@ -16,6 +16,7 @@ export default function SearchInput({
   placeholder = "Search Product"
 }: SearchInputProps) {
   const t = useTranslations('Common')
+  const isResetDisabled = !searchTerm.trim()
 
   return (
     <div className="flex gap-2">
@@ -24,18 +25,19 @@ export default function SearchInput({
         value={searchTerm}
         onChange={(e) => onSearchTermChange(e.target.value)}
         placeholder={placeholder}
-        className="flex-1 bg-transparent text-[#FDEDD6] placeholder-[#FDEDD6]/60 border-none outline-none px-4 py-2 focus:ring-0 focus:outline-none"
+        className="flex-1 bg-transparent text-foreground placeholder:text-foreground/60 border-none outline-none px-4 py-2 focus:ring-0 focus:outline-none"
       />
       <button
         type="button"
         onClick={onReset}
-        className="bg-[#463737] text-[#FDEDD6] px-4 py-2 rounded-lg hover:bg-[#5a4848] transition-colors"
+        disabled={isResetDisabled}
+        className="bg-surface text-foreground px-4 py-2 rounded-lg hover:bg-surface-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {t('reset')}
       </button>
       <button
         type="submit"
-        className="bg-[#3b82f6] text-white px-6 py-2 rounded-lg hover:bg-[#2563eb] transition-colors"
+        className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-hover transition-colors"
       >
         {t('search')}
       </button>

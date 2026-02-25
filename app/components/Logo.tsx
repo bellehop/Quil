@@ -6,10 +6,10 @@ export default function Logo() {
       <Image
         src="https://i.ibb.co/W4R6cGXy/Logo-3-1.png"
         alt="Quillabel Logo"
-        width={800}
-        height={200}
+        width={300}
+        height={75}
         priority
-        className="object-contain"
+        className="object-contain w-auto h-auto max-w-xs"
         unoptimized
       />
     </div>

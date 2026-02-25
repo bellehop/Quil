@@ -18,17 +18,17 @@ export default function HomeForm({ productTypes }: HomeFormProps) {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     const params = new URLSearchParams()
-    
+
     if (searchTerm.trim()) {
       params.set('q', searchTerm.trim())
     }
-    
+
     selectedTypes.forEach(type => {
       params.append('type', type)
     })
-    
+
     const queryString = params.toString()
     const url = queryString ? `/products?${queryString}` : '/products'
     router.push(url)
@@ -41,8 +41,7 @@ export default function HomeForm({ productTypes }: HomeFormProps) {
 
   return (
     <form onSubmit={handleSearch} className="w-full max-w-2xl mx-auto">
-      {/* Search Container */}
-      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] mb-8">
+      <div className="bg-surface rounded-xl p-6 border border-border mb-8">
         <SearchInput
           searchTerm={searchTerm}
           onSearchTermChange={setSearchTerm}
@@ -50,10 +49,9 @@ export default function HomeForm({ productTypes }: HomeFormProps) {
           placeholder={t('productSearchPlaceholder')}
         />
       </div>
-      
-      {/* Product Type Filter */}
+
       <div className="mb-8">
-        <ProductTypeFilter 
+        <ProductTypeFilter
           productTypes={productTypes}
           onTypesChange={setSelectedTypes}
         />
