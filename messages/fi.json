@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Selaa tuotetyypin mukaan",
     "noTypes": "Ei tuotetyyppejä saatavilla",
-    "selected": "Valittu: {types}"
+    "selected": "Valittu: {types}",
+    "clearAll": "Tyhjennä kaikki"
   },
   "Products": {
     "title": "Tuotteet",
@@ -43,7 +44,6 @@
     "refreshHint": "Päivitä sivu, kun yhteys palautuu."
   },
   "ProductTypes": {
-    "Serum": "Seerumi",
     "Hair Mask": "Hiusnaamio",
     "Hair Gel": "Hiusgeeli",
     "Hair Cream": "Hiusvoide",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Reunan muotoilugeeli",
     "Hair Treatment": "Hiushoito",
     "Styling Spray": "Muotoilusuihke",
-    "Hair Conditioner": "Hoitoaine"
+    "Hair Conditioner": "Hoitoaine",
+    "Hair Serum": "Seerumi"
   },
   "ProductDetail": {
     "unavailable": "Tuote ei saatavilla",
@@ -191,7 +192,7 @@
     "useTitle": "3. Miten käytämme tietoja",
     "useText": "Anonyymejä tietoja käytetään vain sivustomme parantamiseen – esimerkiksi nähdäksesi, mitkä tuotteet ovat suosittuja ja miten käyttäjät navigoivat. Emme käytä niitä markkinointiin, profilointiin tai automatisoituun päätöksentekoon.",
     "affiliateLinksTitle": "4. Affiliate‑linkit",
-    "affiliateLinksText": "Jotkin linkit Quillabelissa ovat affiliate‑linkkejä. Jos klikkaat ja ostat, saatamme ansaita pienen komission ilman lisäkustannuksia sinulle. Tämä on ilmoitettu {affiliateLink}.",
+    "affiliateLinksText": "Jotkin linkit Quillabelissa ovat affiliate‑linkkejä. Jos klikkaat ja ostat, saatamme ansaita pienen komission ilman lisäkustannuksia sinulle. Tämä on ilmoitettu <affiliateLink>Affiliate‑ilmoitus</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate‑ilmoitus",
     "cookiesTitle": "5. Evästeet ja seuranta",
     "cookiesText": "Emme käytä evästeitä, localStoragea tai muita pysyviä seurantateknologioita. Sivustomme toimii ilman asiakaspuolen tallennusta.",

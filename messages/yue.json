@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "按產品類型瀏覽",
     "noTypes": "冇可用嘅產品類型",
-    "selected": "已揀：{types}"
+    "selected": "已揀：{types}",
+    "clearAll": "清除全部"
   },
   "Products": {
     "title": "產品",
@@ -43,7 +44,6 @@
     "refreshHint": "等連線復原之後請重新整理頁面。"
   },
   "ProductTypes": {
-    "Serum": "精華",
     "Hair Mask": "髮膜",
     "Hair Gel": "髮膠",
     "Hair Cream": "髮霜",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "髮際控制啫喱",
     "Hair Treatment": "護髮處理",
     "Styling Spray": "造型噴霧",
-    "Hair Conditioner": "潤髮乳"
+    "Hair Conditioner": "潤髮乳",
+    "Hair Serum": "精華"
   },
   "ProductDetail": {
     "unavailable": "產品無法使用",
@@ -191,7 +192,7 @@
     "useTitle": "3. 我哋點用資料",
     "useText": "匿名資料淨係用嚟改善網站 — 例如睇下邊啲產品受歡迎同用戶點瀏覽。唔會用嚟做市場推廣、建立個人檔案或自動化決策。",
     "affiliateLinksTitle": "4. 聯盟連結",
-    "affiliateLinksText": "本站某啲連結係聯盟連結。如果你點咗之後買嘢，我哋可能會攞到少量佣金，對你唔會有額外收費。呢點會喺我哋嘅 {affiliateLink} 度披露。",
+    "affiliateLinksText": "本站某啲連結係聯盟連結。如果你點咗之後買嘢，我哋可能會攞到少量佣金，對你唔會有額外收費。呢點會喺我哋嘅 <affiliateLink>聯盟披露</affiliateLink> 度披露。",
     "affiliateDisclosureLinkText": "聯盟披露",
     "cookiesTitle": "5. Cookies 同追蹤",
     "cookiesText": "我哋唔使用 cookies、localStorage 或其他持久性追蹤技術。網站可以喺無客戶端儲存情況下運作。",

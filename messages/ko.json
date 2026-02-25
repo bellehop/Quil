@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "제품 유형별 탐색",
     "noTypes": "사용 가능한 제품 유형이 없습니다",
-    "selected": "선택됨: {types}"
+    "selected": "선택됨: {types}",
+    "clearAll": "전체 지우기"
   },
   "Products": {
     "title": "제품",
@@ -43,7 +44,6 @@
     "refreshHint": "연결이 복구되면 페이지를 새로고침하세요."
   },
   "ProductTypes": {
-    "Serum": "세럼",
     "Hair Mask": "헤어 마스크",
     "Hair Gel": "헤어 젤",
     "Hair Cream": "헤어 크림",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "엣지 컨트롤 젤",
     "Hair Treatment": "헤어 트리트먼트",
     "Styling Spray": "스타일링 스프레이",
-    "Hair Conditioner": "컨디셔너"
+    "Hair Conditioner": "컨디셔너",
+    "Hair Serum": "세럼"
   },
   "ProductDetail": {
     "unavailable": "제품을 사용할 수 없음",
@@ -191,7 +192,7 @@
     "useTitle": "3. 정보를 어떻게 사용하나요",
     "useText": "익명화된 데이터는 사이트 개선 목적으로만 사용됩니다 — 예: 어떤 제품이 인기가 있는지, 사용자가 어떻게 탐색하는지 파악하기 위해. 마케팅, 프로파일링 또는 자동화된 의사결정에는 사용하지 않습니다.",
     "affiliateLinksTitle": "4. 제휴 링크",
-    "affiliateLinksText": "Quillabel의 일부 링크는 제휴 링크입니다. 클릭 후 구매하면 수수료를 받을 수 있으며, 이는 귀하에게 추가 비용이 들지 않습니다. 이 내용은 {affiliateLink}에 공개되어 있습니다.",
+    "affiliateLinksText": "Quillabel의 일부 링크는 제휴 링크입니다. 클릭 후 구매하면 수수료를 받을 수 있으며, 이는 귀하에게 추가 비용이 들지 않습니다. 이 내용은 <affiliateLink>제휴 공개</affiliateLink>에 공개되어 있습니다.",
     "affiliateDisclosureLinkText": "제휴 공개",
     "cookiesTitle": "5. 쿠키 및 추적",
     "cookiesText": "쿠키, localStorage 또는 영속적 추적 기술을 사용하지 않습니다. 사이트는 클라이언트 측 저장 없이 작동합니다.",

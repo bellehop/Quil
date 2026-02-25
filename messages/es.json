@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Navegar por tipo de producto",
     "noTypes": "No hay tipos de producto disponibles",
-    "selected": "Seleccionado: {types}"
+    "selected": "Seleccionado: {types}",
+    "clearAll": "Limpiar todo"
   },
   "Products": {
     "title": "Productos",
@@ -43,7 +44,6 @@
     "refreshHint": "Actualiza la página cuando se restablezca tu conexión."
   },
   "ProductTypes": {
-    "Serum": "Sérum",
     "Hair Mask": "Mascarilla capilar",
     "Hair Gel": "Gel para el cabello",
     "Hair Cream": "Crema para el cabello",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel para el nacimiento",
     "Hair Treatment": "Tratamiento capilar",
     "Styling Spray": "Spray para peinar",
-    "Hair Conditioner": "Acondicionador para el cabello"
+    "Hair Conditioner": "Acondicionador para el cabello",
+    "Hair Serum": "Sérum"
   },
   "ProductDetail": {
     "unavailable": "Producto no disponible",
@@ -191,7 +192,7 @@
     "useTitle": "3. Cómo usamos la información",
     "useText": "Los datos anonimizados se usan únicamente para mejorar nuestro sitio – por ejemplo, para ver qué productos son populares y cómo navegan los usuarios. No los usamos para marketing, creación de perfiles ni toma de decisiones automatizada.",
     "affiliateLinksTitle": "4. Enlaces de afiliados",
-    "affiliateLinksText": "Algunos enlaces en Quillabel son enlaces de afiliados. Si haces clic en uno y realizas una compra, podemos ganar una pequeña comisión sin costo adicional para ti. Esto se divulga en nuestro {affiliateLink}.",
+    "affiliateLinksText": "Algunos enlaces en Quillabel son enlaces de afiliados. Si haces clic en uno y realizas una compra, podemos ganar una pequeña comisión sin costo adicional para ti. Esto se divulga en nuestro <affiliateLink>Divulgación de afiliados</affiliateLink>.",
     "affiliateDisclosureLinkText": "Divulgación de afiliados",
     "cookiesTitle": "5. Cookies y seguimiento",
     "cookiesText": "No usamos cookies, localStorage ni ninguna tecnología de seguimiento persistente. Nuestro sitio funciona sin almacenamiento del lado del cliente.",

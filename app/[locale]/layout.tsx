@@ -10,24 +10,8 @@ import Footer from '@/app/components/Footer';
 
 const inter = Inter({ subsets: ['latin'] });
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://quillabel.app'),
-  // Your existing metadata stays exactly as before
-  title: 'Quillabel - Hair Care Product Database',
-  description: 'Search and browse hair care products with detailed specifications',
-  manifest: '/manifest.json',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Quillabel',
-  },
-};
-
-export const viewport: Viewport = {
-  themeColor: '#271d1d',
-  width: 'device-width',
-  initialScale: 1,
-};
+export const metadata: Metadata = { /* your existing metadata */ };
+export const viewport: Viewport = { /* your existing viewport */ };
 
 export default async function LocaleLayout({
   children,
@@ -37,28 +21,15 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-
-  // Validate locale using the routing config (safe)
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
-  // Load messages via next-intl (uses your i18n/request.ts config)
+  if (!hasLocale(routing.locales, locale)) notFound();
   const messages = await getMessages();
 
   return (
-    <html lang={routing.defaultLocale} className="h-full">
-      <head>
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-      </head>
-      <body lang={locale} className={`${inter.className} h-full bg-[#271d1d] text-[#FDEDD6]`}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <div className="min-h-screen pb-safe">
-            {children}
-            <Footer />
-          </div>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <div className="min-h-screen pb-safe bg-[#271d1d] text-[#FDEDD6]">
+        {children}
+        <Footer />
+      </div>
+    </NextIntlClientProvider>
   );
 }

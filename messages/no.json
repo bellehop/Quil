@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Bla etter produkttype",
     "noTypes": "Ingen produkttyper tilgjengelig",
-    "selected": "Valgt: {types}"
+    "selected": "Valgt: {types}",
+    "clearAll": "Tøm alt"
   },
   "Products": {
     "title": "Produkter",
@@ -43,7 +44,6 @@
     "refreshHint": "Oppdater siden når forbindelsen er gjenopprettet."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Hårmaske",
     "Hair Gel": "Hårgelé",
     "Hair Cream": "Hårkrem",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Edge control gel",
     "Hair Treatment": "Hårbehandling",
     "Styling Spray": "Styling spray",
-    "Hair Conditioner": "Balsam"
+    "Hair Conditioner": "Balsam",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Produkt utilgjengelig",
@@ -191,7 +192,7 @@
     "useTitle": "3. Hvordan vi bruker informasjon",
     "useText": "De anonymiserte dataene brukes kun for å forbedre nettstedet vårt – for eksempel for å se hvilke produkter som er populære og hvordan brukere navigerer. Vi bruker det ikke til markedsføring, profilering eller automatisert beslutningstaking.",
     "affiliateLinksTitle": "4. Affiliate‑lenker",
-    "affiliateLinksText": "Noen lenker på Quillabel er affiliate‑lenker. Hvis du klikker og foretar et kjøp, kan vi tjene en liten provisjon uten ekstra kostnad for deg. Dette er oppgitt i vår {affiliateLink}.",
+    "affiliateLinksText": "Noen lenker på Quillabel er affiliate‑lenker. Hvis du klikker og foretar et kjøp, kan vi tjene en liten provisjon uten ekstra kostnad for deg. Dette er oppgitt i vår <affiliateLink>Affiliate-erklæring</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate-erklæring",
     "cookiesTitle": "5. Cookies og sporing",
     "cookiesText": "Vi bruker ikke cookies, localStorage eller andre vedvarende sporingsteknologier. Nettstedet fungerer uten klientlagring.",

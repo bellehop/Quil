@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Parcourir par type de produit",
     "noTypes": "Aucun type de produit disponible",
-    "selected": "Sélectionné : {types}"
+    "selected": "Sélectionné : {types}",
+    "clearAll": "Tout effacer"
   },
   "Products": {
     "title": "Produits",
@@ -43,7 +44,6 @@
     "refreshHint": "Actualisez la page lorsque votre connexion est rétablie."
   },
   "ProductTypes": {
-    "Serum": "Sérum",
     "Hair Mask": "Masque capillaire",
     "Hair Gel": "Gel coiffant",
     "Hair Cream": "Crème capillaire",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel de contrôle des contours",
     "Hair Treatment": "Soin capillaire",
     "Styling Spray": "Spray coiffant",
-    "Hair Conditioner": "Après-shampoing"
+    "Hair Conditioner": "Après-shampoing",
+    "Hair Serum": "Sérum"
   },
   "ProductDetail": {
     "unavailable": "Produit indisponible",
@@ -191,7 +192,7 @@
     "useTitle": "3. Comment nous utilisons l'information",
     "useText": "Les données anonymisées sont utilisées uniquement pour améliorer notre site – par exemple, pour voir quels produits sont populaires et comment les utilisateurs naviguent. Nous ne les utilisons pas pour le marketing, le profilage ou la prise de décisions automatisées.",
     "affiliateLinksTitle": "4. Liens d'affiliation",
-    "affiliateLinksText": "Certains liens sur Quillabel sont des liens d'affiliation. Si vous cliquez sur l'un d'eux et effectuez un achat, nous pouvons gagner une petite commission sans coût supplémentaire pour vous. Cela est divulgué dans notre {affiliateLink}.",
+    "affiliateLinksText": "Certains liens sur Quillabel sont des liens d'affiliation. Si vous cliquez sur l'un d'eux et effectuez un achat, nous pouvons gagner une petite commission sans coût supplémentaire pour vous. Cela est divulgué dans notre <affiliateLink>Divulgation d'affiliation</affiliateLink>.",
     "affiliateDisclosureLinkText": "Divulgation d'affiliation",
     "cookiesTitle": "5. Cookies et suivi",
     "cookiesText": "Nous n'utilisons pas de cookies, de localStorage ou de technologies de suivi persistantes. Notre site fonctionne sans stockage côté client.",

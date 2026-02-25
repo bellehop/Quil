@@ -1,24 +1,54 @@
-﻿import { getTranslations } from 'next-intl/server';
-import type { Metadata } from 'next';
-import { generatePageMetadata } from '@/lib/metadata';
+﻿import BackButton from '@/app/components/BackButton'
+import { getTranslations } from 'next-intl/server'
+import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/metadata'
 
-type Props = { params: Promise<{ locale: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  return generatePageMetadata({ locale, path: '/terms-of-service' });
+type Props = {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{
+    q?: string
+    type?: string | string[]
+    fragranceFree?: string
+    sulfateFree?: string
+    siliconeFree?: string
+    unit?: string
+    page?: string
+  }>
 }
 
-export default async function TermsOfService({ params }: Props) {
-  const { locale } = await params; // not used, but keeps type consistency
-  const t = await getTranslations('TermsOfService');
-  const now = new Date();
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  return generatePageMetadata({ locale, path: '/terms-of-service' })
+}
+
+export default async function TermsOfService({ params, searchParams }: Props) {
+  const { locale } = await params
+  const sp = await searchParams
+  const t = await getTranslations('TermsOfService')
+  const now = new Date()
+
+  const q = sp.q
+  const type = sp.type ? (Array.isArray(sp.type) ? sp.type : [sp.type]) : []
+  const fragranceFree = sp.fragranceFree === 'true'
+  const sulfateFree = sp.sulfateFree === 'true'
+  const siliconeFree = sp.siliconeFree === 'true'
+  const unit = sp.unit
+  const page = sp.page
 
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-[#463737] rounded-xl p-6 md:p-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-8">{t('title')}</h1>
+          <BackButton
+            q={q}
+            type={type}
+            fragranceFree={fragranceFree}
+            sulfateFree={sulfateFree}
+            siliconeFree={siliconeFree}
+            unit={unit}
+            page={page}
+          />
+          <h1 className="text-3xl md:text-4xl font-bold mb-8 mt-4">{t('title')}</h1>
           
           <div className="space-y-6">
             <section>
@@ -69,5 +99,5 @@ export default async function TermsOfService({ params }: Props) {
         </div>
       </div>
     </div>
-  );
+  )
 }

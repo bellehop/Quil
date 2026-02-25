@@ -2,7 +2,7 @@
 
 import { Link } from '@/i18n/navigation'
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useTranslations } from 'next-intl'   // <-- ADDED
+import { useTranslations } from 'next-intl'
 
 interface PaginationProps {
   currentPage: number
@@ -25,9 +25,8 @@ export default function Pagination({
   siliconeFree = false,
   unit = 'metric'
 }: PaginationProps) {
-  const t = useTranslations('Pagination')   // <-- ADDED
+  const t = useTranslations('Pagination')
 
-  // Build URL with all current filters
   const buildUrl = (page: number) => {
     const params = new URLSearchParams()
     
@@ -47,7 +46,6 @@ export default function Pagination({
     return `/products?${params.toString()}`
   }
 
-  // Generate page numbers to display
   const getPageNumbers = () => {
     const pages = []
     const maxVisible = 5
@@ -73,23 +71,28 @@ export default function Pagination({
   }
 
   const pageNumbers = getPageNumbers()
+  
+  // Shared classes for the button shape
+  const buttonClasses = "flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
+  const disabledClasses = "bg-[#463737] text-[#FDEDD6]/30 cursor-not-allowed"
+  const enabledClasses = "bg-[#463737] hover:bg-[#5a4848] text-[#FDEDD6]"
 
   return (
     <div className="flex items-center justify-center space-x-2">
       {/* Previous Button */}
-      <Link
-        href={buildUrl(Math.max(1, currentPage - 1))}
-        className={`flex items-center justify-center w-10 h-10 rounded-lg transition-colors ${
-          currentPage === 1
-            ? 'bg-[#463737] text-[#FDEDD6]/30 cursor-not-allowed'
-            : 'bg-[#463737] hover:bg-[#5a4848] text-[#FDEDD6]'
-        }`}
-        aria-disabled={currentPage === 1}
-        tabIndex={currentPage === 1 ? -1 : 0}
-        aria-label={t('previous')}   // <-- ADDED for accessibility
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </Link>
+      {currentPage === 1 ? (
+        <span className={`${buttonClasses} ${disabledClasses}`}>
+          <ChevronLeft className="w-5 h-5" />
+        </span>
+      ) : (
+        <Link
+          href={buildUrl(currentPage - 1)}
+          className={`${buttonClasses} ${enabledClasses}`}
+          aria-label={t('previous')}
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </Link>
+      )}
 
       {/* Page Numbers */}
       {pageNumbers.map((page, index) => (
@@ -113,21 +116,21 @@ export default function Pagination({
       ))}
 
       {/* Next Button */}
-      <Link
-        href={buildUrl(Math.min(totalPages, currentPage + 1))}
-        className={`flex items-center justify-center w-10 h-10 rounded-lg transition-colors ${
-          currentPage === totalPages
-            ? 'bg-[#463737] text-[#FDEDD6]/30 cursor-not-allowed'
-            : 'bg-[#463737] hover:bg-[#5a4848] text-[#FDEDD6]'
-        }`}
-        aria-disabled={currentPage === totalPages}
-        tabIndex={currentPage === totalPages ? -1 : 0}
-        aria-label={t('next')}   // <-- ADDED for accessibility
-      >
-        <ChevronRight className="w-5 h-5" />
-      </Link>
+      {currentPage === totalPages ? (
+        <span className={`${buttonClasses} ${disabledClasses}`}>
+          <ChevronRight className="w-5 h-5" />
+        </span>
+      ) : (
+        <Link
+          href={buildUrl(currentPage + 1)}
+          className={`${buttonClasses} ${enabledClasses}`}
+          aria-label={t('next')}
+        >
+          <ChevronRight className="w-5 h-5" />
+        </Link>
+      )}
 
-      {/* Page Info - TRANSLATED */}
+      {/* Page Info */}
       <div className="ml-4 text-sm text-[#FDEDD6]/60">
         {t('pageInfo', { current: currentPage, total: totalPages })}
       </div>

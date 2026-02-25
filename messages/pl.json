@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Przeglądaj według typu produktu",
     "noTypes": "Brak dostępnych typów produktów",
-    "selected": "Wybrane: {types}"
+    "selected": "Wybrane: {types}",
+    "clearAll": "Wyczyść wszystko"
   },
   "Products": {
     "title": "Produkty",
@@ -43,7 +44,6 @@
     "refreshHint": "Odśwież stronę po przywróceniu połączenia."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Maska do włosów",
     "Hair Gel": "Żel do włosów",
     "Hair Cream": "Krem do włosów",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Żel do linii włosów",
     "Hair Treatment": "Kuracja do włosów",
     "Styling Spray": "Spray do stylizacji",
-    "Hair Conditioner": "Odżywka do włosów"
+    "Hair Conditioner": "Odżywka do włosów",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Produkt niedostępny",
@@ -191,7 +192,7 @@
     "useTitle": "3. Jak używamy informacji",
     "useText": "Zanonimizowane dane są używane wyłącznie do ulepszania naszej strony – na przykład aby zobaczyć, które produkty są popularne i jak użytkownicy poruszają się po serwisie. Nie używamy ich do marketingu, profilowania ani automatycznego podejmowania decyzji.",
     "affiliateLinksTitle": "4. Linki afiliacyjne",
-    "affiliateLinksText": "Niektóre linki na Quillabel są linkami afiliacyjnymi. Jeśli klikniesz i dokonasz zakupu, możemy otrzymać niewielką prowizję bez dodatkowych kosztów dla Ciebie. Jest to ujawnione w naszym {affiliateLink}.",
+    "affiliateLinksText": "Niektóre linki na Quillabel są linkami afiliacyjnymi. Jeśli klikniesz i dokonasz zakupu, możemy otrzymać niewielką prowizję bez dodatkowych kosztów dla Ciebie. Jest to ujawnione w naszym <affiliateLink>Informacja o afiliacji</affiliateLink>.",
     "affiliateDisclosureLinkText": "Informacja o afiliacji",
     "cookiesTitle": "5. Cookies i śledzenie",
     "cookiesText": "Nie używamy cookies, localStorage ani żadnych trwałych technologii śledzenia. Nasza strona działa bez przechowywania po stronie klienta.",

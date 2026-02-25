@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "تصفح حسب نوع المنتج",
     "noTypes": "لا توجد أنواع منتجات متاحة",
-    "selected": "المحدد: {types}"
+    "selected": "المحدد: {types}",
+    "clearAll": "مسح الكل"
   },
   "Products": {
     "title": "المنتجات",
@@ -43,7 +44,6 @@
     "refreshHint": "قم بتحديث الصفحة عند استعادة الاتصال."
   },
   "ProductTypes": {
-    "Serum": "سيروم",
     "Hair Mask": "قناع للشعر",
     "Hair Gel": "جل للشعر",
     "Hair Cream": "كريم للشعر",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "جل لتحديد أطراف الشعر",
     "Hair Treatment": "علاج للشعر",
     "Styling Spray": "سبراي للتصفيف",
-    "Hair Conditioner": "بلسم"
+    "Hair Conditioner": "بلسم",
+    "Hair Serum": "سيروم"
   },
   "ProductDetail": {
     "unavailable": "المنتج غير متوفر",
@@ -191,7 +192,7 @@
     "useTitle": "3. كيفية استخدامنا للمعلومات",
     "useText": "تُستخدم البيانات المجهولة فقط لتحسين موقعنا – على سبيل المثال لمعرفة المنتجات الشائعة وكيف يتنقل المستخدمون في الموقع. لا نستخدمها للتسويق أو التنميط أو اتخاذ قرارات تلقائية.",
     "affiliateLinksTitle": "4. روابط التبعية",
-    "affiliateLinksText": "بعض الروابط على Quillabel هي روابط تابعة. إذا نقرت عليها وقمت بشراء، قد نحصل على عمولة صغيرة، دون أي تكلفة إضافية عليك. يتم الإفصاح عن ذلك في {affiliateLink}.",
+    "affiliateLinksText": "بعض الروابط على Quillabel هي روابط تابعة. إذا نقرت عليها وقمت بشراء، قد نحصل على عمولة صغيرة، دون أي تكلفة إضافية عليك. يتم الإفصاح عن ذلك في <affiliateLink>إفصاح الشركاء</affiliateLink>.",
     "affiliateDisclosureLinkText": "إفصاح الشركاء",
     "cookiesTitle": "5. ملفات تعريف الارتباط والتتبع",
     "cookiesText": "لا نستخدم ملفات تعريف الارتباط أو localStorage أو أي تقنيات تتبع دائمة. يعمل موقعنا بدون تخزين جانب العميل.",

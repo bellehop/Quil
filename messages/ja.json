@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "製品タイプで閲覧",
     "noTypes": "利用可能な製品タイプがありません",
-    "selected": "選択済み：{types}"
+    "selected": "選択済み：{types}",
+    "clearAll": "すべてクリア"
   },
   "Products": {
     "title": "製品",
@@ -43,7 +44,6 @@
     "refreshHint": "接続が回復したらページを更新してください。"
   },
   "ProductTypes": {
-    "Serum": "セラム",
     "Hair Mask": "ヘアマスク",
     "Hair Gel": "ヘアジェル",
     "Hair Cream": "ヘアクリーム",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "エッジコントロールジェル",
     "Hair Treatment": "ヘアトリートメント",
     "Styling Spray": "スタイリングスプレー",
-    "Hair Conditioner": "コンディショナー"
+    "Hair Conditioner": "コンディショナー",
+    "Hair Serum": "セラム"
   },
   "ProductDetail": {
     "unavailable": "製品は利用できません",
@@ -191,7 +192,7 @@
     "useTitle": "3. 情報の使用方法",
     "useText": "匿名データはサイト改善のためにのみ使用します — どの製品が人気か、ユーザーの閲覧方法などを把握するためです。マーケティング、プロファイリング、自動決定には使用しません。",
     "affiliateLinksTitle": "4. アフィリエイトリンク",
-    "affiliateLinksText": "Quillabelの一部リンクはアフィリエイトリンクです。クリック後に購入が発生した場合、当社は手数料を受け取る場合があります（追加料金は発生しません）。これは当社の {affiliateLink} に示されています。",
+    "affiliateLinksText": "Quillabelの一部リンクはアフィリエイトリンクです。クリック後に購入が発生した場合、当社は手数料を受け取る場合があります（追加料金は発生しません）。これは当社の <affiliateLink>アフィリエイト開示</affiliateLink> に示されています。",
     "affiliateDisclosureLinkText": "アフィリエイト開示",
     "cookiesTitle": "5. クッキーとトラッキング",
     "cookiesText": "クッキー、localStorage、または恒久的なトラッキング技術は使用していません。クライアント側の保存がなくてもサイトは動作します。",

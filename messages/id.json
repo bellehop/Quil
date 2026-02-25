@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Telusuri berdasarkan tipe produk",
     "noTypes": "Tidak ada tipe produk tersedia",
-    "selected": "Dipilih: {types}"
+    "selected": "Dipilih: {types}",
+    "clearAll": "Hapus semua"
   },
   "Products": {
     "title": "Produk",
@@ -43,7 +44,6 @@
     "refreshHint": "Muat ulang halaman saat koneksi Anda pulih."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Masker rambut",
     "Hair Gel": "Gel rambut",
     "Hair Cream": "Krim rambut",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel pengatur garis rambut",
     "Hair Treatment": "Perawatan rambut",
     "Styling Spray": "Spray penata",
-    "Hair Conditioner": "Conditioner rambut"
+    "Hair Conditioner": "Conditioner rambut",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Produk tidak tersedia",
@@ -191,7 +192,7 @@
     "useTitle": "3. Bagaimana kami menggunakan informasi",
     "useText": "Data yang dianonimkan hanya digunakan untuk meningkatkan situs kami – misalnya, untuk melihat produk mana yang populer dan bagaimana pengguna menavigasi. Kami tidak menggunakannya untuk pemasaran, pembuatan profil, atau pengambilan keputusan otomatis.",
     "affiliateLinksTitle": "4. Tautan afiliasi",
-    "affiliateLinksText": "Beberapa tautan di Quillabel adalah tautan afiliasi. Jika Anda mengklik salah satu dan melakukan pembelian, kami dapat memperoleh komisi kecil tanpa biaya tambahan untuk Anda. Ini diungkapkan dalam {affiliateLink} kami.",
+    "affiliateLinksText": "Beberapa tautan di Quillabel adalah tautan afiliasi. Jika Anda mengklik salah satu dan melakukan pembelian, kami dapat memperoleh komisi kecil tanpa biaya tambahan untuk Anda. Ini diungkapkan dalam <affiliateLink>Pengungkapan Afiliasi</affiliateLink> kami.",
     "affiliateDisclosureLinkText": "Pengungkapan Afiliasi",
     "cookiesTitle": "5. Cookie dan pelacakan",
     "cookiesText": "Kami tidak menggunakan cookie, localStorage, atau teknologi pelacakan yang bersifat persisten. Situs kami berfungsi tanpa penyimpanan di sisi klien.",

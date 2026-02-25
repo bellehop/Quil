@@ -1,7 +1,7 @@
 ﻿'use client'
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
-import SpecialFilterBadges from './SpecialFilterBadges'  
+import { useTranslations, useMessages } from 'next-intl'
+import SpecialFilterBadges from './SpecialFilterBadges'
 
 interface ProductSpecsTableProps {
   product: {
@@ -23,14 +23,24 @@ interface ProductSpecsTableProps {
 export default function ProductSpecsTable({ product, unit = 'metric' }: ProductSpecsTableProps) {
   const t = useTranslations('ProductSpecs')
   const tCommon = useTranslations('Common')
-  const tProductTypes = useTranslations('ProductTypes') // ADD THIS
+  const tProductTypes = useTranslations('ProductTypes')
+  const messages = useMessages()
   const [showAllAffiliateLinks, setShowAllAffiliateLinks] = useState(false)
 
   const getCategoryName = () => {
     if (!product.category_path) return tCommon('na')
-    // Extract the type from category path and translate it
+
+    // Extract the full category name (e.g., "Hair Mask")
     const type = product.category_path.split('>').pop()?.trim() || tCommon('na')
-    return tProductTypes(type, { default: type }) // TRANSLATED
+
+    // Check if a translation exists for the full name
+    const productTypeMessages = (messages as any).ProductTypes || {}
+    if (productTypeMessages[type]) {
+      return tProductTypes(type)  // return translated version
+    }
+
+    // No translation: fallback to the full name itself
+    return type
   }
 
   const getDisplaySize = () => {

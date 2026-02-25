@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Mag-browse ayon sa Uri ng Produkto",
     "noTypes": "Walang available na uri ng produkto",
-    "selected": "Napili: {types}"
+    "selected": "Napili: {types}",
+    "clearAll": "I-clear lahat"
   },
   "Products": {
     "title": "Mga Produkto",
@@ -43,7 +44,6 @@
     "refreshHint": "I-refresh ang pahina kapag naibalik ang koneksyon."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Hair Mask",
     "Hair Gel": "Hair Gel",
     "Hair Cream": "Hair Cream",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Edge Control Gel",
     "Hair Treatment": "Hair Treatment",
     "Styling Spray": "Styling Spray",
-    "Hair Conditioner": "Hair Conditioner"
+    "Hair Conditioner": "Hair Conditioner",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Hindi Available ang Produkto",
@@ -191,7 +192,7 @@
     "useTitle": "3. Paano namin Ginagamit ang Impormasyon",
     "useText": "Ginagamit lamang ang anonymized data para pagbutihin ang aming website – halimbawa para makita kung aling mga produkto ang popular at kung paano nagna-navigate ang mga user. Hindi namin ito ginagamit para sa marketing, profiling, o automated decision‑making.",
     "affiliateLinksTitle": "4. Affiliate Links",
-    "affiliateLinksText": "Ang ilang mga link sa Quillabel ay affiliate links. Kung mag-click ka at bumili, maaari kaming kumita ng maliit na komisyon nang walang karagdagang gastos sa iyo. Ito ay nakasaad sa aming {affiliateLink}.",
+    "affiliateLinksText": "Ang ilang mga link sa Quillabel ay affiliate links. Kung mag-click ka at bumili, maaari kaming kumita ng maliit na komisyon nang walang karagdagang gastos sa iyo. Ito ay nakasaad sa aming <affiliateLink>Affiliate Disclosure</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate Disclosure",
     "cookiesTitle": "5. Cookies at Tracking",
     "cookiesText": "Hindi kami gumagamit ng cookies, localStorage, o anumang persistent tracking technologies. Gumagana ang aming website nang walang client‑side storage.",

@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Sfoglia per tipo di prodotto",
     "noTypes": "Nessun tipo di prodotto disponibile",
-    "selected": "Selezionato: {types}"
+    "selected": "Selezionato: {types}",
+    "clearAll": "Cancella tutto"
   },
   "Products": {
     "title": "Prodotti",
@@ -43,7 +44,6 @@
     "refreshHint": "Aggiorna la pagina quando la connessione viene ripristinata."
   },
   "ProductTypes": {
-    "Serum": "Siero",
     "Hair Mask": "Maschera per capelli",
     "Hair Gel": "Gel per capelli",
     "Hair Cream": "Crema per capelli",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel per contorno capelli",
     "Hair Treatment": "Trattamento per capelli",
     "Styling Spray": "Spray modellante",
-    "Hair Conditioner": "Balsamo"
+    "Hair Conditioner": "Balsamo",
+    "Hair Serum": "Siero"
   },
   "ProductDetail": {
     "unavailable": "Prodotto non disponibile",
@@ -191,7 +192,7 @@
     "useTitle": "3. Come utilizziamo le informazioni",
     "useText": "I dati anonimizzati sono usati solo per migliorare il nostro sito – ad esempio per vedere quali prodotti sono popolari e come gli utenti navigano il sito. Non li usiamo per marketing, profilazione o decisioni automatizzate.",
     "affiliateLinksTitle": "4. Link di affiliazione",
-    "affiliateLinksText": "Alcuni link su Quillabel sono link di affiliazione. Se clicchi su uno e effettui un acquisto, potremmo guadagnare una piccola commissione senza costi aggiuntivi per te. Questo è divulgato nella nostra {affiliateLink}.",
+    "affiliateLinksText": "Alcuni link su Quillabel sono link di affiliazione. Se clicchi su uno e effettui un acquisto, potremmo guadagnare una piccola commissione senza costi aggiuntivi per te. Questo è divulgato nella nostra <affiliateLink>Informativa sugli affiliati</affiliateLink>.",
     "affiliateDisclosureLinkText": "Informativa sugli affiliati",
     "cookiesTitle": "5. Cookie e tracciamento",
     "cookiesText": "Non utilizziamo cookie, localStorage o tecnologie di tracciamento persistenti. Il nostro sito funziona senza alcuna memorizzazione lato client.",

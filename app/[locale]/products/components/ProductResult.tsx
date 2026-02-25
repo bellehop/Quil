@@ -1,5 +1,7 @@
 import { Link } from '@/i18n/navigation'
+import Image from 'next/image'
 import SpecialFilterBadges from './SpecialFilterBadges'
+import ProductTypeBadges from '@/app/components/ProductTypeBadges'
 import { useTranslations } from 'next-intl'
 
 interface ProductResultProps {
@@ -20,6 +22,7 @@ interface ProductResultProps {
   siliconeFree: boolean
   unit: 'metric' | 'imperial'
   page: number
+  priority?: boolean   // <-- new prop
 }
 
 export default function ProductResult({
@@ -30,12 +33,12 @@ export default function ProductResult({
   sulfateFree,
   siliconeFree,
   unit,
-  page
+  page,
+  priority = false   // <-- default false
 }: ProductResultProps) {
   const t = useTranslations('Product')
-  const tProductTypes = useTranslations('ProductTypes') // <-- ADDED
 
-  // Build query string to preserve filters
+  // Build query string to preserve filters (unchanged)
   const queryParts: string[] = []
 
   if (product.primary_spec_id) {
@@ -67,12 +70,15 @@ export default function ProductResult({
     <div className="bg-[#463737] rounded-xl p-4 md:p-6 hover:bg-[#5a4848] transition-colors flex flex-row h-full gap-4">
       <div className="flex-shrink-0 w-[140px] md:w-[176px]">
         {product.image_url ? (
-          <div className="w-full h-[140px] md:h-[176px] rounded-md bg-[#5a4848] overflow-hidden flex items-center justify-center">
-            <img
+          <div className="relative w-full h-[140px] md:h-[176px] rounded-md bg-[#5a4848] overflow-hidden">
+            <Image
               src={product.image_url}
               alt={product.title}
-              className="max-h-full max-w-full object-contain p-2"
-              style={{ maxHeight: '140px', maxWidth: '100%' }}
+              fill
+              className="object-contain p-2"
+              sizes="(max-width: 768px) 140px, 176px"
+              loading={priority ? 'eager' : 'lazy'}
+              {...(priority ? { fetchPriority: 'high' } : {})}
             />
           </div>
         ) : (
@@ -94,15 +100,7 @@ export default function ProductResult({
           className="mb-3"
         />
 
-        {product.product_types && product.product_types.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            {product.product_types.map((type: string, idx: number) => (
-              <span key={idx} className="text-xs bg-[#5a4848] px-2 py-1 rounded">
-                {tProductTypes(type, { default: type })} {/* TRANSLATED */}
-              </span>
-            ))}
-          </div>
-        )}
+        <ProductTypeBadges types={product.product_types} className="mb-4" />
 
         <div className="mt-auto">
           <Link

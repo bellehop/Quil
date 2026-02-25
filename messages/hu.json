@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Termék típus szerint böngészés",
     "noTypes": "Nincs elérhető terméktípus",
-    "selected": "Kiválasztva: {types}"
+    "selected": "Kiválasztva: {types}",
+    "clearAll": "Összes törlése"
   },
   "Products": {
     "title": "Termékek",
@@ -43,7 +44,6 @@
     "refreshHint": "Frissítse az oldalt, ha a kapcsolat helyreáll."
   },
   "ProductTypes": {
-    "Serum": "Szérum",
     "Hair Mask": "Hajmaszk",
     "Hair Gel": "Hajzselé",
     "Hair Cream": "Hajkrém",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gél a kontúrokhoz",
     "Hair Treatment": "Hajkezelés",
     "Styling Spray": "Formázó spray",
-    "Hair Conditioner": "Balzsam"
+    "Hair Conditioner": "Balzsam",
+    "Hair Serum": "Szérum"
   },
   "ProductDetail": {
     "unavailable": "A termék nem elérhető",
@@ -191,7 +192,7 @@
     "useTitle": "3. Hogyan használjuk az adatokat",
     "useText": "Az anonim adatokat kizárólag az oldal javítására használjuk – például annak megértésére, mely termékek népszerűek és hogyan böngésznek a felhasználók. Nem használjuk marketingre, profilalkotásra vagy automatizált döntésekre.",
     "affiliateLinksTitle": "4. Partnerlinkek",
-    "affiliateLinksText": "A Quillabel bizonyos linkjei partnerlinkek. Ha rákattint és vásárol, kis jutalékot kaphatunk (Önnek nincs extra költsége). Ezt a {affiliateLink} oldalon jelöljük.",
+    "affiliateLinksText": "A Quillabel bizonyos linkjei partnerlinkek. Ha rákattint és vásárol, kis jutalékot kaphatunk (Önnek nincs extra költsége). Ezt a <affiliateLink>Affiliate közlés</affiliateLink> oldalon jelöljük.",
     "affiliateDisclosureLinkText": "Affiliate közlés",
     "cookiesTitle": "5. Cookie-k és nyomkövetés",
     "cookiesText": "Nem használunk cookie-kat, localStorage-t vagy tartós nyomkövetést. Az oldal kliensoldali tárolás nélkül működik.",

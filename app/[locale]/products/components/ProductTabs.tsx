@@ -62,7 +62,7 @@ export default function ProductTabs({
 
   // Filter ingredients by the active variant (spec_id)
   const visibleIngredients = ingredients.filter(ing => 
-    !ing.spec_id || ing.spec_id === activeSpec.id  // ✅ use .id
+    !ing.spec_id || ing.spec_id === activeSpec.id
   );
 
   return (
@@ -85,7 +85,7 @@ export default function ProductTabs({
 
       <div className="p-6">
         {/* Description Tab */}
-        {finalActiveTab === 'description' && (
+        <div className={finalActiveTab === 'description' ? '' : 'hidden'}>
           <div className="space-y-8">
             {product.description && (
               <div>
@@ -97,7 +97,7 @@ export default function ProductTabs({
             
             <ProductSpecsTable 
               product={{
-                ...activeSpec,                     // includes category_path from specs
+                ...activeSpec,
                 brand_name: product.brand_name,
                 brand_website: product.brand_website,
                 fragrance_free: product.fragrance_free,
@@ -109,10 +109,10 @@ export default function ProductTabs({
             
             <PlatformSearchButtons productTitle={product.title} />
           </div>
-        )}
+        </div>
 
         {/* Ingredients Tab */}
-        {finalActiveTab === 'ingredients' && (
+        <div className={finalActiveTab === 'ingredients' ? '' : 'hidden'}>
           <div>
             {visibleIngredients.length > 0 ? (
               <ul className="space-y-2">
@@ -129,30 +129,32 @@ export default function ProductTabs({
             
             <PlatformSearchButtons productTitle={product.title} />
           </div>
-        )}
+        </div>
 
-        {/* Similar Items Tab */}
-        {finalActiveTab === 'similar' && whiteLabelAlternatives.length > 0 && (
-          <div className="space-y-6">
-            <p className="text-[#FDEDD6]/90 mb-4">
-              {t('similarIntro')}
-            </p>
-            <div className="space-y-4">
-              {whiteLabelAlternatives.map((item) => (
-                <SimilarItemResult
-                  key={item.id}
-                  item={item}
-                  search={q || ''}
-                  types={type || []}
-                  fragranceFree={fragranceFree || false}
-                  sulfateFree={sulfateFree || false}
-                  siliconeFree={siliconeFree || false}
-                  unit={unit}
-                />
-              ))}
+        {/* Similar Items Tab - always rendered but hidden when inactive */}
+        <div className={finalActiveTab === 'similar' ? '' : 'hidden'}>
+          {whiteLabelAlternatives.length > 0 && (
+            <div className="space-y-6">
+              <p className="text-[#FDEDD6]/90 mb-4">
+                {t('similarIntro')}
+              </p>
+              <div className="space-y-4">
+                {whiteLabelAlternatives.map((item) => (
+                  <SimilarItemResult
+                    key={item.id}
+                    item={item}
+                    search={q || ''}
+                    types={type || []}
+                    fragranceFree={fragranceFree || false}
+                    sulfateFree={sulfateFree || false}
+                    siliconeFree={siliconeFree || false}
+                    unit={unit}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   )

@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Pretraži po tipu proizvoda",
     "noTypes": "Nema dostupnih tipova proizvoda",
-    "selected": "Izabrano: {types}"
+    "selected": "Izabrano: {types}",
+    "clearAll": "Obriši sve"
   },
   "Products": {
     "title": "Proizvodi",
@@ -43,7 +44,6 @@
     "refreshHint": "Osvežite stranicu kada se konekcija vrati."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Maska za kosu",
     "Hair Gel": "Gel za kosu",
     "Hair Cream": "Krema za kosu",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel za ivice",
     "Hair Treatment": "Tretman za kosu",
     "Styling Spray": "Sprej za stilizovanje",
-    "Hair Conditioner": "Regenerator"
+    "Hair Conditioner": "Regenerator",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Proizvod nije dostupan",
@@ -191,7 +192,7 @@
     "useTitle": "3. Kako koristimo informacije",
     "useText": "Anonimizovani podaci se koriste samo za poboljšanje sajta – na primer da vidimo koji proizvodi su popularni i kako korisnici navigiraju. Ne koristimo ih za marketing, profilisanje ili automatsko donošenje odluka.",
     "affiliateLinksTitle": "4. Affiliate linkovi",
-    "affiliateLinksText": "Neki linkovi na Quillabel-u su affiliate linkovi. Ako kliknete i izvršite kupovinu, možemo zaraditi malu proviziju bez dodatnih troškova za vas. Ovo je navedeno u našem {affiliateLink}.",
+    "affiliateLinksText": "Neki linkovi na Quillabel-u su affiliate linkovi. Ako kliknete i izvršite kupovinu, možemo zaraditi malu proviziju bez dodatnih troškova za vas. Ovo je navedeno u našem <affiliateLink>Affiliate obaveštenje</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate obaveštenje",
     "cookiesTitle": "5. Kolačići i praćenje",
     "cookiesText": "Ne koristimo kolačiće, localStorage ili bilo koje perzistentne tehnologije praćenja. Naš sajt funkcioniše bez čuvanja podataka na klijentskoj strani.",

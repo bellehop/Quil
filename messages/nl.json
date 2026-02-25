@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Bladeren op producttype",
     "noTypes": "Geen producttypes beschikbaar",
-    "selected": "Geselecteerd: {types}"
+    "selected": "Geselecteerd: {types}",
+    "clearAll": "Alles wissen"
   },
   "Products": {
     "title": "Producten",
@@ -43,7 +44,6 @@
     "refreshHint": "Vernieuw de pagina wanneer uw verbinding is hersteld."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Haarmasker",
     "Hair Gel": "Haargel",
     "Hair Cream": "Haarcrème",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Edge controlgel",
     "Hair Treatment": "Haarbehandeling",
     "Styling Spray": "Styling spray",
-    "Hair Conditioner": "Haarconditioner"
+    "Hair Conditioner": "Haarconditioner",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Product niet beschikbaar",
@@ -191,7 +192,7 @@
     "useTitle": "3. Hoe we informatie gebruiken",
     "useText": "De geanonimiseerde gegevens worden alleen gebruikt om onze website te verbeteren – bijvoorbeeld om te zien welke producten populair zijn en hoe gebruikers navigeren. We gebruiken het niet voor marketing, profilering of geautomatiseerde besluitvorming.",
     "affiliateLinksTitle": "4. Affiliate‑links",
-    "affiliateLinksText": "Sommige links op Quillabel zijn affiliate‑links. Als je erop klikt en een aankoop doet, kunnen we een kleine commissie verdienen zonder extra kosten voor jou. Dit wordt vermeld in onze {affiliateLink}.",
+    "affiliateLinksText": "Sommige links op Quillabel zijn affiliate‑links. Als je erop klikt en een aankoop doet, kunnen we een kleine commissie verdienen zonder extra kosten voor jou. Dit wordt vermeld in onze <affiliateLink>Affiliate-verklaring</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate-verklaring",
     "cookiesTitle": "5. Cookies en tracking",
     "cookiesText": "We gebruiken geen cookies, localStorage of andere persistente trackingtechnologieën. Onze site werkt zonder client‑side opslag.",

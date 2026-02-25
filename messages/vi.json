@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Duyệt theo loại sản phẩm",
     "noTypes": "Không có loại sản phẩm",
-    "selected": "Đã chọn: {types}"
+    "selected": "Đã chọn: {types}",
+    "clearAll": "Xóa tất cả"
   },
   "Products": {
     "title": "Sản phẩm",
@@ -43,7 +44,6 @@
     "refreshHint": "Làm mới trang khi kết nối được khôi phục."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Mặt nạ tóc",
     "Hair Gel": "Gel vuốt tóc",
     "Hair Cream": "Kem dưỡng tóc",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel cố định viền tóc",
     "Hair Treatment": "Dưỡng tóc",
     "Styling Spray": "Xịt tạo kiểu",
-    "Hair Conditioner": "Dầu xả"
+    "Hair Conditioner": "Dầu xả",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Sản phẩm không có sẵn",
@@ -191,7 +192,7 @@
     "useTitle": "3. Cách chúng tôi sử dụng thông tin",
     "useText": "Dữ liệu ẩn danh chỉ được dùng để cải thiện trang – ví dụ để xem sản phẩm nào phổ biến và người dùng điều hướng trang như thế nào. Chúng tôi không dùng để tiếp thị, phân loại hồ sơ hoặc ra quyết định tự động.",
     "affiliateLinksTitle": "4. Liên kết liên kết",
-    "affiliateLinksText": "Một số liên kết trên Quillabel là liên kết tiếp thị liên kết. Nếu bạn nhấp vào và mua hàng, chúng tôi có thể nhận được khoản hoa hồng nhỏ, không phát sinh chi phí thêm cho bạn. Điều này được tiết lộ trong {affiliateLink} của chúng tôi.",
+    "affiliateLinksText": "Một số liên kết trên Quillabel là liên kết tiếp thị liên kết. Nếu bạn nhấp vào và mua hàng, chúng tôi có thể nhận được khoản hoa hồng nhỏ, không phát sinh chi phí thêm cho bạn. Điều này được tiết lộ trong <affiliateLink>Tiết lộ liên kết</affiliateLink> của chúng tôi.",
     "affiliateDisclosureLinkText": "Tiết lộ liên kết",
     "cookiesTitle": "5. Cookie và theo dõi",
     "cookiesText": "Chúng tôi không sử dụng cookie, localStorage hoặc bất kỳ công nghệ theo dõi lâu dài nào. Trang hoạt động mà không cần lưu trữ phía khách.",

@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Ürün Türüne Göre Göz At",
     "noTypes": "Kullanılabilir ürün türü yok",
-    "selected": "Seçilen: {types}"
+    "selected": "Seçilen: {types}",
+    "clearAll": "Tümünü temizle"
   },
   "Products": {
     "title": "Ürünler",
@@ -43,7 +44,6 @@
     "refreshHint": "Bağlantı yeniden sağlandığında sayfayı yenileyin."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Saç Maskesi",
     "Hair Gel": "Saç Jölesi",
     "Hair Cream": "Saç Kremi",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Saç Çizgisi Kontrol Jeli",
     "Hair Treatment": "Saç Bakım Tedavisi",
     "Styling Spray": "Şekillendirici Sprey",
-    "Hair Conditioner": "Saç Kremi"
+    "Hair Conditioner": "Saç Kremi",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Ürün Mevcut Değil",
@@ -191,7 +192,7 @@
     "useTitle": "3. Bilgileri Nasıl Kullanıyoruz",
     "useText": "Anonimleştirilmiş veriler yalnızca web sitemizi iyileştirmek için kullanılır – örneğin hangi ürünlerin popüler olduğunu ve kullanıcıların sitede nasıl gezindiğini görmek için. Bunları pazarlama, profilleme veya otomatik karar verme için kullanmıyoruz.",
     "affiliateLinksTitle": "4. Satış Ortaklığı Bağlantıları",
-    "affiliateLinksText": "Quillabel'deki bazı bağlantılar satış ortaklığı bağlantılarıdır. Tıklayıp satın alırsanız, size ek bir maliyet olmaksızın küçük bir komisyon kazanabiliriz. Bu, {affiliateLink} bölümümüzde belirtilmiştir.",
+    "affiliateLinksText": "Quillabel'deki bazı bağlantılar satış ortaklığı bağlantılarıdır. Tıklayıp satın alırsanız, size ek bir maliyet olmaksızın küçük bir komisyon kazanabiliriz. Bu, <affiliateLink>Satış Ortaklığı Bildirimi</affiliateLink> bölümümüzde belirtilmiştir.",
     "affiliateDisclosureLinkText": "Satış Ortaklığı Bildirimi",
     "cookiesTitle": "5. Çerezler ve İzleme",
     "cookiesText": "Çerezler, localStorage veya kalıcı izleme teknolojileri kullanmıyoruz. Web sitemiz istemci tarafı depolama olmadan çalışır.",

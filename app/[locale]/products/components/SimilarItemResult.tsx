@@ -1,6 +1,8 @@
 ﻿'use client'
 import { Link } from '@/i18n/navigation'
+import Image from 'next/image'  // <-- added
 import { useTranslations } from 'next-intl'
+import ProductTypeBadges from '@/app/components/ProductTypeBadges'
 
 interface SimilarItemResultProps {
   item: {
@@ -29,7 +31,6 @@ export default function SimilarItemResult({
   unit
 }: SimilarItemResultProps) {
   const t = useTranslations('SimilarItemResult')
-  const tProductTypes = useTranslations('ProductTypes')
 
   const params = new URLSearchParams()
   
@@ -45,46 +46,44 @@ export default function SimilarItemResult({
   const href = `/products/${item.id}${queryString ? `?${queryString}` : ''}`
 
   return (
-    <div className="flex gap-4 p-4 bg-[#463737] rounded-lg hover:bg-[#5a4848] transition-colors border border-[#5a4848]">
-      <div className="!w-[100px] !h-[100px] md:!w-[150px] md:!h-[150px] lg:!w-[200px] lg:!h-[200px] shrink-0 bg-[#463737] rounded-lg flex items-center justify-center overflow-hidden border border-[#5a4848]">
-        {item.image_url ? (
-          <img
-            src={item.image_url}
-            alt={item.title}
-            className="!w-full !h-full object-contain p-2"
-          />
-        ) : (
-          <span className="text-xs text-[#FDEDD6]/50">{t('noImage')}</span>
-        )}
-      </div>
+    <Link
+      href={href}
+      className="block h-full group"
+    >
+      <div className="flex gap-4 p-4 bg-[#463737] rounded-lg hover:bg-[#5a4848] transition-colors border border-[#5a4848] h-full">
+        {/* Image Section - now using next/image */}
+        <div className="relative w-[100px] h-[100px] md:w-[150px] md:h-[150px] lg:w-[200px] lg:h-[200px] shrink-0 bg-[#463737] rounded-lg overflow-hidden border border-[#5a4848]">
+          {item.image_url ? (
+            <Image
+              src={item.image_url}
+              alt={item.title}
+              fill
+              className="object-contain p-2"
+              sizes="(max-width: 768px) 100px, (max-width: 1024px) 150px, 200px"
+            />
+          ) : (
+            <span className="text-xs text-[#FDEDD6]/50">{t('noImage')}</span>
+          )}
+        </div>
 
-      <div className="flex-1">
-        <h4 className="font-medium text-[#FDEDD6]">{item.title}</h4>
-        
-        {item.brand_name && (
-          <div className="mt-1">
-            <span className="text-sm text-[#FDEDD6]/70">{t('brandLabel')} </span>
-            <span className="text-sm font-medium text-[#FDEDD6]">{item.brand_name}</span>
-          </div>
-        )}
-        
-        {item.product_types && item.product_types.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-2">
-            {item.product_types.map((typeItem, idx) => (
-              <span key={idx} className="text-xs bg-[#5a4848] text-[#FDEDD6] px-2 py-1 rounded border border-[#7a6868]">
-                {tProductTypes(typeItem, { default: typeItem })}
-              </span>
-            ))}
-          </div>
-        )}
-        
-        <Link
-          href={href}
-          className="inline-block mt-3 text-[#e26139] hover:text-[#d4532e] text-sm font-medium"
-        >
-          {t('viewDetails')} →
-        </Link>
+        {/* Content Section */}
+        <div className="flex-1 flex flex-col">
+          <h4 className="font-medium text-[#FDEDD6]">{item.title}</h4>
+          
+          {item.brand_name && (
+            <div className="mt-1">
+              <span className="text-sm text-[#FDEDD6]/70">{t('brandLabel')} </span>
+              <span className="text-sm font-medium text-[#FDEDD6]">{item.brand_name}</span>
+            </div>
+          )}
+          
+          {item.product_types && item.product_types.length > 0 && (
+            <ProductTypeBadges types={item.product_types} className="mt-2" />
+          )}
+          
+          {/* No "View Details" – the whole card is the link */}
+        </div>
       </div>
-    </div>
+    </Link>
   )
 }

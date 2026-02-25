@@ -8,12 +8,6 @@ import { getTranslations } from 'next-intl/server'
 
 const ITEMS_PER_PAGE = 12
 
-// Helper function to split search into keywords
-const splitSearchKeywords = (searchTerm: string): string[] => {
-  if (!searchTerm) return []
-  return searchTerm.trim().split(/\s+/).filter(k => k.length > 0)
-}
-
 // Cache for 5 minutes (300 seconds)
 export const revalidate = 300
 
@@ -50,7 +44,7 @@ export default async function ProductsPage({
   const startTime = Date.now()
 
   try {
-    // 🔁 Call the new RPC for paginated products and total count
+    // Single RPC call for products, total count, and filter counts
     const { data, error } = await supabase
       .rpc('get_product_listings', {
         p_locale: locale,
@@ -69,22 +63,10 @@ export default async function ProductsPage({
     const count = data?.total_count || 0
     const totalPages = Math.ceil(count / ITEMS_PER_PAGE)
 
-    // Query for filter counts (still using the view, can be optimized later)
-    let countQueryForFilters = supabase.from("product_listings_view").select("*")
-    if (search) {
-      const keywords = splitSearchKeywords(search)
-      keywords.forEach(keyword => {
-        countQueryForFilters = countQueryForFilters.ilike('title', `%${keyword}%`)
-      })
-    }
-    if (types.length > 0) {
-      countQueryForFilters = countQueryForFilters.overlaps("product_types", types)
-    }
-    const { data: allMatchingProducts } = await countQueryForFilters
-
-    const fragranceFreeCount = allMatchingProducts?.filter(p => p.fragrance_free).length || 0
-    const sulfateFreeCount = allMatchingProducts?.filter(p => p.sulfate_free).length || 0
-    const siliconeFreeCount = allMatchingProducts?.filter(p => p.silicone_free).length || 0
+    // Counts are now returned directly from the RPC
+    const fragranceFreeCount = data?.fragrance_free_count || 0
+    const sulfateFreeCount = data?.sulfate_free_count || 0
+    const siliconeFreeCount = data?.silicone_free_count || 0
 
     console.log('Products Listing (Production):', {
       loadTime: `Query took ${Date.now() - startTime}ms`,
@@ -135,10 +117,11 @@ export default async function ProductsPage({
             unit={unit}
           />
 
+
           {products.length > 0 ? (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mt-8">
-                {products.map((product: any) => (
+                {products.map((product: any, index: number) => (   // <-- add index
                   <ProductResult
                     key={product.id}
                     product={product}
@@ -149,9 +132,11 @@ export default async function ProductsPage({
                     siliconeFree={siliconeFree}
                     unit={unit}
                     page={page}
+                    priority={index < 4}   // <-- first 4 images load immediately
                   />
                 ))}
               </div>
+
 
               {totalPages > 1 && (
                 <div className="mt-12">

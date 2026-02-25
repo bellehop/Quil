@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Sirvi toote tüübi järgi",
     "noTypes": "Tootetüüpe pole saadaval",
-    "selected": "Valitud: {types}"
+    "selected": "Valitud: {types}",
+    "clearAll": "Tühjenda kõik"
   },
   "Products": {
     "title": "Tooted",
@@ -43,7 +44,6 @@
     "refreshHint": "Värskendage lehte, kui ühendus taastub."
   },
   "ProductTypes": {
-    "Serum": "Seerum",
     "Hair Mask": "Juuksemask",
     "Hair Gel": "Juuksegeel",
     "Hair Cream": "Juuksekreem",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Juuksepiiri kujundusgeel",
     "Hair Treatment": "Juuksehooldus",
     "Styling Spray": "Stiilisprei",
-    "Hair Conditioner": "Palsam"
+    "Hair Conditioner": "Palsam",
+    "Hair Serum": "Seerum"
   },
   "ProductDetail": {
     "unavailable": "Toode pole saadaval",
@@ -191,7 +192,7 @@
     "useTitle": "3. Kuidas me andmeid kasutame",
     "useText": "Anonümiseeritud andmeid kasutatakse ainult saidi parendamiseks – näiteks et näha, millised tooted on populaarsed ja kuidas kasutajad navigeerivad. Me ei kasuta neid turunduseks, profiliseerimiseks ega automatiseeritud otsusteks.",
     "affiliateLinksTitle": "4. Affiliate lingid",
-    "affiliateLinksText": "Mõned lingid Quillabelis on affiliate‑lingid. Kui klõpsate ja teete ostu, võime saada väikese komisjonitasu ilma täiendavate kuludeta teile. See on avalikustatud meie {affiliateLink}.",
+    "affiliateLinksText": "Mõned lingid Quillabelis on affiliate‑lingid. Kui klõpsate ja teete ostu, võime saada väikese komisjonitasu ilma täiendavate kuludeta teile. See on avalikustatud meie <affiliateLink>Affiliate avaldus</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate avaldus",
     "cookiesTitle": "5. Küpsised ja jälgimine",
     "cookiesText": "Me ei kasuta küpsiseid, localStorage'i ega muid püsivaid jälgimistehnoloogiaid. Meie sait töötab ilma kliendipoolse salvestuseta.",

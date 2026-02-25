@@ -116,6 +116,7 @@ export default function SearchAndFilter({
               key={type}
               type="button"
               onClick={() => toggleType(type)}
+              aria-pressed={selectedTypes.includes(type)}  // accessibility improvement
               className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 selectedTypes.includes(type)
                   ? 'bg-[#3b82f6] text-white border-[#3b82f6] shadow-md'

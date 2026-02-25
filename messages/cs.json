@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Procházet podle typu produktu",
     "noTypes": "Žádné dostupné typy produktů",
-    "selected": "Vybráno: {types}"
+    "selected": "Vybráno: {types}",
+    "clearAll": "Vymazat vše"
   },
   "Products": {
     "title": "Produkty",
@@ -43,7 +44,6 @@
     "refreshHint": "Aktualizujte stránku, až se připojení obnoví."
   },
   "ProductTypes": {
-    "Serum": "Sérum",
     "Hair Mask": "Maska na vlasy",
     "Hair Gel": "Gél na vlasy",
     "Hair Cream": "Krém na vlasy",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gél na okraje vlasů",
     "Hair Treatment": "Ošetření vlasů",
     "Styling Spray": "Stylingový sprej",
-    "Hair Conditioner": "Kondicionér"
+    "Hair Conditioner": "Kondicionér",
+    "Hair Serum": "Sérum"
   },
   "ProductDetail": {
     "unavailable": "Produkt není dostupný",
@@ -191,7 +192,7 @@
     "useTitle": "3. Jak používáme informace",
     "useText": "Anonymizovaná data se používají pouze ke zlepšení našeho webu – například k zjištění, které produkty jsou populární a jak uživatelé navigují. Nepoužíváme je pro marketing, profilování nebo automatizované rozhodování.",
     "affiliateLinksTitle": "4. Affiliate odkazy",
-    "affiliateLinksText": "Některé odkazy na Quillabel jsou affiliate odkazy. Pokud na ně kliknete a provedete nákup, můžeme získat malou provizi bez dodatečných nákladů pro vás. Toto je zveřejněno v našem {affiliateLink}.",
+    "affiliateLinksText": "Některé odkazy na Quillabel jsou affiliate odkazy. Pokud na ně kliknete a provedete nákup, můžeme získat malou provizi bez dodatečných nákladů pro vás. Toto je zveřejněno v našem <affiliateLink>Affiliate oznámení</affiliateLink>.",
     "affiliateDisclosureLinkText": "Affiliate oznámení",
     "cookiesTitle": "5. Cookies a sledování",
     "cookiesText": "Nepoužíváme cookies, localStorage nebo žádné trvalé sledovací technologie. Naše stránka funguje bez klientské úložné vrstvy.",

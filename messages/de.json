@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Nach Produkttyp durchsuchen",
     "noTypes": "Keine Produkttypen verfügbar",
-    "selected": "Ausgewählt: {types}"
+    "selected": "Ausgewählt: {types}",
+    "clearAll": "Alles löschen"
   },
   "Products": {
     "title": "Produkte",
@@ -43,7 +44,6 @@
     "refreshHint": "Aktualisieren Sie die Seite, wenn Ihre Verbindung wiederhergestellt ist."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Haarmaske",
     "Hair Gel": "Haargel",
     "Hair Cream": "Haarcreme",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel für die Haarlinie",
     "Hair Treatment": "Haarbehandlung",
     "Styling Spray": "Haarspray",
-    "Hair Conditioner": "Conditioner"
+    "Hair Conditioner": "Conditioner",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Produkt nicht verfügbar",
@@ -191,7 +192,7 @@
     "useTitle": "3. Wie wir Informationen verwenden",
     "useText": "Die anonymisierten Daten werden nur verwendet, um unsere Website zu verbessern – zum Beispiel um zu sehen, welche Produkte beliebt sind und wie Nutzer navigieren. Wir verwenden sie nicht für Marketing, Profiling oder automatisierte Entscheidungen.",
     "affiliateLinksTitle": "4. Affiliate‑Links",
-    "affiliateLinksText": "Einige Links auf Quillabel sind Affiliate‑Links. Wenn Sie auf einen klicken und einen Kauf tätigen, können wir eine kleine Provision erhalten, ohne zusätzliche Kosten für Sie. Dies wird in unserer {affiliateLink} offengelegt.",
+    "affiliateLinksText": "Einige Links auf Quillabel sind Affiliate‑Links. Wenn Sie auf einen klicken und einen Kauf tätigen, können wir eine kleine Provision erhalten, ohne zusätzliche Kosten für Sie. Dies wird in unserer <affiliateLink>Affiliate‑Offenlegung</affiliateLink> offengelegt.",
     "affiliateDisclosureLinkText": "Affiliate‑Offenlegung",
     "cookiesTitle": "5. Cookies und Tracking",
     "cookiesText": "Wir verwenden keine Cookies, kein localStorage und keine persistente Tracking‑Technologien. Unsere Website funktioniert ohne clientseitige Speicherung.",

@@ -1,31 +1,54 @@
+import BackButton from '@/app/components/BackButton'
+import { getTranslations } from 'next-intl/server'
+import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/metadata'
 import { Link } from '@/i18n/navigation'
-import { getTranslations } from 'next-intl/server';
-import type { Metadata } from 'next';
-import { generatePageMetadata } from '@/lib/metadata';
 
-type Props = { params: Promise<{ locale: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  return generatePageMetadata({ locale, path: '/privacy-policy' });
+type Props = {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{
+    q?: string
+    type?: string | string[]
+    fragranceFree?: string
+    sulfateFree?: string
+    siliconeFree?: string
+    unit?: string
+    page?: string
+  }>
 }
 
-export default async function PrivacyPolicyPage({ params }: Props) {
-  const { locale } = await params; // can be ignored, but keeps type consistency
-  const t = await getTranslations('PrivacyPolicy');
-  const now = new Date();
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  return generatePageMetadata({ locale, path: '/privacy-policy' })
+}
+
+export default async function PrivacyPolicyPage({ params, searchParams }: Props) {
+  const { locale } = await params
+  const sp = await searchParams
+  const t = await getTranslations('PrivacyPolicy')
+  const now = new Date()
+
+  const q = sp.q
+  const type = sp.type ? (Array.isArray(sp.type) ? sp.type : [sp.type]) : []
+  const fragranceFree = sp.fragranceFree === 'true'
+  const sulfateFree = sp.sulfateFree === 'true'
+  const siliconeFree = sp.siliconeFree === 'true'
+  const unit = sp.unit
+  const page = sp.page
 
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <Link
-          href="/"
-          className="inline-block mb-8 text-[#e26139] hover:text-[#d4532e] transition-colors"
-        >
-          {t('backToHome')}
-        </Link>
-
-        <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
+        <BackButton
+          q={q}
+          type={type}
+          fragranceFree={fragranceFree}
+          sulfateFree={sulfateFree}
+          siliconeFree={siliconeFree}
+          unit={unit}
+          page={page}
+        />
+        <h1 className="text-3xl font-bold mb-2 mt-4">{t('title')}</h1>
         <p className="text-sm text-[#FDEDD6]/60 mb-8">
           {t('lastUpdated', { date: now.toLocaleDateString() })}
         </p>
@@ -91,5 +114,5 @@ export default async function PrivacyPolicyPage({ params }: Props) {
         </div>
       </div>
     </div>
-  );
+  )
 }

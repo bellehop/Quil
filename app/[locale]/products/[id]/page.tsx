@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { redirect } from "next/navigation"
 
 import { getTranslations } from 'next-intl/server'
-import BackButton from "./components/BackButton"
+import BackButton from "@/app/components/BackButton"
 import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
 import ProductUpdateBanner from "@/app/components/ProductUpdateBanner"
@@ -13,23 +13,10 @@ import ProductSchema from "@/app/components/ProductSchema"
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/metadata'
 
-// Define the shape of the data returned by the RPC
-type WhiteLabelAlternative = {
-  product_id: string
-  title: string
-  brand_name: string
-  display_image_url?: string
-  spec_id?: string // This stays because it comes from the white label RPC
-  size?: string
-  size_clean?: number
-  size_unit?: string
-}
-
 // Helper to determine primary spec (e.g., smallest size)
 function getPrimarySpecId(specs: any[]): string | null {
   if (!specs.length) return null
-  // Sort by size_clean ascending
-  return specs.sort((a, b) => (a.size_clean || 0) - (b.size_clean || 0))[0].id // FIX: use .id, not .spec_id
+  return specs.sort((a, b) => (a.size_clean || 0) - (b.size_clean || 0))[0].id
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
@@ -89,7 +76,7 @@ export default async function ProductDetail({
 
   const tDetail = await getTranslations('ProductDetail')
 
-  // ---------- STEP 1: Fetch product data using new RPC ----------
+  // ---------- STEP 1: Fetch product data ----------
   const { data: product, error } = await supabase
     .rpc('get_product_detail', {
       p_product_id: id,
@@ -103,49 +90,56 @@ export default async function ProductDetail({
 
   const allSpecs = product.specs || []
 
-  // ---------- STEP 2: Determine active spec (with fallback redirect) ----------
-const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
-let activeSpec
+  // ---------- STEP 2: Determine active spec ----------
+  const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
+  let activeSpec
 
-if (requestedSpec) {
-  activeSpec = requestedSpec
-} else {
-  const primarySpecId = getPrimarySpecId(allSpecs)
-  if (!primarySpecId) {
-    console.error(`No specs found for product ${id}`)
-    notFound()
+  if (requestedSpec) {
+    activeSpec = requestedSpec
+  } else {
+    const primarySpecId = getPrimarySpecId(allSpecs)
+    if (!primarySpecId) {
+      console.error(`No specs found for product ${id}`)
+      notFound()
+    }
+
+    const params = new URLSearchParams()
+    params.set('specId', primarySpecId)
+    if (q) params.set('q', q)
+    if (typeArray) typeArray.forEach(t => params.append('type', t))
+    if (fragranceFreeBool) params.set('fragranceFree', 'true')
+    if (sulfateFreeBool) params.set('sulfateFree', 'true')
+    if (siliconeFreeBool) params.set('siliconeFree', 'true')
+    if (unitSystem === 'imperial') params.set('unit', 'imperial')
+    if (page) params.set('page', page)
+
+    redirect(`/${locale}/products/${id}?${params.toString()}`)
   }
 
-  const params = new URLSearchParams()
-  params.set('specId', primarySpecId)
-  if (q) params.set('q', q)
-  if (typeArray) typeArray.forEach(t => params.append('type', t))
-  if (fragranceFreeBool) params.set('fragranceFree', 'true')
-  if (sulfateFreeBool) params.set('sulfateFree', 'true')
-  if (siliconeFreeBool) params.set('siliconeFree', 'true')
-  if (unitSystem === 'imperial') params.set('unit', 'imperial')
-  if (page) params.set('page', page)
+  // ---------- STEP 3: Fetch alternatives (debugged) ----------
+  let whiteLabelAlternatives: any[] = []
 
-  redirect(`/${locale}/products/${id}?${params.toString()}`)
-} // ← THIS WAS MISSING
+  const { data: rpcData, error: rpcError } = await supabase
+    .rpc('get_white_label_alternatives', {
+      current_product_id: id,
+      p_locale: locale
+    })
+    .throwOnError()
 
-// ---------- STEP 3: Fetch alternatives (parallel, non‑critical) ----------
-let whiteLabelAlternatives: any[] = []
-try {
-  const rpcResult = await supabase.rpc('get_white_label_alternatives', {
-  current_product_id: id,
-  p_locale: locale   // <-- add this line
-});
+  if (rpcError) {
+    console.error("!!! RPC Error in get_white_label_alternatives:", rpcError)
+  } else if (rpcData) {
+    console.log(`!!! RPC Success: Found ${rpcData.length} alternatives for product ${id}`)
 
-  if (rpcResult.data && !rpcResult.error) {
     const uniqueIds = new Set()
-    whiteLabelAlternatives = rpcResult.data
+    whiteLabelAlternatives = rpcData
       .map((item: any) => ({
         id: item.product_id,
         title: item.title,
         brand_name: item.brand_name,
         image_url: item.display_image_url,
         primary_spec_id: item.spec_id,
+        product_types: item.product_types || [],
       }))
       .filter((item: any) => item.id !== id)
       .filter((item: any) => {
@@ -154,19 +148,13 @@ try {
         return true
       })
   }
-} catch (err) {
-  console.error("Failed to fetch alternatives (non-critical):", err)
-}
 
   // ---------- STEP 4: Render ----------
-  // FIX: spec image field is 'image_url' (from specs table), not 'display_image_url'
   const displayImage = activeSpec.image_url || product.image_url
 
   return (
     <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
       <ProductUpdateBanner productId={id} productTitle={product.title} />
-
-      {/* Pass merged product + activeSpec to schema so it has all fields */}
       <ProductSchema product={{ ...product, ...activeSpec }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
@@ -203,7 +191,7 @@ try {
             <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
               <SizeSelector
                 productId={id}
-                currentSpecId={activeSpec.id} // FIX: use .id
+                currentSpecId={activeSpec.id}
                 availableSizes={allSpecs}
                 q={q}
                 type={typeArray}

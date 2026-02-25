@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "按产品类型浏览",
     "noTypes": "暂无产品类型",
-    "selected": "已选择：{types}"
+    "selected": "已选择：{types}",
+    "clearAll": "清除全部"
   },
   "Products": {
     "title": "产品",
@@ -43,7 +44,6 @@
     "refreshHint": "连接恢复后刷新页面。"
   },
   "ProductTypes": {
-    "Serum": "精华液",
     "Hair Mask": "发膜",
     "Hair Gel": "发胶",
     "Hair Cream": "发乳",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "边缘定型凝胶",
     "Hair Treatment": "护发精华",
     "Styling Spray": "造型喷雾",
-    "Hair Conditioner": "护发素"
+    "Hair Conditioner": "护发素",
+    "Hair Serum": "精华液"
   },
   "ProductDetail": {
     "unavailable": "产品不可用",

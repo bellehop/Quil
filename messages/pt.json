@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Navegar por tipo de produto",
     "noTypes": "Nenhum tipo de produto disponível",
-    "selected": "Selecionado: {types}"
+    "selected": "Selecionado: {types}",
+    "clearAll": "Limpar tudo"
   },
   "Products": {
     "title": "Produtos",
@@ -43,7 +44,6 @@
     "refreshHint": "Atualize a página quando sua conexão for restabelecida."
   },
   "ProductTypes": {
-    "Serum": "Sérum",
     "Hair Mask": "Máscara capilar",
     "Hair Gel": "Gel para cabelo",
     "Hair Cream": "Creme capilar",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel para alinhar",
     "Hair Treatment": "Tratamento capilar",
     "Styling Spray": "Spray modelador",
-    "Hair Conditioner": "Condicionador"
+    "Hair Conditioner": "Condicionador",
+    "Hair Serum": "Sérum"
   },
   "ProductDetail": {
     "unavailable": "Produto indisponível",
@@ -191,7 +192,7 @@
     "useTitle": "3. Como usamos as informações",
     "useText": "Os dados anonimizados são usados apenas para melhorar nosso site – por exemplo, para ver quais produtos são populares e como os usuários navegam. Não os usamos para marketing, criação de perfis ou decisões automatizadas.",
     "affiliateLinksTitle": "4. Links de afiliados",
-    "affiliateLinksText": "Alguns links no Quillabel são links de afiliados. Se você clicar em um e fizer uma compra, podemos ganhar uma pequena comissão sem custo adicional para você. Isso é divulgado em nosso {affiliateLink}.",
+    "affiliateLinksText": "Alguns links no Quillabel são links de afiliados. Se você clicar em um e fizer uma compra, podemos ganhar uma pequena comissão sem custo adicional para você. Isso é divulgado em nosso <affiliateLink>Divulgação de afiliados</affiliateLink>.",
     "affiliateDisclosureLinkText": "Divulgação de afiliados",
     "cookiesTitle": "5. Cookies e rastreamento",
     "cookiesText": "Não usamos cookies, localStorage ou qualquer tecnologia de rastreamento persistente. Nosso site funciona sem armazenamento no lado do cliente.",

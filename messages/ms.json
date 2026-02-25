@@ -28,7 +28,8 @@
   "ProductTypeFilter": {
     "title": "Layari mengikut jenis produk",
     "noTypes": "Tiada jenis produk tersedia",
-    "selected": "Dipilih: {types}"
+    "selected": "Dipilih: {types}",
+    "clearAll": "Padam semua"
   },
   "Products": {
     "title": "Produk",
@@ -43,7 +44,6 @@
     "refreshHint": "Segarkan halaman apabila sambungan anda pulih."
   },
   "ProductTypes": {
-    "Serum": "Serum",
     "Hair Mask": "Topeng rambut",
     "Hair Gel": "Gel rambut",
     "Hair Cream": "Krim rambut",
@@ -59,7 +59,8 @@
     "Edge Control Gel": "Gel kawalan tepi",
     "Hair Treatment": "Rawatan rambut",
     "Styling Spray": "Spray gaya",
-    "Hair Conditioner": "Pelembap rambut"
+    "Hair Conditioner": "Pelembap rambut",
+    "Hair Serum": "Serum"
   },
   "ProductDetail": {
     "unavailable": "Produk tidak tersedia",
@@ -191,7 +192,7 @@
     "useTitle": "3. Bagaimana Kami Menggunakan Maklumat",
     "useText": "Data yang dianonimkan digunakan hanya untuk meningkatkan laman kami – contohnya, untuk melihat produk mana yang popular dan bagaimana pengguna menavigasi. Kami tidak menggunakannya untuk pemasaran, pemprofilan atau pembuatan keputusan automatik.",
     "affiliateLinksTitle": "4. Pautan Afiliasi",
-    "affiliateLinksText": "Sesetengah pautan di Quillabel ialah pautan afiliasi. Jika anda mengklik dan membuat pembelian, kami mungkin memperoleh komisen kecil tanpa kos tambahan untuk anda. Ini didedahkan dalam {affiliateLink} kami.",
+    "affiliateLinksText": "Sesetengah pautan di Quillabel ialah pautan afiliasi. Jika anda mengklik dan membuat pembelian, kami mungkin memperoleh komisen kecil tanpa kos tambahan untuk anda. Ini didedahkan dalam <affiliateLink>Pendedahan Afiliasi</affiliateLink> kami.",
     "affiliateDisclosureLinkText": "Pendedahan Afiliasi",
     "cookiesTitle": "5. Cookies dan Penjejakan",
     "cookiesText": "Kami tidak menggunakan cookie, localStorage atau teknologi penjejakan yang berterusan. Laman kami berfungsi tanpa penyimpanan sisi klien.",
