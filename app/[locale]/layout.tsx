@@ -3,15 +3,12 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { routing } from '@/i18n/routing';
-import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import '../globals.css';
+import HeaderWrapper from '@/app/components/HeaderWrapper';
 import Footer from '@/app/components/Footer';
 
 const inter = Inter({ subsets: ['latin'] });
-
-export const metadata: Metadata = { /* your existing metadata */ };
-export const viewport: Viewport = { /* your existing viewport */ };
 
 export default async function LocaleLayout({
   children,
@@ -26,8 +23,11 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="min-h-screen pb-safe bg-[#271d1d] text-[#FDEDD6]">
-        {children}
+      <div className="min-h-screen pb-safe bg-background text-foreground flex flex-col">
+        <HeaderWrapper />
+        <main className="flex-1">
+          {children}
+        </main>
         <Footer />
       </div>
     </NextIntlClientProvider>

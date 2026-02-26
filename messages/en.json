@@ -26,7 +26,7 @@
     "termsOfService": "Terms of Service"
   },
   "ProductTypeFilter": {
-    "title": "Browse by Product Type",
+    "title": "Search by Product Types",
     "noTypes": "No product types available",
     "selected": "{count} selected: {types}",
     "clearAll": "Clear All"
@@ -36,7 +36,7 @@
     "titleWithFilter": "{filter} Products",
     "titleWithSearch": "Products matching \"{search}\"",
     "titleWithFilterAndSearch": "{filter} Products matching \"{search}\"",
-    "productsFound": "({count} products found)",
+    "productsFound": " ({count} products found)",
     "noProducts": "No products match your filters",
     "noProductsDefault": "No products found",
     "connectionError": "Connection Error",
@@ -126,11 +126,11 @@
     "back": "Back to results"
   },
   "SearchAndFilter": {
-    "filterByTypeLabel": "Filter by Type (Auto-apply when clicked)"
+    "filterByTypeLabel": "Search by Product Types (Auto-apply when clicked)"
   },
   "ProductSpecs": {
     "productDetails": "Product Details",
-    "type": "Type",
+    "type": "Product Type",
     "size": "Size",
     "brand": "Brand",
     "application": "Application",

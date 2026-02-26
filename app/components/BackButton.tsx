@@ -9,7 +9,7 @@ interface BackButtonProps {
   fragranceFree?: boolean
   sulfateFree?: boolean
   siliconeFree?: boolean
-  unit?: string        // accepts 'metric' or 'imperial' as string from URL
+  unit?: string
   page?: string | number
 }
 
@@ -26,13 +26,11 @@ export default function BackButton({
   const t = useTranslations('Common')
 
   const handleBack = () => {
-    // Always try to go back in history first (works for normal navigation)
     if (window.history.length > 1) {
       router.back()
       return
     }
 
-    // No history (e.g., opened in new tab) – fallback
     const hasFilters = q ||
       (type && type.length > 0) ||
       fragranceFree ||
@@ -61,7 +59,7 @@ export default function BackButton({
   return (
     <button
       onClick={handleBack}
-      className="text-[#e26139] hover:text-[#d4532e] transition-colors inline-flex items-center gap-2 font-medium"
+      className="text-primary hover:text-primary-hover hover:underline inline-flex items-center gap-2 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 rounded px-2 py-1"
     >
       ← {t('back')}
     </button>

@@ -1,7 +1,7 @@
 ﻿'use client'
 import { useState, useEffect, useCallback } from 'react'
-import { useSearchParams } from 'next/navigation'               // keep only useSearchParams from next/navigation
-import { usePathname, useRouter } from '@/i18n/navigation'     // both from i18n/navigation
+import { useSearchParams } from 'next/navigation'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import SearchInput from '@/app/components/SearchInput'
 import SpecialFilters from './SpecialFilters'
 import { useTranslations } from 'next-intl'
@@ -27,7 +27,7 @@ export default function SearchAndFilter({
 }: SearchAndFilterProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const pathname = usePathname()  // now returns path without locale (e.g., "/products")
+  const pathname = usePathname()
 
   const tCommon = useTranslations('Common')
   const tFilters = useTranslations('Filters')
@@ -96,7 +96,7 @@ export default function SearchAndFilter({
   return (
     <div className="space-y-6">
       <form onSubmit={handleSubmit}>
-        <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+        <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
           <SearchInput
             searchTerm={query}
             onSearchTermChange={setQuery}
@@ -106,8 +106,8 @@ export default function SearchAndFilter({
         </div>
       </form>
 
-      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
-        <label className="block text-sm font-medium text-[#FDEDD6] mb-2">
+      <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
+        <label className="block text-sm font-medium text-foreground mb-2">
           {tSearch('filterByTypeLabel')}
         </label>
         <div className="flex flex-wrap gap-2">
@@ -116,11 +116,11 @@ export default function SearchAndFilter({
               key={type}
               type="button"
               onClick={() => toggleType(type)}
-              aria-pressed={selectedTypes.includes(type)}  // accessibility improvement
+              aria-pressed={selectedTypes.includes(type)}
               className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 selectedTypes.includes(type)
-                  ? 'bg-[#3b82f6] text-white border-[#3b82f6] shadow-md'
-                  : 'bg-[#463737] text-[#FDEDD6]/90 border border-[#5a4848] hover:bg-[#5a4848] hover:border-[#7a6868]'
+                  ? 'bg-selected text-white border-selected shadow-md'
+                  : 'bg-surface-hover text-foreground/90 border border-border-light hover:bg-surface-active hover:border-surface-active'
               }`}
             >
               {tProductTypes(type, { default: type })}
@@ -129,28 +129,28 @@ export default function SearchAndFilter({
         </div>
       </div>
 
-      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+      <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
         <SpecialFilters counts={specialFilterCounts} />
       </div>
 
       {hasFilterButtons && (
-        <div className="bg-[#463737] rounded-xl p-4 border border-[#5a4848]">
+        <div className="bg-surface-hover rounded-xl p-4 border border-border-light">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-medium text-[#FDEDD6]/90">
+            <h3 className="text-sm font-medium text-foreground/90">
               {tCommon('activeFilters')}
             </h3>
             <button
               type="button"
               onClick={handleClearAll}
-              className="text-sm text-[#3b82f6] hover:text-[#2563eb] font-medium transition-colors"
+              className="text-sm text-selected hover:text-selected-hover font-medium transition-colors"
             >
               {tCommon('clearAll')}
             </button>
           </div>
-          
+
           <div className="flex flex-wrap gap-2 text-sm">
             {selectedTypes.map((type) => (
-              <span key={type} className="bg-[#5a4848] text-[#FDEDD6] px-3 py-1.5 rounded-md border border-[#7a6868]">
+              <span key={type} className="bg-surface-active text-foreground px-3 py-1.5 rounded-md border border-border-light">
                 {tProductTypes(type, { default: type })}
               </span>
             ))}

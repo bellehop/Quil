@@ -2,13 +2,12 @@ import { supabase } from "@/lib/supabase"
 import SearchAndFilter from "./components/SearchAndFilter"
 import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
-import HeaderBar from "@/app/components/HeaderBar"
+import ViewToggle from "./components/ViewToggle" // new import
 import { getProductTypes } from '@/lib/product-types'
 import { getTranslations } from 'next-intl/server'
 
 const ITEMS_PER_PAGE = 12
 
-// Cache for 5 minutes (300 seconds)
 export const revalidate = 300
 
 export default async function ProductsPage({
@@ -24,6 +23,7 @@ export default async function ProductsPage({
     siliconeFree?: string;
     unit?: 'metric' | 'imperial';
     page?: string;
+    view?: 'grid' | 'list';  // added view parameter
   }>
 }) {
   const { locale } = await params
@@ -32,6 +32,7 @@ export default async function ProductsPage({
   const types = sp.type ? (Array.isArray(sp.type) ? sp.type : [sp.type]) : []
   const unit = sp.unit || 'metric'
   const page = parseInt(sp.page || '1')
+  const view = (sp.view === 'list' ? 'list' : 'grid') as 'grid' | 'list' // extract view, default grid
 
   const fragranceFree = sp.fragranceFree === 'true'
   const sulfateFree = sp.sulfateFree === 'true'
@@ -41,10 +42,7 @@ export default async function ProductsPage({
   const t = await getTranslations('Products')
   const tFilters = await getTranslations('Filters')
 
-  const startTime = Date.now()
-
   try {
-    // Single RPC call for products, total count, and filter counts
     const { data, error } = await supabase
       .rpc('get_product_listings', {
         p_locale: locale,
@@ -63,17 +61,9 @@ export default async function ProductsPage({
     const count = data?.total_count || 0
     const totalPages = Math.ceil(count / ITEMS_PER_PAGE)
 
-    // Counts are now returned directly from the RPC
     const fragranceFreeCount = data?.fragrance_free_count || 0
     const sulfateFreeCount = data?.sulfate_free_count || 0
     const siliconeFreeCount = data?.silicone_free_count || 0
-
-    console.log('Products Listing (Production):', {
-      loadTime: `Query took ${Date.now() - startTime}ms`,
-      totalProducts: count,
-      currentPage: page,
-      totalPages
-    })
 
     // Build filter text for the title
     let filterText = ''
@@ -83,10 +73,10 @@ export default async function ProductsPage({
     filterText = filterText.trim()
 
     return (
-      <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
-        <HeaderBar logoSize="sm" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <h1 className="text-3xl font-bold mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Title row with toggle */}
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold">
             {(() => {
               if (search && filterText) {
                 return t('titleWithFilterAndSearch', { filter: filterText, search })
@@ -99,85 +89,86 @@ export default async function ProductsPage({
               }
             })()}
             {count !== undefined && (
-              <span className="text-lg font-normal text-[#FDEDD6]/60 ml-3">
+              <span className="text-lg font-normal text-muted ml-2">
                 {t('productsFound', { count })}
               </span>
             )}
           </h1>
-
-          <SearchAndFilter
-            initialSearch={search}
-            initialTypes={types}
-            availableTypes={uniqueTypes}
-            specialFilterCounts={{
-              fragranceFree: fragranceFreeCount,
-              sulfateFree: sulfateFreeCount,
-              siliconeFree: siliconeFreeCount
-            }}
-            unit={unit}
-          />
-
-
-          {products.length > 0 ? (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mt-8">
-                {products.map((product: any, index: number) => (   // <-- add index
-                  <ProductResult
-                    key={product.id}
-                    product={product}
-                    search={search}
-                    types={types}
-                    fragranceFree={fragranceFree}
-                    sulfateFree={sulfateFree}
-                    siliconeFree={siliconeFree}
-                    unit={unit}
-                    page={page}
-                    priority={index < 4}   // <-- first 4 images load immediately
-                  />
-                ))}
-              </div>
-
-
-              {totalPages > 1 && (
-                <div className="mt-12">
-                  <Pagination
-                    currentPage={page}
-                    totalPages={totalPages}
-                    search={search}
-                    types={types}
-                    fragranceFree={fragranceFree}
-                    sulfateFree={sulfateFree}
-                    siliconeFree={siliconeFree}
-                    unit={unit}
-                  />
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center py-12">
-              <p className="text-lg text-[#FDEDD6]/70">
-                {search || types.length > 0 || fragranceFree || sulfateFree || siliconeFree
-                  ? t('noProducts')
-                  : t('noProductsDefault')}
-              </p>
-            </div>
-          )}
+          <ViewToggle currentView={view} />
         </div>
+
+        <SearchAndFilter
+          initialSearch={search}
+          initialTypes={types}
+          availableTypes={uniqueTypes}
+          specialFilterCounts={{
+            fragranceFree: fragranceFreeCount,
+            sulfateFree: sulfateFreeCount,
+            siliconeFree: siliconeFreeCount
+          }}
+          unit={unit}
+        />
+
+        {products.length > 0 ? (
+          <>
+            {/* Dynamic container based on view */}
+            <div className={
+              view === 'grid'
+                ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mt-8"
+                : "flex flex-col gap-4 mt-8"
+            }>
+              {products.map((product: any, index: number) => (
+                <ProductResult
+                  key={product.id}
+                  product={product}
+                  search={search}
+                  types={types}
+                  fragranceFree={fragranceFree}
+                  sulfateFree={sulfateFree}
+                  siliconeFree={siliconeFree}
+                  unit={unit}
+                  page={page}
+                  priority={index < 4}
+                  view={view}  // pass view to ProductResult
+                />
+              ))}
+            </div>
+
+            {totalPages > 1 && (
+              <div className="mt-12">
+                <Pagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  search={search}
+                  types={types}
+                  fragranceFree={fragranceFree}
+                  sulfateFree={sulfateFree}
+                  siliconeFree={siliconeFree}
+                  unit={unit}
+                />
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-lg text-muted">
+              {search || types.length > 0 || fragranceFree || sulfateFree || siliconeFree
+                ? t('noProducts')
+                : t('noProductsDefault')}
+            </p>
+          </div>
+        )}
       </div>
     )
   } catch (error) {
-    console.error('Product listing failed:', error)
     return (
-      <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
-        <HeaderBar logoSize="sm" />
-        <div className="max-w-7xl mx-auto px-4 py-8 text-center">
-          <h2 className="text-2xl text-red-400 mb-4">{t('connectionError')}</h2>
-          <p className="mb-4">{t('connectionErrorMessage')}</p>
-          <p className="text-sm text-[#FDEDD6]/60 mb-6">
-            Error: {error instanceof Error ? error.message : 'Unknown error'}
-          </p>
-          <p className="text-sm text-[#FDEDD6]/40">{t('refreshHint')}</p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 py-8 text-center">
+        <h2 className="text-2xl text-red-400 mb-4">{t('connectionError')}</h2>
+        <p className="mb-4">{t('connectionErrorMessage')}</p>
+        <p className="text-sm text-muted mb-6">
+          Error: {error instanceof Error ? error.message : 'Unknown error'}
+        </p>
+        <p className="text-sm text-muted/60">{t('refreshHint')}</p>
       </div>
     )
   }

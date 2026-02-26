@@ -1,4 +1,4 @@
-﻿"use client"
+﻿'use client'
 
 import { useTranslations } from 'next-intl'
 
@@ -17,45 +17,22 @@ export default function SpecialFilterBadges({
 }: SpecialFilterBadgesProps) {
   const t = useTranslations('Filters')
 
-  if (!fragrance_free && !sulfate_free && !silicone_free) {
-    return null
-  }
+  if (!fragrance_free && !sulfate_free && !silicone_free) return null
 
   return (
-    <div className={`flex flex-wrap gap-1 mb-3 ${className}`}>
+    <div className={`flex flex-wrap gap-1 ${className}`}>
       {fragrance_free && (
-        <span 
-          className="text-xs px-2 py-1 rounded border"
-          style={{ 
-            backgroundColor: '#A5CE8C',
-            borderColor: '#8ab575',
-            color: '#FFFFFF'
-          }}
-        >
+        <span className="text-xs px-2 py-1 rounded border bg-green-900/30 text-green-300 border-green-800">
           {t('fragranceFree')}
         </span>
       )}
       {sulfate_free && (
-        <span 
-          className="text-xs px-2 py-1 rounded border"
-          style={{ 
-            backgroundColor: '#A492F1',
-            borderColor: '#8a7bd0',
-            color: '#FFFFFF'
-          }}
-        >
+        <span className="text-xs px-2 py-1 rounded border bg-blue-900/30 text-blue-300 border-blue-800">
           {t('sulfateFree')}
         </span>
       )}
       {silicone_free && (
-        <span 
-          className="text-xs px-2 py-1 rounded border"
-          style={{ 
-            backgroundColor: '#FE7271',
-            borderColor: '#d46262',
-            color: '#FFFFFF'
-          }}
-        >
+        <span className="text-xs px-2 py-1 rounded border bg-purple-900/30 text-purple-300 border-purple-800">
           {t('siliconeFree')}
         </span>
       )}

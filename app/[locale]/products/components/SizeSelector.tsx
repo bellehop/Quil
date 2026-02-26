@@ -1,7 +1,7 @@
 ﻿'use client'
 import { useRouter } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { useMemo } from 'react' // <-- import useMemo
+import { useMemo } from 'react'
 import UnitToggle from './UnitToggle'
 import { convertSize } from '@/lib/unit-conversion'
 
@@ -41,7 +41,6 @@ export default function SizeSelector({
   const router = useRouter()
   const t = useTranslations('SizeSelector')
 
-  // Sort sizes by size_clean (smallest to largest)
   const sortedSizes = useMemo(() => {
     if (!availableSizes) return []
     return [...availableSizes].sort((a, b) => a.size_clean - b.size_clean)
@@ -53,12 +52,11 @@ export default function SizeSelector({
 
   const hasMultipleVariants = sortedSizes.length > 1
 
-  // Single variant: only unit toggle
   if (!hasMultipleVariants) {
     return (
-      <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+      <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
         <div className="flex justify-between items-center">
-          <div className="text-lg font-medium text-[#FDEDD6]">
+          <div className="text-lg font-medium text-foreground">
             {t('unitSystem')}
           </div>
           <UnitToggle currentUnit={unit} />
@@ -67,11 +65,10 @@ export default function SizeSelector({
     )
   }
 
-  // Multiple variants: unit + variant selector
   const handleSizeChange = (sizeId: string) => {
     const params = new URLSearchParams()
     params.set('specId', sizeId)
-    
+
     if (q) params.set('q', q)
     if (type && type.length > 0) type.forEach(t => params.append('type', t))
     if (fragranceFree) params.set('fragranceFree', 'true')
@@ -83,18 +80,16 @@ export default function SizeSelector({
   }
 
   return (
-    <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
-      {/* Unit System row */}
-      <div className="flex justify-between items-center mb-8 pb-6 border-b border-[#463737]">
-        <div className="text-lg font-medium text-[#FDEDD6]">
+    <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
+      <div className="flex justify-between items-center mb-8 pb-6 border-b border-border">
+        <div className="text-lg font-medium text-foreground">
           {t('unitSystem')}
         </div>
         <UnitToggle currentUnit={unit} />
       </div>
 
-      {/* Select Variant section */}
       <div>
-        <h3 className="text-xl font-semibold text-[#FDEDD6] mb-6">
+        <h3 className="text-xl font-semibold text-foreground mb-6">
           {t('selectVariant')}
         </h3>
 
@@ -109,14 +104,14 @@ export default function SizeSelector({
                 onClick={() => handleSizeChange(size.id)}
                 className={`min-w-[100px] flex-1 p-4 rounded-lg transition-all duration-200 flex flex-col items-center justify-center ${
                   isActive
-                    ? 'bg-[#e26139] text-white shadow-lg border border-[#e26139]'
-                    : 'bg-[#463737] text-[#FDEDD6] border border-[#5a4848] hover:bg-[#5a4848] hover:border-[#7a6868]'
+                    ? 'bg-primary text-white shadow-lg border border-primary'
+                    : 'bg-surface-hover text-foreground border border-border-light hover:bg-surface-active hover:border-border-light'
                 }`}
               >
                 <div className="font-medium text-base text-center break-words leading-tight">
                   {converted.displayValue} {converted.unit}
                 </div>
-                
+
                 {unit !== 'metric' && (
                   <div className="text-xs opacity-60 mt-1 text-center break-words leading-tight">
                     {converted.original}

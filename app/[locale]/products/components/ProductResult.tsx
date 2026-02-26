@@ -2,6 +2,7 @@ import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
 import SpecialFilterBadges from './SpecialFilterBadges'
 import ProductTypeBadges from '@/app/components/ProductTypeBadges'
+import ViewDetailsButton from '@/app/components/ViewDetailsButton'
 import { useTranslations } from 'next-intl'
 
 interface ProductResultProps {
@@ -22,7 +23,8 @@ interface ProductResultProps {
   siliconeFree: boolean
   unit: 'metric' | 'imperial'
   page: number
-  priority?: boolean   // <-- new prop
+  priority?: boolean
+  view: 'grid' | 'list'
 }
 
 export default function ProductResult({
@@ -34,81 +36,115 @@ export default function ProductResult({
   siliconeFree,
   unit,
   page,
-  priority = false   // <-- default false
+  priority = false,
+  view
 }: ProductResultProps) {
   const t = useTranslations('Product')
 
-  // Build query string to preserve filters (unchanged)
   const queryParts: string[] = []
 
   if (product.primary_spec_id) {
     queryParts.push(`specId=${product.primary_spec_id}`)
   }
-
-  if (search) {
-    queryParts.push(`q=${encodeURIComponent(search)}`)
-  }
-
-  types.forEach(type => {
-    queryParts.push(`type=${encodeURIComponent(type)}`)
-  })
-
+  if (search) queryParts.push(`q=${encodeURIComponent(search)}`)
+  types.forEach(type => queryParts.push(`type=${encodeURIComponent(type)}`))
   if (fragranceFree) queryParts.push('fragranceFree=true')
   if (sulfateFree) queryParts.push('sulfateFree=true')
   if (siliconeFree) queryParts.push('siliconeFree=true')
-
   if (unit === 'imperial') queryParts.push('unit=imperial')
-
-  if (page && page > 1) {
-    queryParts.push(`page=${page}`)
-  }
+  if (page > 1) queryParts.push(`page=${page}`)
 
   const queryString = queryParts.join('&')
   const href = `/products/${product.id}${queryString ? `?${queryString}` : ''}`
 
-  return (
-    <div className="bg-[#463737] rounded-xl p-4 md:p-6 hover:bg-[#5a4848] transition-colors flex flex-row h-full gap-4">
-      <div className="flex-shrink-0 w-[140px] md:w-[176px]">
-        {product.image_url ? (
-          <div className="relative w-full h-[140px] md:h-[176px] rounded-md bg-[#5a4848] overflow-hidden">
+  // Grid view (vertical card)
+  if (view === 'grid') {
+    return (
+      <div className="bg-surface hover:bg-surface-hover rounded-xl p-4 transition-colors flex flex-col h-full">
+        <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-active mb-3">
+          {product.image_url ? (
             <Image
               src={product.image_url}
               alt={product.title}
               fill
               className="object-contain p-2"
-              sizes="(max-width: 768px) 140px, 176px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               loading={priority ? 'eager' : 'lazy'}
               {...(priority ? { fetchPriority: 'high' } : {})}
             />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-muted text-sm">{t('noImage')}</span>
+            </div>
+          )}
+        </div>
+
+        <div className="flex-1 flex flex-col">
+          {/* Larger title for grid view */}
+          <h2 className="text-lg md:text-xl font-semibold text-foreground line-clamp-2 mb-2">
+            {product.title}
+          </h2>
+
+          <SpecialFilterBadges
+            fragrance_free={product.fragrance_free}
+            sulfate_free={product.sulfate_free}
+            silicone_free={product.silicone_free}
+            className="mb-2"
+          />
+
+          <ProductTypeBadges types={product.product_types} className="mb-3" />
+
+          <div className="mt-auto pt-2">
+            <ViewDetailsButton href={href} className="block w-full">
+              {t('viewDetails')}
+            </ViewDetailsButton>
           </div>
-        ) : (
-          <div className="w-full h-[140px] md:h-[176px] rounded-md bg-[#5a4848] flex items-center justify-center">
-            <span className="text-[#FDEDD6]/50 text-sm">{t('noImage')}</span>
-          </div>
-        )}
+        </div>
+      </div>
+    )
+  }
+
+  // List view (horizontal row)
+  return (
+    <div className="bg-surface hover:bg-surface-hover rounded-xl p-4 transition-colors flex flex-row gap-4 items-start">
+      <div className="flex-shrink-0 w-24 md:w-32">
+        <div className="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-active">
+          {product.image_url ? (
+            <Image
+              src={product.image_url}
+              alt={product.title}
+              fill
+              className="object-contain p-2"
+              sizes="(max-width: 768px) 96px, 128px"
+              loading={priority ? 'eager' : 'lazy'}
+              {...(priority ? { fetchPriority: 'high' } : {})}
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-muted text-xs">{t('noImage')}</span>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="flex flex-col flex-grow min-w-0">
-        <h2 className="text-xl font-semibold mb-3 flex-grow line-clamp-2">
+      <div className="flex-1 flex flex-col min-w-0">
+        <h2 className="text-lg font-semibold text-foreground line-clamp-2 mb-1">
           {product.title}
         </h2>
 
-        <SpecialFilterBadges
-          fragrance_free={product.fragrance_free}
-          sulfate_free={product.sulfate_free}
-          silicone_free={product.silicone_free}
-          className="mb-3"
-        />
+        <div className="flex flex-wrap gap-2 mb-2">
+          <SpecialFilterBadges
+            fragrance_free={product.fragrance_free}
+            sulfate_free={product.sulfate_free}
+            silicone_free={product.silicone_free}
+          />
+          <ProductTypeBadges types={product.product_types} />
+        </div>
 
-        <ProductTypeBadges types={product.product_types} className="mb-4" />
-
-        <div className="mt-auto">
-          <Link
-            href={href}
-            className="inline-block bg-[#FB8547] hover:bg-[#E67640] text-white font-medium py-2 px-4 rounded transition-colors text-center w-full"
-          >
+        <div className="mt-2">
+          <ViewDetailsButton href={href} className="inline-block w-auto px-4">
             {t('viewDetails')}
-          </Link>
+          </ViewDetailsButton>
         </div>
       </div>
     </div>

@@ -60,22 +60,21 @@ export default function ProductTabs({
   const isValidTab = tabs.find(t => t.id === activeTab)
   const finalActiveTab = isValidTab ? activeTab : tabs[0].id
 
-  // Filter ingredients by the active variant (spec_id)
-  const visibleIngredients = ingredients.filter(ing => 
+  const visibleIngredients = ingredients.filter(ing =>
     !ing.spec_id || ing.spec_id === activeSpec.id
   );
 
   return (
-    <div className="bg-[#3a2c2c] rounded-xl overflow-hidden border border-[#463737] shadow-sm">
-      <div className="flex border-b border-[#463737]">
+    <div className="bg-surface rounded-xl overflow-hidden border border-border shadow-sm">
+      <div className="flex border-b border-border">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
             className={`flex-1 py-4 text-center font-medium transition-colors ${
               finalActiveTab === tab.id
-                ? 'text-[#FDEDD6] bg-[#B0B7C3]'
-                : 'text-[#FDEDD6] bg-[#463737] hover:bg-[#5a4848]'
+                ? 'text-foreground bg-[#B0B7C3]' // keep light gray for active tab background (non‑theme)
+                : 'text-foreground bg-surface-hover hover:bg-surface-active'
             }`}
           >
             {tab.label}
@@ -84,18 +83,17 @@ export default function ProductTabs({
       </div>
 
       <div className="p-6">
-        {/* Description Tab */}
         <div className={finalActiveTab === 'description' ? '' : 'hidden'}>
           <div className="space-y-8">
             {product.description && (
               <div>
-                <p className="text-[#FDEDD6]/90 leading-relaxed">
+                <p className="text-foreground/90 leading-relaxed">
                   {product.description}
                 </p>
               </div>
             )}
-            
-            <ProductSpecsTable 
+
+            <ProductSpecsTable
               product={{
                 ...activeSpec,
                 brand_name: product.brand_name,
@@ -106,36 +104,34 @@ export default function ProductTabs({
               }}
               unit={unit}
             />
-            
+
             <PlatformSearchButtons productTitle={product.title} />
           </div>
         </div>
 
-        {/* Ingredients Tab */}
         <div className={finalActiveTab === 'ingredients' ? '' : 'hidden'}>
           <div>
             {visibleIngredients.length > 0 ? (
               <ul className="space-y-2">
                 {visibleIngredients.map((ingredient, index) => (
                   <li key={`${ingredient.name}-${index}`} className="flex items-start gap-3 py-2">
-                    <div className="w-2 h-2 mt-2 bg-[#e26139] rounded-full flex-shrink-0" />
-                    <span className="text-[#FDEDD6]/90">{ingredient.name}</span>
+                    <div className="w-2 h-2 mt-2 bg-primary rounded-full flex-shrink-0" />
+                    <span className="text-foreground/90">{ingredient.name}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-[#FDEDD6]/70 italic">{t('noIngredients')}</p>
+              <p className="text-foreground/70 italic">{t('noIngredients')}</p>
             )}
-            
+
             <PlatformSearchButtons productTitle={product.title} />
           </div>
         </div>
 
-        {/* Similar Items Tab - always rendered but hidden when inactive */}
         <div className={finalActiveTab === 'similar' ? '' : 'hidden'}>
           {whiteLabelAlternatives.length > 0 && (
             <div className="space-y-6">
-              <p className="text-[#FDEDD6]/90 mb-4">
+              <p className="text-foreground/90 mb-4">
                 {t('similarIntro')}
               </p>
               <div className="space-y-4">

@@ -10,10 +10,10 @@ import SizeSelector from "../components/SizeSelector"
 import ProductTabs from "../components/ProductTabs"
 import ProductUpdateBanner from "@/app/components/ProductUpdateBanner"
 import ProductSchema from "@/app/components/ProductSchema"
+import SpecialFilterBadges from "../components/SpecialFilterBadges"
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/metadata'
 
-// Helper to determine primary spec (e.g., smallest size)
 function getPrimarySpecId(specs: any[]): string | null {
   if (!specs.length) return null
   return specs.sort((a, b) => (a.size_clean || 0) - (b.size_clean || 0))[0].id
@@ -21,17 +21,12 @@ function getPrimarySpecId(specs: any[]): string | null {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params
-
   const { data: product, error } = await supabase
     .from('products')
     .select('available_locales')
     .eq('id', id)
     .maybeSingle()
-
-  if (error || !product) {
-    return {}
-  }
-
+  if (error || !product) return {}
   return generatePageMetadata({
     locale,
     path: `/products/${id}`,
@@ -76,7 +71,6 @@ export default async function ProductDetail({
 
   const tDetail = await getTranslations('ProductDetail')
 
-  // ---------- STEP 1: Fetch product data ----------
   const { data: product, error } = await supabase
     .rpc('get_product_detail', {
       p_product_id: id,
@@ -90,7 +84,6 @@ export default async function ProductDetail({
 
   const allSpecs = product.specs || []
 
-  // ---------- STEP 2: Determine active spec ----------
   const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
   let activeSpec
 
@@ -116,9 +109,7 @@ export default async function ProductDetail({
     redirect(`/${locale}/products/${id}?${params.toString()}`)
   }
 
-  // ---------- STEP 3: Fetch alternatives (debugged) ----------
   let whiteLabelAlternatives: any[] = []
-
   const { data: rpcData, error: rpcError } = await supabase
     .rpc('get_white_label_alternatives', {
       current_product_id: id,
@@ -129,8 +120,6 @@ export default async function ProductDetail({
   if (rpcError) {
     console.error("!!! RPC Error in get_white_label_alternatives:", rpcError)
   } else if (rpcData) {
-    console.log(`!!! RPC Success: Found ${rpcData.length} alternatives for product ${id}`)
-
     const uniqueIds = new Set()
     whiteLabelAlternatives = rpcData
       .map((item: any) => ({
@@ -149,11 +138,10 @@ export default async function ProductDetail({
       })
   }
 
-  // ---------- STEP 4: Render ----------
   const displayImage = activeSpec.image_url || product.image_url
 
   return (
-    <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
+    <div className="min-h-screen bg-background text-foreground">
       <ProductUpdateBanner productId={id} productTitle={product.title} />
       <ProductSchema product={{ ...product, ...activeSpec }} />
 
@@ -171,24 +159,44 @@ export default async function ProductDetail({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-          <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
-            {displayImage ? (
-              <img
-                src={displayImage}
-                alt={product.title}
-                className="w-full h-auto rounded-lg max-h-[500px] object-contain"
-              />
-            ) : (
-              <div className="h-[400px] flex items-center justify-center rounded-lg bg-[#463737] border border-[#5a4848]">
-                <span className="text-[#FDEDD6]/50 text-lg">{tDetail('noImage')}</span>
+          {/* Left column: image + badges (inside image card) + description */}
+          <div className="space-y-4">
+            {/* Image Card with badges at bottom */}
+            <div className="bg-surface rounded-xl overflow-hidden border border-border">
+              {displayImage ? (
+                <img
+                  src={displayImage}
+                  alt={product.title}
+                  className="w-full h-auto object-contain max-h-[500px]"
+                />
+              ) : (
+                <div className="h-[400px] bg-surface-active flex items-center justify-center">
+                  <span className="text-muted text-lg">{tDetail('noImage')}</span>
+                </div>
+              )}
+              {/* Badges placed inside the card, at the bottom with a top border */}
+              <div className="p-4 border-t border-border">
+                <SpecialFilterBadges
+                  fragrance_free={product.fragrance_free}
+                  sulfate_free={product.sulfate_free}
+                  silicone_free={product.silicone_free}
+                />
+              </div>
+            </div>
+
+            {/* Description moved here (always visible) */}
+            {product.description && (
+              <div className="bg-surface rounded-xl p-6 border border-border">
+                <p className="text-foreground/90 leading-relaxed">{product.description}</p>
               </div>
             )}
           </div>
 
+          {/* Right column: title, size selector, tabs (with description hidden) */}
           <div className="space-y-6">
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
 
-            <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+            <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
               <SizeSelector
                 productId={id}
                 currentSpecId={activeSpec.id}
@@ -202,9 +210,12 @@ export default async function ProductDetail({
               />
             </div>
 
-            <div className="bg-[#3a2c2c] rounded-xl p-6 border border-[#463737] shadow-sm">
+            <div className="bg-surface rounded-xl p-6 border border-border shadow-sm">
               <ProductTabs
-                product={product}
+                product={{
+                  ...product,
+                  description: null // Hide description in tabs since it's shown above
+                }}
                 activeSpec={activeSpec}
                 ingredients={product.ingredients_list || []}
                 whiteLabelAlternatives={whiteLabelAlternatives}

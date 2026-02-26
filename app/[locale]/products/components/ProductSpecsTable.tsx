@@ -1,7 +1,7 @@
 ﻿'use client'
 import { useState } from 'react'
 import { useTranslations, useMessages } from 'next-intl'
-import SpecialFilterBadges from './SpecialFilterBadges'
+// REMOVED: import SpecialFilterBadges from './SpecialFilterBadges'
 
 interface ProductSpecsTableProps {
   product: {
@@ -29,17 +29,11 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
 
   const getCategoryName = () => {
     if (!product.category_path) return tCommon('na')
-
-    // Extract the full category name (e.g., "Hair Mask")
     const type = product.category_path.split('>').pop()?.trim() || tCommon('na')
-
-    // Check if a translation exists for the full name
     const productTypeMessages = (messages as any).ProductTypes || {}
     if (productTypeMessages[type]) {
-      return tProductTypes(type)  // return translated version
+      return tProductTypes(type)
     }
-
-    // No translation: fallback to the full name itself
     return type
   }
 
@@ -92,8 +86,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     }
   }
 
-  const hasSpecialFilters = product.fragrance_free || product.sulfate_free || product.silicone_free
-
   const attributes = [
     { key: t('type'), value: getCategoryName() },
     {
@@ -115,30 +107,20 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
 
   return (
     <div className="space-y-8">
-      {hasSpecialFilters && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          <SpecialFilterBadges
-            fragrance_free={product.fragrance_free ?? false}
-            sulfate_free={product.sulfate_free ?? false}
-            silicone_free={product.silicone_free ?? false}
-          />
-        </div>
-      )}
-
       <div>
-        <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">{t('productDetails')}</h3>
-        <div className="bg-[#5a4848] rounded-xl overflow-hidden">
-          <div className="divide-y divide-[#6a5858]">
+        <h3 className="text-xl font-semibold text-foreground mb-4">{t('productDetails')}</h3>
+        <div className="bg-surface-active rounded-xl overflow-hidden">
+          <div className="divide-y divide-border-light">
             {attributes.map((attr) => (
-              <div key={attr.key} className="flex p-5 hover:bg-[#6a5858]/30 transition-colors">
-                <div className="w-2/5 font-semibold text-[#FDEDD6]">{attr.key}</div>
-                <div className="w-3/5 text-[#FDEDD6]/90">
+              <div key={attr.key} className="flex p-5 hover:bg-surface-active/70 transition-colors">
+                <div className="w-2/5 font-semibold text-foreground">{attr.key}</div>
+                <div className="w-3/5 text-foreground/90">
                   {attr.isLink && attr.href ? (
                     <a
                       href={attr.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#e26139] hover:text-[#d4532e] hover:underline font-medium"
+                      className="text-primary hover:text-primary-hover hover:underline font-medium"
                     >
                       {attr.value}
                     </a>
@@ -146,7 +128,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
                     <div>
                       <span className="font-medium">{attr.value}</span>
                       {attr.note && (
-                        <span className="text-xs text-[#FDEDD6]/50 ml-2">{attr.note}</span>
+                        <span className="text-xs text-muted ml-2">{attr.note}</span>
                       )}
                     </div>
                   )}
@@ -161,7 +143,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
        Array.isArray(product.affiliate_links) &&
        product.affiliate_links.length > 0 && (
         <div className="mt-10">
-          <h3 className="text-xl font-semibold text-[#FDEDD6] mb-4">{t('whereToBuy')}</h3>
+          <h3 className="text-xl font-semibold text-foreground mb-4">{t('whereToBuy')}</h3>
           <div className="space-y-3">
             {product.affiliate_links
               .slice(0, showAllAffiliateLinks ? product.affiliate_links.length : 5)
@@ -173,30 +155,30 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-4 bg-[#5a4848] hover:bg-[#6a5858] rounded-xl transition-colors group"
+                    className="flex items-center justify-between p-4 bg-surface-active hover:bg-surface-active/70 rounded-xl transition-colors group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#e26139]/20 flex items-center justify-center">
-                        <span className="text-[#e26139] font-bold text-lg">{idx + 1}</span>
+                      <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                        <span className="text-primary font-bold text-lg">{idx + 1}</span>
                       </div>
                       <div>
-                        <div className="font-medium text-[#FDEDD6]">{domain}</div>
-                        <div className="text-sm text-[#FDEDD6]/60">{t('clickToVisit')}</div>
+                        <div className="font-medium text-foreground">{domain}</div>
+                        <div className="text-sm text-muted">{t('clickToVisit')}</div>
                       </div>
                     </div>
-                    <div className="text-[#e26139] group-hover:text-[#d4532e] font-semibold">
+                    <div className="text-primary group-hover:text-primary-hover font-semibold">
                       {t('shopNow')} →
                     </div>
                   </a>
                 )
               })}
           </div>
-          
+
           {product.affiliate_links.length > 5 && (
             <div className="mt-6 text-center">
               <button
                 onClick={() => setShowAllAffiliateLinks(!showAllAffiliateLinks)}
-                className="text-[#e26139] hover:text-[#d4532e] font-medium text-sm hover:underline"
+                className="text-primary hover:text-primary-hover font-medium text-sm hover:underline"
               >
                 {showAllAffiliateLinks
                   ? t('showLess')
@@ -204,7 +186,7 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
               </button>
             </div>
           )}
-          <div className="mt-4 text-sm text-[#FDEDD6]/60">
+          <div className="mt-4 text-sm text-muted">
             <p>{t('affiliateNote1')}</p>
             <p className="mt-1">{t('affiliateNote2')}</p>
           </div>

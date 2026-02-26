@@ -1,25 +1,26 @@
 @import "tailwindcss";
-
 @theme {
   /* Backgrounds */
-  --color-background: #271d1d;      /* main page background (chocolate) */
-  --color-surface: #3a2c2c;         /* cards, containers */
-  --color-surface-hover: #463737;   /* hover states for surface elements */
-
+  --color-background: #271d1d;
+  --color-surface: #3a2c2c;          /* cards, containers */
+  --color-surface-hover: #463737;    /* hover state for surface */
+  --color-surface-active: #5a4848;   /* darker hover/active */
+  --color-header: #240006;           /* header background - very dark red */
   /* Text */
-  --color-foreground: #FDEDD6;      /* default text color (off‑white) */
-  --color-muted: #b0b0b0;           /* secondary / less important text */
-
-  /* Accent / Brand */
-  --color-primary: #e26139;         /* buttons, links (orange) */
-  --color-primary-hover: #d4532e;   /* hover state for primary */
-
+  --color-foreground: #FDEDD6;
+  --color-muted: #b0b0b0;
+  /* Accent / Brand (orange) */
+  --color-primary: #e26139;
+  --color-primary-hover: #d4532e;
+  /* Selected state (using Orange to match brand) */
+  /* We use primary for selected states to avoid the "Blue Button" clash */
+  --color-selected: var(--color-primary);
+  --color-selected-hover: var(--color-primary-hover);
   /* Borders */
-  --color-border: #463737;          /* borders and dividers */
-
+  --color-border: #463737;
+  --color-border-light: #5a4848;      /* for lighter borders */
   --font-sans: 'Inter', system-ui, sans-serif;
 }
-
 @layer base {
   html {
     color-scheme: dark;
@@ -28,7 +29,6 @@
     @apply bg-background text-foreground antialiased;
   }
 }
-
 .pb-safe {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
