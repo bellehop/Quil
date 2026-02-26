@@ -11,6 +11,9 @@ import ProductTabs from "../components/ProductTabs"
 import ProductUpdateBanner from "@/app/components/ProductUpdateBanner"
 import ProductSchema from "@/app/components/ProductSchema"
 import SpecialFilterBadges from "../components/SpecialFilterBadges"
+// New imports for left column sections
+import AffiliateLinks from "../components/AffiliateLinks"
+import PlatformSearchButtons from "../components/PlatformSearchButtons"
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/metadata'
 
@@ -159,40 +162,50 @@ export default async function ProductDetail({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-          {/* Left column: image + badges (inside image card) + description */}
-          <div className="space-y-4">
-            {/* Image Card with badges at bottom */}
-            <div className="bg-surface rounded-xl overflow-hidden border border-border">
-              {displayImage ? (
-                <img
-                  src={displayImage}
-                  alt={product.title}
-                  className="w-full h-auto object-contain max-h-[500px]"
-                />
-              ) : (
-                <div className="h-[400px] bg-surface-active flex items-center justify-center">
-                  <span className="text-muted text-lg">{tDetail('noImage')}</span>
-                </div>
-              )}
-              {/* Badges placed inside the card, at the bottom with a top border */}
-              <div className="p-4 border-t border-border">
-                <SpecialFilterBadges
-                  fragrance_free={product.fragrance_free}
-                  sulfate_free={product.sulfate_free}
-                  silicone_free={product.silicone_free}
-                />
-              </div>
-            </div>
-
-            {/* Description moved here (always visible) */}
-            {product.description && (
-              <div className="bg-surface rounded-xl p-6 border border-border">
-                <p className="text-foreground/90 leading-relaxed">{product.description}</p>
+        {/* Left column: image, badges, description, combined buy section */}
+        <div className="space-y-4">
+          {/* Image Card with badges inside */}
+          <div className="bg-surface rounded-xl overflow-hidden border border-border">
+            {displayImage ? (
+              <img
+                src={displayImage}
+                alt={product.title}
+                className="w-full h-auto object-contain max-h-[500px]"
+              />
+            ) : (
+              <div className="h-[400px] bg-surface-active flex items-center justify-center">
+                <span className="text-muted text-lg">{tDetail('noImage')}</span>
               </div>
             )}
+            {/* Badges at bottom of image card */}
+            <div className="p-4 border-t border-border">
+              <SpecialFilterBadges
+                fragrance_free={product.fragrance_free}
+                sulfate_free={product.sulfate_free}
+                silicone_free={product.silicone_free}
+              />
+            </div>
           </div>
 
-          {/* Right column: title, size selector, tabs (with description hidden) */}
+          {/* Description (always visible) */}
+          {product.description && (
+            <div className="bg-surface rounded-xl p-6 border border-border">
+              <p className="text-foreground/90 leading-relaxed">{product.description}</p>
+            </div>
+          )}
+
+          {/* Combined Where to Buy & Platform Search card */}
+          <div className="bg-surface rounded-xl p-6 border border-border">
+            {activeSpec.affiliate_links && activeSpec.affiliate_links.length > 0 && (
+              <div className={activeSpec.affiliate_links.length > 0 ? "mb-6" : ""}>
+                <AffiliateLinks links={activeSpec.affiliate_links} />
+              </div>
+            )}
+            <PlatformSearchButtons productTitle={product.title} />
+          </div>
+        </div>
+
+          {/* Right column: title, size selector, tabs (description hidden) */}
           <div className="space-y-6">
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
 

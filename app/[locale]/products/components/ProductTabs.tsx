@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import ProductSpecsTable from './ProductSpecsTable'
-import PlatformSearchButtons from './PlatformSearchButtons'
 import SimilarItemResult from './SimilarItemResult'
 
 interface Ingredient {
@@ -73,7 +72,7 @@ export default function ProductTabs({
             onClick={() => setActiveTab(tab.id as any)}
             className={`flex-1 py-4 text-center font-medium transition-colors ${
               finalActiveTab === tab.id
-                ? 'text-foreground bg-[#B0B7C3]' // keep light gray for active tab background (non‑theme)
+                ? 'text-foreground bg-[#B0B7C3]'
                 : 'text-foreground bg-surface-hover hover:bg-surface-active'
             }`}
           >
@@ -83,32 +82,22 @@ export default function ProductTabs({
       </div>
 
       <div className="p-6">
+        {/* Description Tab - only ProductSpecsTable now */}
         <div className={finalActiveTab === 'description' ? '' : 'hidden'}>
-          <div className="space-y-8">
-            {product.description && (
-              <div>
-                <p className="text-foreground/90 leading-relaxed">
-                  {product.description}
-                </p>
-              </div>
-            )}
-
-            <ProductSpecsTable
-              product={{
-                ...activeSpec,
-                brand_name: product.brand_name,
-                brand_website: product.brand_website,
-                fragrance_free: product.fragrance_free,
-                sulfate_free: product.sulfate_free,
-                silicone_free: product.silicone_free,
-              }}
-              unit={unit}
-            />
-
-            <PlatformSearchButtons productTitle={product.title} />
-          </div>
+          <ProductSpecsTable
+            product={{
+              ...activeSpec,
+              brand_name: product.brand_name,
+              brand_website: product.brand_website,
+              fragrance_free: product.fragrance_free,
+              sulfate_free: product.sulfate_free,
+              silicone_free: product.silicone_free,
+            }}
+            unit={unit}
+          />
         </div>
 
+        {/* Ingredients Tab - ingredients only */}
         <div className={finalActiveTab === 'ingredients' ? '' : 'hidden'}>
           <div>
             {visibleIngredients.length > 0 ? (
@@ -123,11 +112,10 @@ export default function ProductTabs({
             ) : (
               <p className="text-foreground/70 italic">{t('noIngredients')}</p>
             )}
-
-            <PlatformSearchButtons productTitle={product.title} />
           </div>
         </div>
 
+        {/* Similar Items Tab - unchanged */}
         <div className={finalActiveTab === 'similar' ? '' : 'hidden'}>
           {whiteLabelAlternatives.length > 0 && (
             <div className="space-y-6">
