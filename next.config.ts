@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'my-test-11.slatic.net', pathname: '/**' },
       { protocol: 'https', hostname: 'down-sg.img.susercontent.com', pathname: '/**' },
       { protocol: 'https', hostname: 'img.myshopline.com', pathname: '/**' },
+
+      // Add ouhoe.co
+      { protocol: 'https', hostname: 'ouhoe.co', pathname: '/**' },
     ],
   },
   experimental: {
