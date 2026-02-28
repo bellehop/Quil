@@ -1,9 +1,7 @@
 ﻿'use client'
-
 import { Link } from '@/i18n/navigation'
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useTranslations } from 'next-intl'
-
 interface PaginationProps {
   currentPage: number
   totalPages: number
@@ -13,8 +11,8 @@ interface PaginationProps {
   sulfateFree?: boolean
   siliconeFree?: boolean
   unit?: 'metric' | 'imperial'
+  view?: 'grid' | 'list' // Added view prop
 }
-
 export default function Pagination({
   currentPage,
   totalPages,
@@ -23,24 +21,22 @@ export default function Pagination({
   fragranceFree = false,
   sulfateFree = false,
   siliconeFree = false,
-  unit = 'metric'
+  unit = 'metric',
+  view = 'grid' // Default to grid
 }: PaginationProps) {
   const t = useTranslations('Pagination')
-
   const buildUrl = (page: number) => {
     const params = new URLSearchParams()
-
     if (search) params.set('q', search)
     if (types.length > 0) types.forEach(type => params.append('type', type))
     if (fragranceFree) params.set('fragranceFree', 'true')
     if (sulfateFree) params.set('sulfateFree', 'true')
     if (siliconeFree) params.set('siliconeFree', 'true')
     if (unit === 'imperial') params.set('unit', 'imperial')
+    if (view) params.set('view', view) // Include view in URL
     params.set('page', page.toString())
-
     return `/products?${params.toString()}`
   }
-
   const getPageNumbers = () => {
     const pages = []
     const maxVisible = 5
@@ -57,12 +53,10 @@ export default function Pagination({
     }
     return pages
   }
-
   const pageNumbers = getPageNumbers()
   const buttonClasses = "flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
   const disabledClasses = "bg-surface-hover text-foreground/30 cursor-not-allowed"
   const enabledClasses = "bg-surface-hover hover:bg-surface-active text-foreground"
-
   return (
     <div className="flex items-center justify-center space-x-2">
       {/* Previous */}
@@ -75,7 +69,6 @@ export default function Pagination({
           <ChevronLeft className="w-5 h-5" />
         </Link>
       )}
-
       {/* Page numbers */}
       {pageNumbers.map((page, index) => (
         page === '...' ? (
@@ -96,7 +89,6 @@ export default function Pagination({
           </Link>
         )
       ))}
-
       {/* Next */}
       {currentPage === totalPages ? (
         <span className={`${buttonClasses} ${disabledClasses}`}>
@@ -107,7 +99,6 @@ export default function Pagination({
           <ChevronRight className="w-5 h-5" />
         </Link>
       )}
-
       {/* Page info */}
       <div className="ml-4 text-sm text-muted">
         {t('pageInfo', { current: currentPage, total: totalPages })}

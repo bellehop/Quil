@@ -86,6 +86,7 @@
     "noImage": "No Image",
     "error": "Something went wrong",
     "productSearchPlaceholder": "Search by product name or brand...",
+    "searchHint": "Type a brand or product name to start searching...",
     "activeFilters": "Active Filters",
     "clearAll": "Clear all",
     "browseProducts": "Browse Products",

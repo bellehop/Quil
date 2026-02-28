@@ -1,8 +1,7 @@
 ﻿'use client'
-
 import { useRouter } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
-
+import { ChevronLeft } from 'lucide-react'
 interface BackButtonProps {
   q?: string
   type?: string[]
@@ -12,7 +11,6 @@ interface BackButtonProps {
   unit?: string
   page?: string | number
 }
-
 export default function BackButton({
   q,
   type,
@@ -24,13 +22,13 @@ export default function BackButton({
 }: BackButtonProps) {
   const router = useRouter()
   const t = useTranslations('Common')
-
   const handleBack = () => {
+    // If there is history, go back
     if (window.history.length > 1) {
       router.back()
       return
     }
-
+    // Otherwise, reconstruct the listings page URL
     const hasFilters = q ||
       (type && type.length > 0) ||
       fragranceFree ||
@@ -38,7 +36,6 @@ export default function BackButton({
       siliconeFree ||
       unit ||
       (page && page !== 1 && page !== '1')
-
     if (hasFilters) {
       const params = new URLSearchParams()
       if (q) params.set('q', q)
@@ -48,20 +45,19 @@ export default function BackButton({
       if (siliconeFree) params.set('siliconeFree', 'true')
       if (unit === 'imperial') params.set('unit', 'imperial')
       if (page && page !== 1 && page !== '1') params.set('page', page.toString())
-
       const queryString = params.toString()
       router.push(queryString ? `/products?${queryString}` : '/products')
     } else {
       router.push('/')
     }
   }
-
   return (
     <button
       onClick={handleBack}
-      className="text-primary hover:text-primary-hover hover:underline inline-flex items-center gap-2 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 rounded px-2 py-1"
+      className="flex items-center gap-1 text-muted hover:text-foreground transition-colors group mb-4 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded px-2 py-1"
     >
-      ← {t('back')}
+      <ChevronLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+      <span>{t('back')}</span>
     </button>
   )
 }

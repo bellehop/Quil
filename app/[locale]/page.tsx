@@ -1,7 +1,7 @@
 ﻿import Logo from '@/app/components/Logo'
 import HomeForm from '@/app/components/HomeForm'
 import ButtonGroup from '@/app/components/ButtonGroup'
-import ThemeSwitcher from '@/app/components/ThemeSwitcher' // new import
+import ThemeSwitcher from '@/app/components/ThemeSwitcher'
 import { getProductTypes } from '@/lib/product-types'
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -17,9 +17,9 @@ export default async function Home() {
   const t = await getTranslations('Home');
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col relative">
-      {/* Theme switcher positioned top-right, same as header location */}
-      <div className="absolute top-4 right-4 z-50">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      {/* Top bar with theme switcher aligned right */}
+      <div className="w-full flex justify-end p-4">
         <ThemeSwitcher />
       </div>
 
@@ -30,18 +30,10 @@ export default async function Home() {
           </div>
 
           <div className="text-center max-w-3xl mx-auto mt-8 space-y-2">
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              {t('tagline1')}
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              {t('tagline2')}
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              {t('tagline3')}
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              {t('tagline4')}
-            </p>
+            <p className="text-lg text-foreground/80 leading-relaxed">{t('tagline1')}</p>
+            <p className="text-lg text-foreground/80 leading-relaxed">{t('tagline2')}</p>
+            <p className="text-lg text-foreground/80 leading-relaxed">{t('tagline3')}</p>
+            <p className="text-lg text-foreground/80 leading-relaxed">{t('tagline4')}</p>
           </div>
 
           <div className="mt-10 flex justify-center">

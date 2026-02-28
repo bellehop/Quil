@@ -1,6 +1,5 @@
 ﻿'use client'
 import { useTranslations, useMessages } from 'next-intl'
-
 interface ProductSpecsTableProps {
   product: {
     category_path?: string
@@ -16,13 +15,11 @@ interface ProductSpecsTableProps {
   }
   unit?: 'metric' | 'imperial'
 }
-
 export default function ProductSpecsTable({ product, unit = 'metric' }: ProductSpecsTableProps) {
   const t = useTranslations('ProductSpecs')
   const tCommon = useTranslations('Common')
   const tProductTypes = useTranslations('ProductTypes')
   const messages = useMessages()
-
   const getCategoryName = () => {
     if (!product.category_path) return tCommon('na')
     const type = product.category_path.split('>').pop()?.trim() || tCommon('na')
@@ -32,7 +29,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     }
     return type
   }
-
   const getDisplaySize = () => {
     if (product.size_clean && product.size_unit) {
       const sizeCleanNum = typeof product.size_clean === 'string'
@@ -56,7 +52,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     }
     return tCommon('standard')
   }
-
   const getOriginalSize = () => {
     if (product.size_clean && product.size_unit) {
       const sizeCleanNum = typeof product.size_clean === 'string'
@@ -66,7 +61,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
     }
     return product.size || ''
   }
-
   const attributes = [
     { key: t('type'), value: getCategoryName() },
     {
@@ -85,7 +79,6 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
       value: product.application || t('seePackaging')
     },
   ]
-
   return (
     <div className="space-y-8">
       <div>
@@ -93,9 +86,9 @@ export default function ProductSpecsTable({ product, unit = 'metric' }: ProductS
         <div className="bg-surface-active rounded-xl overflow-hidden">
           <div className="divide-y divide-border-light">
             {attributes.map((attr) => (
-              <div key={attr.key} className="flex p-5 hover:bg-surface-active/70 transition-colors">
-                <div className="w-2/5 font-semibold text-foreground">{attr.key}</div>
-                <div className="w-3/5 text-foreground/90">
+              <div key={attr.key} className="flex flex-col sm:flex-row p-5 hover:bg-surface-active/70 transition-colors">
+                <div className="sm:w-2/5 font-semibold text-foreground mb-1 sm:mb-0">{attr.key}</div>
+                <div className="sm:w-3/5 text-foreground/90">
                   {attr.isLink && attr.href ? (
                     <a
                       href={attr.href}
