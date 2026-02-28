@@ -36,9 +36,9 @@ export default async function TermsOfService({ params, searchParams }: Props) {
   const page = sp.page
 
   return (
-    <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="bg-[#463737] rounded-xl p-6 md:p-8">
+        <div className="bg-surface rounded-xl p-6 md:p-8 border border-border-light">
           <BackButton
             q={q}
             type={type}
@@ -49,49 +49,49 @@ export default async function TermsOfService({ params, searchParams }: Props) {
             page={page}
           />
           <h1 className="text-3xl md:text-4xl font-bold mb-8 mt-4">{t('title')}</h1>
-          
+
           <div className="space-y-6">
             <section>
               <h2 className="text-2xl font-semibold mb-3">{t('acceptanceTitle')}</h2>
-              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('acceptanceText')}</p>
+              <p className="text-foreground/90 leading-relaxed">{t('acceptanceText')}</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold mb-3">{t('serviceDescriptionTitle')}</h2>
-              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('serviceDescriptionText')}</p>
+              <p className="text-foreground/90 leading-relaxed">{t('serviceDescriptionText')}</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold mb-3">{t('affiliateDisclosureTitle')}</h2>
-              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('affiliateDisclosureText')}</p>
+              <p className="text-foreground/90 leading-relaxed">{t('affiliateDisclosureText')}</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold mb-3">{t('prohibitedUsesTitle')}</h2>
-              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('prohibitedUsesIntro')}</p>
-              <ul className="list-disc pl-5 mt-2 space-y-2 text-[#FDEDD6]/90">
+              <p className="text-foreground/90 leading-relaxed">{t('prohibitedUsesIntro')}</p>
+              <ul className="list-disc pl-5 mt-2 space-y-2 text-foreground/90">
                 <li>{t('prohibitedUsesItem1')}</li>
                 <li>{t('prohibitedUsesItem2')}</li>
                 <li>{t('prohibitedUsesItem3')}</li>
                 <li>{t('prohibitedUsesItem4')}</li>
                 <li>{t('prohibitedUsesItem5')}</li>
               </ul>
-              <p className="mt-3 text-[#FDEDD6]/90 leading-relaxed">{t('prohibitedUsesWarning')}</p>
+              <p className="mt-3 text-foreground/90 leading-relaxed">{t('prohibitedUsesWarning')}</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold mb-3">{t('intellectualPropertyTitle')}</h2>
-              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('intellectualPropertyText1')}</p>
-              <p className="mt-2 text-[#FDEDD6]/90 leading-relaxed">{t('intellectualPropertyText2')}</p>
+              <p className="text-foreground/90 leading-relaxed">{t('intellectualPropertyText1')}</p>
+              <p className="mt-2 text-foreground/90 leading-relaxed">{t('intellectualPropertyText2')}</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold mb-3">{t('liabilityTitle')}</h2>
-              <p className="text-[#FDEDD6]/90 leading-relaxed">{t('liabilityText')}</p>
+              <p className="text-foreground/90 leading-relaxed">{t('liabilityText')}</p>
             </section>
 
-            <div className="pt-6 border-t border-[#5a4848]">
-              <p className="text-sm text-[#FDEDD6]/70">
+            <div className="pt-6 border-t border-border-light">
+              <p className="text-sm text-foreground/70">
                 {t('lastUpdated', { date: now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) })}
               </p>
             </div>

@@ -150,22 +150,43 @@ export default function SearchAndFilter({
 
           <div className="flex flex-wrap gap-2 text-sm">
             {selectedTypes.map((type) => (
-              <span key={type} className="bg-surface-active text-foreground px-3 py-1.5 rounded-md border border-border-light">
+              <span key={type} className="bg-surface-active text-foreground px-3 py-1.5 rounded-md border border-border-light text-xs">
                 {tProductTypes(type, { default: type })}
               </span>
             ))}
             {fragranceFree && (
-              <span className="bg-green-900/30 text-green-300 px-3 py-1.5 rounded-md border border-green-800">
+              <span
+                className="px-3 py-1.5 rounded-md border text-xs font-medium"
+                style={{
+                  backgroundColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
+                  borderColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
+                  color: 'var(--color-filter-fragrance-text)'
+                }}
+              >
                 {tFilters('fragranceFree')}
               </span>
             )}
             {sulfateFree && (
-              <span className="bg-blue-900/30 text-blue-300 px-3 py-1.5 rounded-md border border-blue-800">
+              <span
+                className="px-3 py-1.5 rounded-md border text-xs font-medium"
+                style={{
+                  backgroundColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
+                  borderColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
+                  color: 'var(--color-filter-sulfate-text)'
+                }}
+              >
                 {tFilters('sulfateFree')}
               </span>
             )}
             {siliconeFree && (
-              <span className="bg-purple-900/30 text-purple-300 px-3 py-1.5 rounded-md border border-purple-800">
+              <span
+                className="px-3 py-1.5 rounded-md border text-xs font-medium"
+                style={{
+                  backgroundColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
+                  borderColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
+                  color: 'var(--color-filter-silicone-text)'
+                }}
+              >
                 {tFilters('siliconeFree')}
               </span>
             )}

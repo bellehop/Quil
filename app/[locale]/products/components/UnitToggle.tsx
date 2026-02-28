@@ -10,25 +10,25 @@ interface UnitToggleProps {
 export default function UnitToggle({ currentUnit }: UnitToggleProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const pathname = usePathname() // now returns path without locale
+  const pathname = usePathname()
   const t = useTranslations('UnitToggle')
 
   const toggleUnit = () => {
     const params = new URLSearchParams(searchParams.toString())
     const newUnit = currentUnit === 'metric' ? 'imperial' : 'metric'
     params.set('unit', newUnit)
-    router.push(`${pathname}?${params.toString()}`, { scroll: false })
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false }) // ← changed from push to replace
   }
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm text-[#FDEDD6]/70">{t('units')}:</span>
+      <span className="text-sm text-muted">{t('units')}:</span>
       <button
         onClick={toggleUnit}
         className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
           currentUnit === 'metric'
-            ? 'bg-[#e26139] text-white'
-            : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+            ? 'bg-primary text-white'
+            : 'bg-surface-hover text-foreground hover:bg-surface-active'
         }`}
       >
         {t('metric')}
@@ -37,8 +37,8 @@ export default function UnitToggle({ currentUnit }: UnitToggleProps) {
         onClick={toggleUnit}
         className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
           currentUnit === 'imperial'
-            ? 'bg-[#e26139] text-white'
-            : 'bg-[#5a4848] text-[#FDEDD6] hover:bg-[#6a5858]'
+            ? 'bg-primary text-white'
+            : 'bg-surface-hover text-foreground hover:bg-surface-active'
         }`}
       >
         {t('imperial')}

@@ -1,34 +1,122 @@
 @import "tailwindcss";
+
 @theme {
   /* Backgrounds */
   --color-background: #271d1d;
-  --color-surface: #3a2c2c;          /* cards, containers */
-  --color-surface-hover: #463737;    /* hover state for surface */
-  --color-surface-active: #5a4848;   /* darker hover/active */
-  --color-header: #1D120D;           /* header background - very dark red */
-  /* Text */
+  --color-surface: #3a2c2c;
+  --color-surface-hover: #463737;
+  --color-surface-active: #5a4848;
+  --color-header: #1D120D;
   --color-foreground: #FDEDD6;
   --color-muted: #b0b0b0;
-  /* Accent / Brand (orange) */
   --color-primary: #e26139;
   --color-primary-hover: #d4532e;
-  /* Selected state (using Orange to match brand) */
-  /* We use primary for selected states to avoid the "Blue Button" clash */
   --color-selected: var(--color-primary);
   --color-selected-hover: var(--color-primary-hover);
-  /* Borders */
   --color-border: #463737;
-  --color-border-light: #5a4848;      /* for lighter borders */
+  --color-border-light: #5a4848;
+
+  /* Special Filter Badges – RGB + text */
+  --color-filter-fragrance-rgb: 16, 185, 129;   /* green-500 */
+  --color-filter-sulfate-rgb: 59, 130, 246;     /* blue-500 */
+  --color-filter-silicone-rgb: 168, 85, 247;    /* purple-500 */
+  --color-filter-opacity: 0.3;                   /* translucent */
+  --color-filter-fragrance-text: #10B981;        /* green-500 */
+  --color-filter-sulfate-text: #3B82F6;          /* blue-500 */
+  --color-filter-silicone-text: #A855F7;         /* purple-500 */
+
+  /* Inactive filter button styles (used in SpecialFilters) */
+  --color-inactive-bg: #5a4848;
+  --color-inactive-border: #5a4848;
+  --color-inactive-text: #FDEDD6;
+
+  /* Active checkbox solid colors */
+  --color-check-fragrance: #10B981;
+  --color-check-sulfate: #3B82F6;
+  --color-check-silicone: #A855F7;
+
   --font-sans: 'Inter', system-ui, sans-serif;
 }
+
+/* Slate Dark Theme */
+.theme-slate-dark {
+  --color-background: #171717;
+  --color-surface: #222222;
+  --color-surface-hover: #2E2E2E;
+  --color-surface-active: #333333;
+  --color-header: #1F1F1F;
+  --color-foreground: #FFFFFF;
+  --color-muted: #A0A0A0;
+  --color-primary: #0093FF;
+  --color-primary-hover: #0077CC;
+  --color-secondary: #FF6F75;
+  --color-secondary-hover: #E05A60;
+  --color-border: #3B3B3B;
+  --color-border-light: #5B5B5B;
+
+  /* Special Filter Badges – vibrant, white text */
+  --color-filter-fragrance-rgb: 16, 185, 129;
+  --color-filter-sulfate-rgb: 59, 130, 246;
+  --color-filter-silicone-rgb: 168, 85, 247;
+  --color-filter-opacity: 0.3;
+  --color-filter-fragrance-text: #FFFFFF;
+  --color-filter-sulfate-text: #FFFFFF;
+  --color-filter-silicone-text: #FFFFFF;
+
+  /* Inactive filter button – neutral gray (FIXES BROWN ISSUE) */
+  --color-inactive-bg: #3a3a3a;
+  --color-inactive-border: #4a4a4a;
+  --color-inactive-text: #CCCCCC;
+
+  /* Active checkbox – vibrant */
+  --color-check-fragrance: #10B981;
+  --color-check-sulfate: #3B82F6;
+  --color-check-silicone: #A855F7;
+}
+
+/* Cream Light Theme */
+.theme-cream {
+  --color-background: #F7F3DA;
+  --color-surface: #F5EEDC;
+  --color-surface-hover: #ECE8DB;
+  --color-surface-active: #E1D7C1;
+  --color-header: #EEDD95;
+  --color-foreground: #2D2A24;
+  --color-muted: #6B6B6B;
+  --color-primary: #D4853A;
+  --color-primary-hover: #B56A2E;
+  --color-border: #E1D7C1;
+  --color-border-light: #F7EFDE;
+
+  /* Special Filter Badges – PASTEL colors, dark text */
+  --color-filter-fragrance-rgb: 165, 214, 167;   /* #A5D6A7 */
+  --color-filter-sulfate-rgb: 179, 157, 219;     /* #B39DDB */
+  --color-filter-silicone-rgb: 255, 171, 145;    /* #FFAB91 */
+  --color-filter-opacity: 0.4;                    /* slightly transparent */
+  --color-filter-fragrance-text: #2E7D32;         /* dark green */
+  --color-filter-sulfate-text: #4527A0;           /* deep purple */
+  --color-filter-silicone-text: #BF360C;          /* deep orange */
+
+  /* Inactive filter button – light gray */
+  --color-inactive-bg: #E0D6C5;
+  --color-inactive-border: #CBBFA8;
+  --color-inactive-text: #5D4E3C;
+
+  /* Active checkbox – slightly deeper pastels for visibility */
+  --color-check-fragrance: #66BB6A;
+  --color-check-sulfate: #9575CD;
+  --color-check-silicone: #FF8A65;
+}
+
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: dark light;
   }
   body {
     @apply bg-background text-foreground antialiased;
   }
 }
+
 .pb-safe {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }

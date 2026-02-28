@@ -1,5 +1,7 @@
 ﻿import { Link } from '@/i18n/navigation';
 import HeaderLogo from './HeaderLogo';
+import ThemeSwitcher from './ThemeSwitcher';
+import ShareButton from './ShareButton';
 
 interface HeaderBarProps {
   logoSize?: 'sm' | 'md' | 'lg';
@@ -14,11 +16,12 @@ export default function HeaderBar({ logoSize = 'lg', showLogo = true }: HeaderBa
   };
   const config = sizeConfig[logoSize];
 
+  // Removed overflow-hidden so dropdown can overlap content
   return (
-    <nav className="w-full bg-header border-b border-border shadow-sm relative overflow-hidden">
+    <nav className="w-full bg-header border-b border-border shadow-sm relative">
       {/* Multi‑color hedgehog pattern */}
       <div 
-        className="absolute inset-0 mix-blend-overlay"
+        className="absolute inset-0 mix-blend-overlay overflow-hidden"
         style={{
           backgroundImage: `url('/header-pattern-multi.svg')`,
           backgroundSize: '200px 200px',
@@ -28,14 +31,20 @@ export default function HeaderBar({ logoSize = 'lg', showLogo = true }: HeaderBa
       />
       
       {/* Content sits above */}
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center relative z-10">
-        {showLogo && (
-          <Link href="/" className="block">
-            <div className={`${config.container} flex items-center justify-center overflow-hidden relative bg-header`}>
-              <HeaderLogo />
-            </div>
-          </Link>
-        )}
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between relative z-10">
+        <div className="flex items-center gap-4">
+          {showLogo && (
+            <Link href="/" className="block">
+              <div className={`${config.container} flex items-center justify-center overflow-hidden relative bg-header`}>
+                <HeaderLogo />
+              </div>
+            </Link>
+          )}
+        </div>
+        <div className="flex items-center gap-4">
+          <ShareButton />
+          <ThemeSwitcher />
+        </div>
       </div>
     </nav>
   );

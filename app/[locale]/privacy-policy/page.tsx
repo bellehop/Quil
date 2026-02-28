@@ -37,7 +37,7 @@ export default async function PrivacyPolicyPage({ params, searchParams }: Props)
   const page = sp.page
 
   return (
-    <div className="min-h-screen bg-[#271d1d] text-[#FDEDD6]">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="max-w-4xl mx-auto px-4 py-12">
         <BackButton
           q={q}
@@ -49,18 +49,18 @@ export default async function PrivacyPolicyPage({ params, searchParams }: Props)
           page={page}
         />
         <h1 className="text-3xl font-bold mb-2 mt-4">{t('title')}</h1>
-        <p className="text-sm text-[#FDEDD6]/60 mb-8">
+        <p className="text-sm text-foreground/60 mb-8">
           {t('lastUpdated', { date: now.toLocaleDateString() })}
         </p>
 
-        <div className="space-y-8 text-[#FDEDD6]/80 leading-relaxed">
+        <div className="space-y-8 text-foreground/80 leading-relaxed">
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('introductionTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('introductionTitle')}</h2>
             <p>{t('introductionText')}</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('collectTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('collectTitle')}</h2>
             <p className="mb-2">{t('collectLead')}</p>
             <ul className="list-disc pl-5 space-y-1">
               <li dangerouslySetInnerHTML={{ __html: t('collectItem1') }} />
@@ -70,16 +70,16 @@ export default async function PrivacyPolicyPage({ params, searchParams }: Props)
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('useTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('useTitle')}</h2>
             <p>{t('useText')}</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('affiliateLinksTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('affiliateLinksTitle')}</h2>
             <p>
               {t.rich('affiliateLinksText', {
                 affiliateLink: (chunks) => (
-                  <Link href="/affiliate-disclosure" className="text-[#e26139] hover:underline">
+                  <Link href="/affiliate-disclosure" className="text-primary hover:underline">
                     {chunks}
                   </Link>
                 )
@@ -88,28 +88,28 @@ export default async function PrivacyPolicyPage({ params, searchParams }: Props)
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('cookiesTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('cookiesTitle')}</h2>
             <p>{t('cookiesText')}</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('sharingTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('sharingTitle')}</h2>
             <p>{t('sharingText')}</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('rightsTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('rightsTitle')}</h2>
             <p>{t('rightsText')}</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('changesTitle')}</h2>
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('changesTitle')}</h2>
             <p>{t('changesText')}</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[#FDEDD6]">{t('contactTitle')}</h2>
-            <p dangerouslySetInnerHTML={{ __html: t('contactText', { email: '<a href="mailto:info@quillabel.app" class="text-[#e26139] hover:underline">info@quillabel.app</a>' }) }} />
+            <h2 className="text-xl font-semibold mb-3 text-foreground">{t('contactTitle')}</h2>
+            <p dangerouslySetInnerHTML={{ __html: t('contactText', { email: '<a href="mailto:info@quillabel.app" class="text-primary hover:underline">info@quillabel.app</a>' }) }} />
           </section>
         </div>
       </div>

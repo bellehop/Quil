@@ -1,129 +1,87 @@
-import { createClient } from '@supabase/supabase-js';
-import dotenv from 'dotenv';
-import process from 'process';
+import { createClient } from '@supabase/supabase-js'
+import * as deepl from 'deepl-node'
+import dotenv from 'dotenv'
 
-dotenv.config({ path: '.env.local' });
+dotenv.config({ path: '.env.local' })
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+)
 
-const DEEPL_API_KEY = process.env.DEEPL_API_KEY;
-const DEEPL_API_URL = 'https://api-free.deepl.com/v2/translate'; // Free endpoint
+const translator = new deepl.Translator(process.env.DEEPL_API_KEY!)
 
-async function translateText(text: string, targetLang: string): Promise<string | null> {
-  if (!text) return null;
-  try {
-    const response = await fetch(DEEPL_API_URL, {
-      method: 'POST',
-      headers: {
-        'Authorization': `DeepL-Auth-Key ${DEEPL_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        text: [text],
-        target_lang: targetLang,
-        source_lang: 'EN',
-      }),
-    });
-    if (!response.ok) {
-      console.error(`DeepL API error: ${response.status}`);
-      return text; // fallback to original
-    }
-    const data = await response.json();
-    return data.translations?.[0]?.text || text;
-  } catch (err) {
-    console.error('Translation fetch failed:', err);
-    return text;
-  }
+const targetLocale = process.argv[2]?.toLowerCase()
+if (!targetLocale) {
+  console.error('Usage: npx ts-node scripts/translate-to-locale.ts <locale> (e.g., ES)')
+  process.exit(1)
 }
 
-async function main() {
-  const targetLang = process.argv[2]; // e.g., "ES", "FR", "DE"
-  if (!targetLang) {
-    console.error('Usage: npx ts-node scripts/translate-to-locale.ts <TARGET_LANG>');
-    process.exit(1);
-  }
+// Cast to satisfy the strict TypeScript enum
+const deeplTargetLang = targetLocale.toUpperCase() as deepl.TargetLanguageCode
 
-  const locale = targetLang.toLowerCase(); // store lowercase in DB
+async function run() {
+  console.log(`Starting translation for: ${targetLocale} (${deeplTargetLang})...`)
 
-  console.log(`Fetching products to translate to ${targetLang} (${locale})...`);
   const { data: products, error } = await supabase
     .from('products')
-    .select('id, title, description');
+    .select('id, title, description')
 
   if (error || !products) {
-    console.error('Error fetching products:', error);
-    return;
+    console.error('Error fetching products:', error)
+    return
   }
 
-  console.log(`Found ${products.length} products.`);
+  console.log(`Found ${products.length} products.`)
 
-  for (const product of products) {
+  for (const [index, product] of products.entries()) {
     try {
-      // Check if translation already exists for this locale
-      const { data: existing } = await supabase
-        .from('product_translations')
-        .select('id')
-        .eq('product_id', product.id)
-        .eq('locale', locale)
-        .maybeSingle();
+      if (!product.title) continue
 
-      if (existing) {
-        console.log(`Skipping ${product.id} – already translated to ${locale}`);
-        continue;
+      console.log(
+        `[${index + 1}/${products.length}] Translating ID: ${product.id} - ${product.title.substring(0, 30)}...`
+      )
+
+      // 1. Cast result as deepl.TextResult to fix "Property 'text' does not exist" error
+      const titleResult = await translator.translateText(product.title, 'en', deeplTargetLang) as deepl.TextResult;
+
+      // 2. Handle description safely
+      let descriptionText: string | null = null;
+      if (product.description) {
+        const descResult = await translator.translateText(product.description, 'en', deeplTargetLang) as deepl.TextResult;
+        descriptionText = descResult.text;
       }
 
-      console.log(`Translating product: ${product.id} - ${product.title}`);
-
-      const translatedTitle = await translateText(product.title, targetLang);
-      // Option: translate description only if you want; set to null if skipping
-      const translatedDesc = product.description
-        ? await translateText(product.description, targetLang)
-        : null;
-
-      // Insert/upsert into product_translations
+      // Upsert translation
       const { error: upsertError } = await supabase
-  .from('product_translations')
-  .upsert(
-    {
-      product_id: product.id,
-      locale: locale,
-      title: translatedTitle,
-      description: translatedDesc,
-    },
-    {
-      onConflict: 'product_id,locale', // ✅ comma‑separated string
-    }
-  );
+        .from('product_translations')
+        .upsert(
+          {
+            product_id: product.id,
+            locale: targetLocale,
+            title: titleResult.text, // Now TypeScript knows .text exists
+            description: descriptionText,
+            updated_at: new Date().toISOString()
+          },
+          { onConflict: 'product_id, locale' }
+        )
 
-      if (upsertError) {
-        console.error(`Failed to save translation for ${product.id}:`, upsertError);
-        continue;
-      }
+      if (upsertError) throw upsertError
 
-      // Update available_locales on the parent product
-      const { error: updateError } = await supabase
-        .rpc('add_locale_to_product', {
-          p_product_id: product.id,
-          p_locale: locale,
-        });
+      const { error: rpcError } = await supabase.rpc('add_locale_to_product', {
+        p_product_id: product.id,
+        p_locale: targetLocale
+      })
 
-      if (updateError) {
-        console.error(`Failed to update available_locales for ${product.id}:`, updateError);
-      } else {
-        console.log(`✅ Saved translation and updated locales for ${product.id}`);
-      }
+      if (rpcError) throw rpcError
 
-      // Rate limiting – be gentle with DeepL free tier
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await new Promise(resolve => setTimeout(resolve, 100))
     } catch (err) {
-      console.error(`Error processing product ${product.id}:`, err);
+      console.error(`❌ Failed on product ${product.id}:`, err)
     }
   }
 
-  console.log(`Translation to ${targetLang} complete!`);
+  console.log(`✅ Finished ${targetLocale}`)
 }
 
-main();
+run()

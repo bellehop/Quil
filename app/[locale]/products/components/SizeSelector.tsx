@@ -76,7 +76,8 @@ export default function SizeSelector({
     if (siliconeFree) params.set('siliconeFree', 'true')
     if (unit === 'imperial') params.set('unit', 'imperial')
 
-    router.push(`/products/${productId}?${params.toString()}`, { scroll: false })
+    // Use replace instead of push to avoid polluting history with each variant change
+    router.replace(`/products/${productId}?${params.toString()}`, { scroll: false })
   }
 
   return (

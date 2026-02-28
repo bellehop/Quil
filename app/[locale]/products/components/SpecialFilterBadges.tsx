@@ -22,17 +22,38 @@ export default function SpecialFilterBadges({
   return (
     <div className={`flex flex-wrap gap-1 ${className}`}>
       {fragrance_free && (
-        <span className="text-xs px-2 py-1 rounded border bg-green-900/30 text-green-300 border-green-800">
+        <span
+          className="text-xs px-2 py-1 rounded border"
+          style={{
+            backgroundColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
+            borderColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
+            color: 'var(--color-filter-fragrance-text)'
+          }}
+        >
           {t('fragranceFree')}
         </span>
       )}
       {sulfate_free && (
-        <span className="text-xs px-2 py-1 rounded border bg-blue-900/30 text-blue-300 border-blue-800">
+        <span
+          className="text-xs px-2 py-1 rounded border"
+          style={{
+            backgroundColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
+            borderColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
+            color: 'var(--color-filter-sulfate-text)'
+          }}
+        >
           {t('sulfateFree')}
         </span>
       )}
       {silicone_free && (
-        <span className="text-xs px-2 py-1 rounded border bg-purple-900/30 text-purple-300 border-purple-800">
+        <span
+          className="text-xs px-2 py-1 rounded border"
+          style={{
+            backgroundColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
+            borderColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
+            color: 'var(--color-filter-silicone-text)'
+          }}
+        >
           {t('siliconeFree')}
         </span>
       )}
