@@ -57,17 +57,20 @@ export default async function ProductsPage({
     const fragranceFreeCount = data?.fragrance_free_count || 0
     const sulfateFreeCount = data?.sulfate_free_count || 0
     const siliconeFreeCount = data?.silicone_free_count || 0
-    // Build filter text for the title
-    let filterText = ''
-    if (fragranceFree) filterText += tFilters('fragranceFree') + ' '
-    if (sulfateFree) filterText += tFilters('sulfateFree') + ' '
-    if (siliconeFree) filterText += tFilters('siliconeFree') + ' '
-    filterText = filterText.trim()
+    // ✅ IMPROVED: Build filter text for the title (comma separated)
+    const activeFilters = []
+    if (fragranceFree) activeFilters.push(tFilters('fragranceFree'))
+    if (sulfateFree) activeFilters.push(tFilters('sulfateFree'))
+    if (siliconeFree) activeFilters.push(tFilters('siliconeFree'))
+    const filterText = activeFilters.join(', ')
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header: stacked on mobile, row on desktop */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold">
+          <h1 
+            className="text-2xl sm:text-3xl font-bold"
+            suppressHydrationWarning // ✅ ADDED: Prevents auto-translate hydration errors
+          >
             {(() => {
               if (search && filterText) {
                 return t('titleWithFilterAndSearch', { filter: filterText, search })
@@ -155,7 +158,7 @@ export default async function ProductsPage({
                   sulfateFree={sulfateFree}
                   siliconeFree={siliconeFree}
                   unit={unit}
-                  view={view} // ← view prop added here
+                  view={view}
                 />
               </div>
             )}

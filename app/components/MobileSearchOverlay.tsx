@@ -7,10 +7,13 @@ import { ChevronLeft, Search, X, Loader2 } from 'lucide-react'
 export default function MobileSearchOverlay() {
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [shouldClearFilters, setShouldClearFilters] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  
-  // Ref to store the exact query string we expect to see once navigation finishes
+  // ✅ CHANGED: Replaced boolean 'shouldClearFilters' with specific draft states
+  // to support removing individual filters.
+  const [draftTypes, setDraftTypes] = useState<string[]>([])
+  const [draftFragranceFree, setDraftFragranceFree] = useState(false)
+  const [draftSulfateFree, setDraftSulfateFree] = useState(false)
+  const [draftSiliconeFree, setDraftSiliconeFree] = useState(false)
   const pendingNavigationRef = useRef<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
@@ -22,28 +25,26 @@ export default function MobileSearchOverlay() {
   const currentFragranceFree = searchParams.get('fragranceFree') === 'true'
   const currentSulfateFree = searchParams.get('sulfateFree') === 'true'
   const currentSiliconeFree = searchParams.get('siliconeFree') === 'true'
-  const displayTypes = shouldClearFilters ? [] : currentTypes
-  const displayFragranceFree = shouldClearFilters ? false : currentFragranceFree
-  const displaySulfateFree = shouldClearFilters ? false : currentSulfateFree
-  const displaySiliconeFree = shouldClearFilters ? false : currentSiliconeFree
-  const hasActiveFilters = displayTypes.length > 0 || displayFragranceFree || displaySulfateFree || displaySiliconeFree
-  // ROBUST CLOSE LOGIC:
-  // Watch searchParams. If they match what we searched for, navigation is complete.
+  // ✅ CHANGED: Calculate active filters from draft state, not just URL + boolean
+  const hasActiveFilters = draftTypes.length > 0 || draftFragranceFree || draftSulfateFree || draftSiliconeFree
   useEffect(() => {
     if (isLoading && pendingNavigationRef.current) {
       const currentQueryString = searchParams.toString()
       if (currentQueryString === pendingNavigationRef.current) {
-        // Navigation confirmed
         setIsLoading(false)
         setIsOpen(false)
         pendingNavigationRef.current = null
       }
     }
   }, [searchParams, isLoading])
+  // ✅ CHANGED: Initialize draft states from URL when opening
   useEffect(() => {
     if (isOpen) {
       setQuery(searchParams.get('q') || '')
-      setShouldClearFilters(false)
+      setDraftTypes(currentTypes)
+      setDraftFragranceFree(currentFragranceFree)
+      setDraftSulfateFree(currentSulfateFree)
+      setDraftSiliconeFree(currentSiliconeFree)
       pendingNavigationRef.current = null
       setIsLoading(false)
     }
@@ -53,33 +54,41 @@ export default function MobileSearchOverlay() {
       inputRef.current.focus()
     }
   }, [isOpen])
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
   const handleSearch = () => {
     if (!query.trim() || isLoading) return
     const params = new URLSearchParams()
     params.set('q', query.trim())
     params.set('page', '1')
-    if (!shouldClearFilters) {
-      currentTypes.forEach(type => params.append('type', type))
-      if (currentFragranceFree) params.set('fragranceFree', 'true')
-      if (currentSulfateFree) params.set('sulfateFree', 'true')
-      if (currentSiliconeFree) params.set('siliconeFree', 'true')
-    }
+    // ✅ CHANGED: Use draft states to build URL
+    draftTypes.forEach(type => params.append('type', type))
+    if (draftFragranceFree) params.set('fragranceFree', 'true')
+    if (draftSulfateFree) params.set('sulfateFree', 'true')
+    if (draftSiliconeFree) params.set('siliconeFree', 'true')
     const targetQueryString = params.toString()
-    
-    // Optimization: If we are already on this exact URL, just close
     if (searchParams.toString() === targetQueryString) {
       setIsOpen(false)
       return
     }
-    // 1. Store expected URL
     pendingNavigationRef.current = targetQueryString
-    // 2. Start Loading
     setIsLoading(true)
-    // 3. Navigate
     router.push(`/products?${targetQueryString}`)
   }
+  // ✅ CHANGED: Update draft states for Clear All
   const handleClearAll = () => {
-    setShouldClearFilters(true)
+    setDraftTypes([])
+    setDraftFragranceFree(false)
+    setDraftSulfateFree(false)
+    setDraftSiliconeFree(false)
   }
   const handleClearInput = () => {
     setQuery('')
@@ -154,14 +163,25 @@ export default function MobileSearchOverlay() {
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
-                {displayTypes.map(type => (
-                  <span key={type} className="bg-surface-active text-foreground px-3 py-1.5 rounded-md border border-border-light text-xs">
+                {/* ✅ ADDED: X button for Type filters */}
+                {draftTypes.map(type => (
+                  <span 
+                    key={type} 
+                    className="flex items-center gap-1.5 bg-surface-active text-foreground pl-3 pr-2 py-1.5 rounded-md border border-border-light text-xs"
+                  >
                     {tProductTypes(type, { default: type })}
+                    <button 
+                      onClick={() => setDraftTypes(prev => prev.filter(t => t !== type))}
+                      className="hover:bg-border-light rounded-full p-0.5"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </span>
                 ))}
-                {displayFragranceFree && (
+                {/* ✅ ADDED: X button for Fragrance Free */}
+                {draftFragranceFree && (
                   <span
-                    className="px-3 py-1.5 rounded-md border text-xs font-medium"
+                    className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
                     style={{
                       backgroundColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
                       borderColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
@@ -169,11 +189,18 @@ export default function MobileSearchOverlay() {
                     }}
                   >
                     {tFilters('fragranceFree')}
+                    <button 
+                      onClick={() => setDraftFragranceFree(false)}
+                      className="hover:bg-black/10 rounded-full p-0.5"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </span>
                 )}
-                {displaySulfateFree && (
+                {/* ✅ ADDED: X button for Sulfate Free */}
+                {draftSulfateFree && (
                   <span
-                    className="px-3 py-1.5 rounded-md border text-xs font-medium"
+                    className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
                     style={{
                       backgroundColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
                       borderColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
@@ -181,11 +208,18 @@ export default function MobileSearchOverlay() {
                     }}
                   >
                     {tFilters('sulfateFree')}
+                    <button 
+                      onClick={() => setDraftSulfateFree(false)}
+                      className="hover:bg-black/10 rounded-full p-0.5"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </span>
                 )}
-                {displaySiliconeFree && (
+                {/* ✅ ADDED: X button for Silicone Free */}
+                {draftSiliconeFree && (
                   <span
-                    className="px-3 py-1.5 rounded-md border text-xs font-medium"
+                    className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
                     style={{
                       backgroundColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
                       borderColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
@@ -193,6 +227,12 @@ export default function MobileSearchOverlay() {
                     }}
                   >
                     {tFilters('siliconeFree')}
+                    <button 
+                      onClick={() => setDraftSiliconeFree(false)}
+                      className="hover:bg-black/10 rounded-full p-0.5"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </span>
                 )}
               </div>

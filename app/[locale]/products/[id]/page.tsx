@@ -13,10 +13,13 @@ import AffiliateLinks from "../components/AffiliateLinks"
 import PlatformSearchButtons from "../components/PlatformSearchButtons"
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/metadata'
+import Image from 'next/image' // 👈 1. ADD THIS IMPORT
+
 function getPrimarySpecId(specs: any[]): string | null {
   if (!specs.length) return null
   return specs.sort((a, b) => (a.size_clean || 0) - (b.size_clean || 0))[0].id
 }
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params
   const { data: product, error } = await supabase
@@ -31,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(product.available_locales && { availableLocales: product.available_locales }),
   })
 }
+
 export default async function ProductDetail({
   params,
   searchParams
@@ -58,6 +62,7 @@ export default async function ProductDetail({
     unit,
     page
   } = await searchParams
+
   const typeArray = type ? (Array.isArray(type) ? type : [type]) : undefined
   const fragranceFreeBool = fragranceFree === 'true'
   const sulfateFreeBool = sulfateFree === 'true'
@@ -65,18 +70,22 @@ export default async function ProductDetail({
   const unitSystem = unit === 'imperial' ? 'imperial' : 'metric'
   const currentPage = page || '1'
   const tDetail = await getTranslations('ProductDetail')
+
   const { data: product, error } = await supabase
     .rpc('get_product_detail', {
       p_product_id: id,
       p_locale: locale
     })
+
   if (error || !product) {
     console.error('Error fetching product:', error)
     notFound()
   }
+
   const allSpecs = product.specs || []
   const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
   let activeSpec
+
   if (requestedSpec) {
     activeSpec = requestedSpec
   } else {
@@ -85,6 +94,7 @@ export default async function ProductDetail({
       console.error(`No specs found for product ${id}`)
       notFound()
     }
+
     const params = new URLSearchParams()
     params.set('specId', primarySpecId)
     if (q) params.set('q', q)
@@ -94,8 +104,10 @@ export default async function ProductDetail({
     if (siliconeFreeBool) params.set('siliconeFree', 'true')
     if (unitSystem === 'imperial') params.set('unit', 'imperial')
     if (page) params.set('page', page)
+
     redirect(`/${locale}/products/${id}?${params.toString()}`)
   }
+
   let whiteLabelAlternatives: any[] = []
   const { data: rpcData, error: rpcError } = await supabase
     .rpc('get_white_label_alternatives', {
@@ -103,6 +115,7 @@ export default async function ProductDetail({
       p_locale: locale
     })
     .throwOnError()
+
   if (rpcError) {
     console.error("!!! RPC Error in get_white_label_alternatives:", rpcError)
   } else if (rpcData) {
@@ -123,11 +136,14 @@ export default async function ProductDetail({
         return true
       })
   }
+
   const displayImage = activeSpec.image_url || product.image_url
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <ProductUpdateBanner productId={id} productTitle={product.title} />
       <ProductSchema product={{ ...product, ...activeSpec }} />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
         <div className="mb-8">
           <BackButton
@@ -140,14 +156,25 @@ export default async function ProductDetail({
             page={currentPage}
           />
         </div>
+
         {/* Layout: flex on mobile, grid on desktop (using separate containers) */}
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 md:gap-12">
+
           {/* --- DESKTOP LEFT COLUMN (hidden on mobile) --- */}
           <div className="hidden lg:flex lg:flex-col gap-8">
             {/* Image */}
             <div className="bg-surface rounded-xl overflow-hidden border border-border">
               {displayImage ? (
-                <img src={displayImage} alt={product.title} className="w-full h-auto object-contain max-h-[500px]" />
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-active">
+                  <Image
+                    src={displayImage}
+                    alt={product.title}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain p-2"
+                  />
+                </div>
               ) : (
                 <div className="h-[400px] bg-surface-active flex items-center justify-center">
                   <span className="text-muted text-lg">{tDetail('noImage')}</span>
@@ -161,12 +188,14 @@ export default async function ProductDetail({
                 />
               </div>
             </div>
+
             {/* Description */}
             {product.description && (
               <div className="bg-surface rounded-xl p-6 border border-border">
                 <p className="text-foreground/90 leading-relaxed">{product.description}</p>
               </div>
             )}
+
             {/* Where to Buy */}
             <div className="bg-surface rounded-xl p-6 border border-border space-y-6">
               {activeSpec.affiliate_links && activeSpec.affiliate_links.length > 0 && (
@@ -177,6 +206,7 @@ export default async function ProductDetail({
               <PlatformSearchButtons productTitle={product.title} />
             </div>
           </div>
+
           {/* --- DESKTOP RIGHT COLUMN (hidden on mobile) --- */}
           <div className="hidden lg:flex lg:flex-col gap-8">
             <h1 className="text-3xl md:text-4xl font-bold">{product.title}</h1>
@@ -208,12 +238,22 @@ export default async function ProductDetail({
               />
             </div>
           </div>
+
           {/* --- MOBILE ONLY (ordered via flex, hidden on desktop) --- */}
           <h1 className="lg:hidden text-3xl md:text-4xl font-bold">{product.title}</h1>
-          
+
           <div className="lg:hidden bg-surface rounded-xl overflow-hidden border border-border">
             {displayImage ? (
-              <img src={displayImage} alt={product.title} className="w-full h-auto object-contain max-h-[500px]" />
+              <div className="relative aspect-square w-full overflow-hidden bg-surface-active">
+                <Image
+                  src={displayImage}
+                  alt={product.title}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-contain p-2"
+                />
+              </div>
             ) : (
               <div className="h-[400px] bg-surface-active flex items-center justify-center">
                 <span className="text-muted text-lg">{tDetail('noImage')}</span>
@@ -227,11 +267,13 @@ export default async function ProductDetail({
               />
             </div>
           </div>
+
           {product.description && (
             <div className="lg:hidden bg-surface rounded-xl p-6 border border-border">
               <p className="text-foreground/90 leading-relaxed">{product.description}</p>
             </div>
           )}
+
           {/* Tabs appear after description on mobile */}
           <div className="lg:hidden bg-surface rounded-xl p-6 border border-border shadow-sm">
             <ProductTabs
@@ -247,6 +289,7 @@ export default async function ProductDetail({
               unit={unitSystem}
             />
           </div>
+
           {/* Size Selector appears after tabs on mobile */}
           <div className="lg:hidden bg-surface rounded-xl p-6 border border-border shadow-sm">
             <SizeSelector
@@ -261,6 +304,7 @@ export default async function ProductDetail({
               unit={unitSystem}
             />
           </div>
+
           {/* Where to Buy appears last on mobile */}
           <div className="lg:hidden bg-surface rounded-xl p-6 border border-border space-y-6">
             {activeSpec.affiliate_links && activeSpec.affiliate_links.length > 0 && (
@@ -270,6 +314,7 @@ export default async function ProductDetail({
             )}
             <PlatformSearchButtons productTitle={product.title} />
           </div>
+
         </div>
       </div>
     </div>
