@@ -4,7 +4,6 @@ import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
 import ViewToggle from "./components/ViewToggle"
 import MobileFilterDrawer from "./components/MobileFilterDrawer"
-// Removed MobileSearchOverlay import as it is now in the global HeaderBar
 import { getProductTypes } from '@/lib/product-types'
 import { getTranslations } from 'next-intl/server'
 const ITEMS_PER_PAGE = 12
@@ -57,7 +56,7 @@ export default async function ProductsPage({
     const fragranceFreeCount = data?.fragrance_free_count || 0
     const sulfateFreeCount = data?.sulfate_free_count || 0
     const siliconeFreeCount = data?.silicone_free_count || 0
-    // ✅ IMPROVED: Build filter text for the title (comma separated)
+    // Build filter text for the title
     const activeFilters = []
     if (fragranceFree) activeFilters.push(tFilters('fragranceFree'))
     if (sulfateFree) activeFilters.push(tFilters('sulfateFree'))
@@ -66,10 +65,10 @@ export default async function ProductsPage({
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header: stacked on mobile, row on desktop */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
+        <div className="flex flex-col gap-8 lg:gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
           <h1 
-            className="text-2xl sm:text-3xl font-bold"
-            suppressHydrationWarning // ✅ ADDED: Prevents auto-translate hydration errors
+            className="text-2xl sm:text-3xl font-bold text-left"
+            suppressHydrationWarning
           >
             {(() => {
               if (search && filterText) {
@@ -83,14 +82,13 @@ export default async function ProductsPage({
               }
             })()}
             {count !== undefined && (
-              <span className="text-base sm:text-lg font-normal text-muted ml-2">
+              <span className="text-base sm:text-lg font-normal text-muted block sm:inline ml-0 sm:ml-2 mt-1 sm:mt-0 text-left">
                 {t('productsFound', { count })}
               </span>
             )}
           </h1>
-          <div className="flex items-center gap-2 w-full lg:w-auto justify-end">
-            {/* MobileSearchOverlay removed - now in HeaderBar */}
-            
+          {/* Controls spread on mobile, grouped right on desktop */}
+          <div className="flex justify-between lg:justify-end items-center w-full lg:w-auto gap-2">
             <MobileFilterDrawer
               searchProps={{ 
                 initialSearch: search, 
