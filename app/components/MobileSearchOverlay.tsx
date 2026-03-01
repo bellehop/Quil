@@ -4,16 +4,18 @@ import { useRouter } from '@/i18n/navigation'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { ChevronLeft, Search, X, Loader2 } from 'lucide-react'
+import BrowseProductsButton from './BrowseProductsButton'
+
 export default function MobileSearchOverlay() {
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  // ✅ CHANGED: Replaced boolean 'shouldClearFilters' with specific draft states
-  // to support removing individual filters.
+
   const [draftTypes, setDraftTypes] = useState<string[]>([])
   const [draftFragranceFree, setDraftFragranceFree] = useState(false)
   const [draftSulfateFree, setDraftSulfateFree] = useState(false)
   const [draftSiliconeFree, setDraftSiliconeFree] = useState(false)
+
   const pendingNavigationRef = useRef<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
@@ -21,23 +23,40 @@ export default function MobileSearchOverlay() {
   const t = useTranslations('Common')
   const tProductTypes = useTranslations('ProductTypes')
   const tFilters = useTranslations('Filters')
+
   const currentTypes = searchParams.getAll('type')
   const currentFragranceFree = searchParams.get('fragranceFree') === 'true'
   const currentSulfateFree = searchParams.get('sulfateFree') === 'true'
   const currentSiliconeFree = searchParams.get('siliconeFree') === 'true'
-  // ✅ CHANGED: Calculate active filters from draft state, not just URL + boolean
+
   const hasActiveFilters = draftTypes.length > 0 || draftFragranceFree || draftSulfateFree || draftSiliconeFree
+
+  // ✅ FIXED: Handle browse‑all sentinel
   useEffect(() => {
-    if (isLoading && pendingNavigationRef.current) {
-      const currentQueryString = searchParams.toString()
-      if (currentQueryString === pendingNavigationRef.current) {
+    if (!isLoading || !pendingNavigationRef.current) return
+
+    const currentQueryString = searchParams.toString()
+    const currentIsEmpty = !currentQueryString || currentQueryString === 'page=1'
+
+    // Special case for "browse all"
+    if (pendingNavigationRef.current === 'browse-all') {
+      if (currentIsEmpty) {
         setIsLoading(false)
         setIsOpen(false)
         pendingNavigationRef.current = null
       }
+      return
+    }
+
+    // Normal case (search with filters)
+    const targetIsEmpty = !pendingNavigationRef.current || pendingNavigationRef.current === 'page=1'
+    if (currentQueryString === pendingNavigationRef.current || (currentIsEmpty && targetIsEmpty)) {
+      setIsLoading(false)
+      setIsOpen(false)
+      pendingNavigationRef.current = null
     }
   }, [searchParams, isLoading])
-  // ✅ CHANGED: Initialize draft states from URL when opening
+
   useEffect(() => {
     if (isOpen) {
       setQuery(searchParams.get('q') || '')
@@ -49,54 +68,81 @@ export default function MobileSearchOverlay() {
       setIsLoading(false)
     }
   }, [isOpen, searchParams])
+
   useEffect(() => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus()
     }
   }, [isOpen])
+
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = ''
     }
     return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+      document.body.style.overflow = ''
+    }
+  }, [isOpen])
+
   const handleSearch = () => {
     if (!query.trim() || isLoading) return
+
     const params = new URLSearchParams()
     params.set('q', query.trim())
     params.set('page', '1')
-    // ✅ CHANGED: Use draft states to build URL
     draftTypes.forEach(type => params.append('type', type))
     if (draftFragranceFree) params.set('fragranceFree', 'true')
     if (draftSulfateFree) params.set('sulfateFree', 'true')
     if (draftSiliconeFree) params.set('siliconeFree', 'true')
     const targetQueryString = params.toString()
+
     if (searchParams.toString() === targetQueryString) {
       setIsOpen(false)
       return
     }
+
     pendingNavigationRef.current = targetQueryString
     setIsLoading(true)
     router.push(`/products?${targetQueryString}`)
   }
-  // ✅ CHANGED: Update draft states for Clear All
+
+  const handleBrowseAll = () => {
+    if (isLoading) return
+
+    setQuery('')
+    setDraftTypes([])
+    setDraftFragranceFree(false)
+    setDraftSulfateFree(false)
+    setDraftSiliconeFree(false)
+
+    const currentQueryString = searchParams.toString()
+    const isEmpty = !currentQueryString || currentQueryString === 'page=1'
+    if (isEmpty) {
+      setIsOpen(false)
+      return
+    }
+
+    pendingNavigationRef.current = 'browse-all' // ✅ sentinel value
+    setIsLoading(true)
+    router.push('/products')
+  }
+
   const handleClearAll = () => {
     setDraftTypes([])
     setDraftFragranceFree(false)
     setDraftSulfateFree(false)
     setDraftSiliconeFree(false)
   }
+
   const handleClearInput = () => {
     setQuery('')
     if (inputRef.current) inputRef.current.focus()
   }
+
   return (
     <>
-      {/* Trigger button */}
       <button
         onClick={() => setIsOpen(true)}
         className="lg:hidden p-2 rounded-md text-foreground hover:bg-surface-hover transition-colors"
@@ -104,10 +150,10 @@ export default function MobileSearchOverlay() {
       >
         <Search className="w-5 h-5" />
       </button>
-      {/* Fullscreen overlay */}
+
       {isOpen && (
         <div className="fixed inset-0 z-50 bg-background flex flex-col lg:hidden">
-          {/* Top bar */}
+          {/* Top bar – unchanged */}
           <div className="flex items-center gap-2 p-4 border-b border-border">
             <button
               onClick={() => setIsOpen(false)}
@@ -142,108 +188,85 @@ export default function MobileSearchOverlay() {
               disabled={isLoading || !query.trim()}
               className="px-4 py-2 bg-primary text-white rounded-lg font-medium disabled:opacity-50 flex items-center gap-2"
             >
-              {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                t('search')
-              )}
+              {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t('search')}
             </button>
           </div>
-          {/* Active filters */}
-          {hasActiveFilters && (
-            <div className="p-4 border-b border-border">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-medium text-foreground/90">{t('activeFilters')}</h3>
-                <button
-                  onClick={handleClearAll}
-                  disabled={isLoading}
-                  className="text-sm text-selected hover:text-selected-hover font-medium"
-                >
-                  {t('clearAll')}
-                </button>
+
+          <div className="flex-1 overflow-y-auto">
+            {hasActiveFilters && (
+              <div className="p-4 border-b border-border">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-sm font-medium text-foreground/90">{t('activeFilters')}</h3>
+                  <button onClick={handleClearAll} disabled={isLoading} className="text-sm text-selected hover:text-selected-hover font-medium">
+                    {t('clearAll')}
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {draftTypes.map(type => (
+                    <span key={type} className="flex items-center gap-1.5 bg-surface-active text-foreground pl-3 pr-2 py-1.5 rounded-md border border-border-light text-xs">
+                      {tProductTypes(type, { default: type })}
+                      <button onClick={() => setDraftTypes(prev => prev.filter(t => t !== type))} className="hover:bg-border-light rounded-full p-0.5">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                  {draftFragranceFree && (
+                    <span className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
+                      style={{
+                        backgroundColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
+                        borderColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
+                        color: 'var(--color-filter-fragrance-text)'
+                      }}
+                    >
+                      {tFilters('fragranceFree')}
+                      <button onClick={() => setDraftFragranceFree(false)} className="hover:bg-black/10 rounded-full p-0.5">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  )}
+                  {draftSulfateFree && (
+                    <span className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
+                      style={{
+                        backgroundColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
+                        borderColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
+                        color: 'var(--color-filter-sulfate-text)'
+                      }}
+                    >
+                      {tFilters('sulfateFree')}
+                      <button onClick={() => setDraftSulfateFree(false)} className="hover:bg-black/10 rounded-full p-0.5">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  )}
+                  {draftSiliconeFree && (
+                    <span className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
+                      style={{
+                        backgroundColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
+                        borderColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
+                        color: 'var(--color-filter-silicone-text)'
+                      }}
+                    >
+                      {tFilters('siliconeFree')}
+                      <button onClick={() => setDraftSiliconeFree(false)} className="hover:bg-black/10 rounded-full p-0.5">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  )}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {/* ✅ ADDED: X button for Type filters */}
-                {draftTypes.map(type => (
-                  <span 
-                    key={type} 
-                    className="flex items-center gap-1.5 bg-surface-active text-foreground pl-3 pr-2 py-1.5 rounded-md border border-border-light text-xs"
-                  >
-                    {tProductTypes(type, { default: type })}
-                    <button 
-                      onClick={() => setDraftTypes(prev => prev.filter(t => t !== type))}
-                      className="hover:bg-border-light rounded-full p-0.5"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                ))}
-                {/* ✅ ADDED: X button for Fragrance Free */}
-                {draftFragranceFree && (
-                  <span
-                    className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
-                    style={{
-                      backgroundColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
-                      borderColor: `rgba(var(--color-filter-fragrance-rgb), var(--color-filter-opacity))`,
-                      color: 'var(--color-filter-fragrance-text)'
-                    }}
-                  >
-                    {tFilters('fragranceFree')}
-                    <button 
-                      onClick={() => setDraftFragranceFree(false)}
-                      className="hover:bg-black/10 rounded-full p-0.5"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                {/* ✅ ADDED: X button for Sulfate Free */}
-                {draftSulfateFree && (
-                  <span
-                    className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
-                    style={{
-                      backgroundColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
-                      borderColor: `rgba(var(--color-filter-sulfate-rgb), var(--color-filter-opacity))`,
-                      color: 'var(--color-filter-sulfate-text)'
-                    }}
-                  >
-                    {tFilters('sulfateFree')}
-                    <button 
-                      onClick={() => setDraftSulfateFree(false)}
-                      className="hover:bg-black/10 rounded-full p-0.5"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                {/* ✅ ADDED: X button for Silicone Free */}
-                {draftSiliconeFree && (
-                  <span
-                    className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-md border text-xs font-medium"
-                    style={{
-                      backgroundColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
-                      borderColor: `rgba(var(--color-filter-silicone-rgb), var(--color-filter-opacity))`,
-                      color: 'var(--color-filter-silicone-text)'
-                    }}
-                  >
-                    {tFilters('siliconeFree')}
-                    <button 
-                      onClick={() => setDraftSiliconeFree(false)}
-                      className="hover:bg-black/10 rounded-full p-0.5"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
+            )}
+            {!hasActiveFilters && (
+              <div className="flex items-center justify-center opacity-50 px-4 py-8 text-center">
+                <p className="text-muted">{t('searchHint')}</p>
               </div>
-            </div>
-          )}
-          {/* Empty state */}
-          {!hasActiveFilters && (
-            <div className="flex-1 flex items-center justify-center opacity-50 px-4 text-center">
-              <p className="text-muted">{t('searchHint')}</p>
-            </div>
-          )}
+            )}
+          </div>
+
+          <div className="p-4 border-t border-border bg-surface">
+            <BrowseProductsButton className="w-full text-center" onClick={handleBrowseAll}>
+              {t('browseProducts')}
+            </BrowseProductsButton>
+          </div>
         </div>
       )}
     </>

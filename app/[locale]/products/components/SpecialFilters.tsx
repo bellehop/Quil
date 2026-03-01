@@ -2,6 +2,7 @@
 import { useSearchParams } from 'next/navigation'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
+
 interface SpecialFiltersProps {
   counts?: {
     fragranceFree: number
@@ -9,14 +10,17 @@ interface SpecialFiltersProps {
     siliconeFree: number
   }
 }
+
 export default function SpecialFilters({ counts }: SpecialFiltersProps) {
   const t = useTranslations('Filters')
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
+
   const fragranceFree = searchParams.get('fragranceFree') === 'true'
   const sulfateFree = searchParams.get('sulfateFree') === 'true'
   const siliconeFree = searchParams.get('siliconeFree') === 'true'
+
   const toggleFilter = (filterName: 'fragranceFree' | 'sulfateFree' | 'siliconeFree') => {
     const params = new URLSearchParams(searchParams.toString())
     const currentValue = searchParams.get(filterName) === 'true'
@@ -33,6 +37,7 @@ export default function SpecialFilters({ counts }: SpecialFiltersProps) {
     // Use replace instead of push to avoid filling browser history
     router.replace(`${pathname}?${params.toString()}`, { scroll: false })
   }
+
   const getButtonStyles = (active: boolean, filterKey: 'fragrance' | 'sulfate' | 'silicone') => {
     if (active) {
       return {
@@ -48,6 +53,7 @@ export default function SpecialFilters({ counts }: SpecialFiltersProps) {
       };
     }
   };
+
   return (
     <div className="mb-6">
       <label className="block text-sm font-medium text-foreground mb-3">
@@ -59,7 +65,7 @@ export default function SpecialFilters({ counts }: SpecialFiltersProps) {
         <button
           type="button"
           onClick={() => toggleFilter('fragranceFree')}
-          className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border transition-all"
+          className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border transition-all hover:brightness-95"
           style={getButtonStyles(fragranceFree, 'fragrance')}
         >
           <div
@@ -78,11 +84,12 @@ export default function SpecialFilters({ counts }: SpecialFiltersProps) {
           <span className="text-sm font-medium">{t('fragranceFree')}</span>
           {counts && <span className="text-xs opacity-70">({counts.fragranceFree})</span>}
         </button>
+
         {/* Sulfate-Free */}
         <button
           type="button"
           onClick={() => toggleFilter('sulfateFree')}
-          className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border transition-all"
+          className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border transition-all hover:brightness-95"
           style={getButtonStyles(sulfateFree, 'sulfate')}
         >
           <div
@@ -101,11 +108,12 @@ export default function SpecialFilters({ counts }: SpecialFiltersProps) {
           <span className="text-sm font-medium">{t('sulfateFree')}</span>
           {counts && <span className="text-xs opacity-70">({counts.sulfateFree})</span>}
         </button>
+
         {/* Silicone-Free */}
         <button
           type="button"
           onClick={() => toggleFilter('siliconeFree')}
-          className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border transition-all"
+          className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border transition-all hover:brightness-95"
           style={getButtonStyles(siliconeFree, 'silicone')}
         >
           <div

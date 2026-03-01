@@ -45,12 +45,12 @@ export default function PlatformSearchButtons({
       >
         <div className="flex items-center gap-2 sm:gap-3">
           <Search className="w-4 h-4 sm:w-5 sm:h-5 text-foreground" />
-          <span className="text-base sm:text-lg font-medium text-foreground">
+          <span className="text-sm sm:text-base lg:text-lg font-medium text-foreground">
             {t('searchOnPlatforms')}
           </span>
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
-          <span className="text-xs sm:text-sm text-muted">
+          <span className="hidden sm:inline text-xs sm:text-sm text-muted">
             {isDropdownOpen ? t('hide') : t('show')} {t('platforms')}
           </span>
           {isDropdownOpen ? (
