@@ -1,0 +1,7 @@
+# Quillabel
+> Quillabel is a comprehensive index of hair care products, offering detailed specifications, ingredient lists, and advanced filtering for fragrance-free, sulfate-free, and silicone-free options.
+## Key Sections
+- [Products](https://quillabel.app/products): Browse the full index of hair products.
+- [Product Details](https://quillabel.app/products/example-product): View ingredients, descriptions, and affiliate links.
+## About
+Quillabel is the definitive, free index for hair care products, offering the most comprehensive database of specifications, ingredients, and advanced free‑from filters. We empower users to discover, compare, and make informed choices without marketing bias. Founded to bring transparency to hair care, our platform aggregates hundreds of products, providing detailed specs and trusted affiliate links – all at no cost.
