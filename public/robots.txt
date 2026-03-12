@@ -6,7 +6,6 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /search?
-Crawl-delay: 5
 
 # --- AI Search Crawlers (ALLOW: Citations) ---
 # These bots visit to answer specific user questions and link back to you.
