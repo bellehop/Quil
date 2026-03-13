@@ -1,15 +1,24 @@
 import { ReactNode } from 'react';
 import { getLocale } from 'next-intl/server';
+import { Metadata } from 'next'; // 1. Import Metadata
 import './globals.css';
-
 type Props = { children: ReactNode };
-
+// 2. Add the metadata export
+export const metadata: Metadata = {
+  metadataBase: new URL('https://quillabel.app'),
+  alternates: {
+    canonical: '/', // For the home page
+    languages: {
+      en: '/',       // Explicitly declare the English version
+    },
+  },
+};
 export default async function RootLayout({ children }: Props) {
   const locale = await getLocale();
-
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {/* Your existing theme script */}
         <script
           dangerouslySetInnerHTML={{
             __html: `

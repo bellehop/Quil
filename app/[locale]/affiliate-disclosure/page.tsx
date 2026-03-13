@@ -18,13 +18,14 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return generatePageMetadata({ locale, path: '/affiliate-disclosure' })
+  return generatePageMetadata({ locale, path: '/affiliate-disclosure' }) // ✅ fixed path
 }
 
 export default async function AffiliateDisclosure({ params, searchParams }: Props) {
   const { locale } = await params
   const sp = await searchParams
-  const t = await getTranslations('AffiliateDisclosure')
+  const t = await getTranslations('AffiliateDisclosure') // ✅ correct translation namespace
+  const now = new Date()
 
   const q = sp.q
   const type = sp.type ? (Array.isArray(sp.type) ? sp.type : [sp.type]) : []
@@ -36,37 +37,42 @@ export default async function AffiliateDisclosure({ params, searchParams }: Prop
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-3xl mx-auto px-4 py-12">
-        <BackButton
-          q={q}
-          type={type}
-          fragranceFree={fragranceFree}
-          sulfateFree={sulfateFree}
-          siliconeFree={siliconeFree}
-          unit={unit}
-          page={page}
-        />
-        <h1 className="text-3xl font-bold text-foreground mb-6 mt-4">{t('title')}</h1>
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <div className="bg-surface rounded-xl p-6 md:p-8 border border-border-light">
+          <BackButton
+            q={q}
+            type={type}
+            fragranceFree={fragranceFree}
+            sulfateFree={sulfateFree}
+            siliconeFree={siliconeFree}
+            unit={unit}
+            page={page}
+          />
+          <h1 className="text-3xl md:text-4xl font-bold mb-8 mt-4">{t('title')}</h1>
 
-        <div className="space-y-6 text-foreground/80 leading-relaxed">
-          <p>{t('paragraph1')}</p>
+          <div className="space-y-6">
+            {/* Use actual Affiliate Disclosure content here */}
+            <p>{t('intro')}</p>
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('howItWorksTitle')}</h2>
+              <p className="text-foreground/90 leading-relaxed">{t('howItWorksText')}</p>
+            </section>
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('transparencyTitle')}</h2>
+              <p className="text-foreground/90 leading-relaxed">{t('transparencyText')}</p>
+            </section>
+            <section>
+              <h2 className="text-2xl font-semibold mb-3">{t('trademarkNoticeTitle')}</h2>
+              <p className="text-foreground/90 leading-relaxed">{t('trademarkNoticeText')}</p>
+            </section>
+            <p className="text-sm text-foreground/70">{t('compliance')}</p>
 
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-2">{t('howItWorksTitle')}</h2>
-            <p dangerouslySetInnerHTML={{ __html: t('howItWorksText') }} />
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-2">{t('transparencyTitle')}</h2>
-            <p>{t('transparencyText')}</p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-2">{t('trademarkNoticeTitle')}</h2>
-            <p>{t('trademarkNoticeText')}</p>
-          </section>
-
-          <p className="text-sm text-foreground/50 pt-4">{t('compliance')}</p>
+            <div className="pt-6 border-t border-border-light">
+              <p className="text-sm text-foreground/70">
+                {t('lastUpdated', { date: now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) })}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

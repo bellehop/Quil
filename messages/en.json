@@ -123,9 +123,6 @@
     "updateMessage": "A new update is available for {productTitle}. Refresh to see the latest changes.",
     "apply": "Apply"
   },
-  "BackButton": {
-    "back": "Back to results"
-  },
   "SearchAndFilter": {
     "filterByTypeLabel": "Search by Product Types (Auto-apply when clicked)"
   },
@@ -170,14 +167,15 @@
   },
   "AffiliateDisclosure": {
     "title": "Affiliate Disclosure",
-    "paragraph1": "Quillabel is a participant in various affiliate advertising programs designed to provide a means for sites to earn advertising fees by advertising and linking to products. We are compensated for referring traffic and business to these companies.",
+    "intro": "Quillabel is a participant in various affiliate advertising programs designed to provide a means for sites to earn advertising fees by advertising and linking to products. We are compensated for referring traffic and business to these companies.",
     "howItWorksTitle": "How It Works",
-    "howItWorksText": "When you click on an affiliate link on this site and make a purchase, we may receive a small commission — at **no additional cost to you**. This helps support the maintenance and development of Quillabel.",
+    "howItWorksText": "When you click on an affiliate link on this site and make a purchase, we may receive a small commission — at no additional cost to you. This helps support the maintenance and development of Quillabel.",
     "transparencyTitle": "Transparency",
     "transparencyText": "Our recommendations are based on genuine product information and user research. We do not allow affiliate relationships to influence the products we list or the information we provide. All opinions expressed are our own.",
     "trademarkNoticeTitle": "Trademark Notice",
     "trademarkNoticeText": "All product names, logos, and brands mentioned on this site are property of their respective owners. Reference to them does not imply endorsement or affiliation.",
-    "compliance": "This disclosure is provided in compliance with the Federal Trade Commission’s 16 CFR, Part 255: “Guides Concerning the Use of Endorsements and Testimonials in Advertising.”"
+    "compliance": "This disclosure is provided in compliance with the Federal Trade Commission’s 16 CFR, Part 255: “Guides Concerning the Use of Endorsements and Testimonials in Advertising.”",
+    "lastUpdated": "Last updated: {date}"
   },
   "PrivacyPolicy": {
     "title": "Privacy Policy",
