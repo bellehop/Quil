@@ -1,56 +1,65 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Moon, Sparkles, Sun } from 'lucide-react';
-import { usePathname } from '@/i18n/navigation';
 
-type Theme = 'chocolate' | 'slate' | 'cream';
+type Theme = 'brown' | 'slate' | 'cream';
 
 export default function ThemeSwitcher() {
-  const [theme, setTheme] = useState<Theme>('chocolate');
-  const pathname = usePathname();
+  const [theme, setTheme] = useState<Theme>('slate');
+  const [mounted, setMounted] = useState(false);
+  const router = useRouter();
 
-  // Apply theme to html element
   const applyTheme = (newTheme: Theme) => {
-    document.documentElement.classList.remove('theme-slate-dark', 'theme-cream');
-    if (newTheme === 'slate') document.documentElement.classList.add('theme-slate-dark');
-    if (newTheme === 'cream') document.documentElement.classList.add('theme-cream');
+    const root = document.documentElement;
+    root.classList.remove('theme-slate-dark', 'theme-cream', 'theme-brown');
+    if (newTheme === 'slate') root.classList.add('theme-slate-dark');
+    if (newTheme === 'cream') root.classList.add('theme-cream');
+    if (newTheme === 'brown') root.classList.add('theme-brown');
   };
 
-  // Load saved theme on mount
   useEffect(() => {
-    const saved = localStorage.getItem('theme') as Theme | null;
-    if (saved) {
-      setTheme(saved);
-      applyTheme(saved);
+    const getCookie = (name: string) => {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop()?.split(';').shift();
+    };
+    const savedTheme = getCookie('theme') as Theme | undefined;
+    if (savedTheme && ['brown', 'slate', 'cream'].includes(savedTheme)) {
+      setTheme(savedTheme);
+      applyTheme(savedTheme);
     } else {
-      applyTheme('chocolate');
+      setTheme('slate');
+      applyTheme('slate');
     }
+    setMounted(true);
   }, []);
 
-  // Reapply theme on every route change (safety net)
-  useEffect(() => {
-    applyTheme(theme);
-  }, [pathname, theme]);
-
   const cycleTheme = () => {
-    const themes: Theme[] = ['chocolate', 'slate', 'cream'];
+    const themes: Theme[] = ['brown', 'slate', 'cream'];
     const currentIndex = themes.indexOf(theme);
     const nextIndex = (currentIndex + 1) % themes.length;
     const newTheme = themes[nextIndex];
 
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+    document.cookie = `theme=${newTheme};path=/;max-age=31536000`;
     applyTheme(newTheme);
+    setTheme(newTheme);
+    router.refresh();
   };
 
   const getIcon = () => {
     switch (theme) {
-      case 'chocolate': return <Moon className="w-5 h-5" />;
+      case 'brown': return <Moon className="w-5 h-5" />;
       case 'slate': return <Sparkles className="w-5 h-5" />;
       case 'cream': return <Sun className="w-5 h-5" />;
     }
   };
+
+  // Return a placeholder of the same size to prevent layout shift
+  if (!mounted) {
+    return <div className="w-10 h-10" />;
+  }
 
   return (
     <button

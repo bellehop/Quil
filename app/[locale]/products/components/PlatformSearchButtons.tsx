@@ -2,16 +2,21 @@
 import { useState } from 'react'
 import { ExternalLink, Search, ChevronDown, ChevronUp, Globe } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+
 interface PlatformSearchButtonsProps {
   productTitle: string
+  showTopBorder?: boolean
 }
+
 export default function PlatformSearchButtons({
-  productTitle
+  productTitle,
+  showTopBorder = true
 }: PlatformSearchButtonsProps) {
   const t = useTranslations('PlatformSearch')
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [showLazadaOptions, setShowLazadaOptions] = useState(false)
   const encodedTitle = encodeURIComponent(productTitle)
+
   const platforms = [
     {
       name: 'AliExpress',
@@ -26,6 +31,7 @@ export default function PlatformSearchButtons({
       searchUrl: `https://www.temu.com/search_result.html?search_key=${encodedTitle}`
     }
   ]
+
   const lazadaCountries = [
     { domain: 'lazada.sg', name: t('singapore') },
     { domain: 'lazada.co.id', name: t('indonesia') },
@@ -34,11 +40,12 @@ export default function PlatformSearchButtons({
     { domain: 'lazada.co.th', name: t('thailand') },
     { domain: 'lazada.com.my', name: t('malaysia') }
   ]
+
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen)
   const toggleLazadaOptions = () => setShowLazadaOptions(!showLazadaOptions)
+
   return (
-    <div className="mt-8 pt-8 border-t border-border-light">
-      {/* Main dropdown button – improved mobile styling */}
+    <div className={showTopBorder ? 'mt-8 pt-8 border-t border-border-light' : ''}>
       <button
         onClick={toggleDropdown}
         className="flex items-center justify-between w-full p-3 sm:p-4 bg-surface-hover hover:bg-surface-active rounded-lg border border-border-light transition-all duration-200 hover:border-border-light"
@@ -60,6 +67,7 @@ export default function PlatformSearchButtons({
           )}
         </div>
       </button>
+
       {isDropdownOpen && (
         <div className="mt-4 p-3 sm:p-5 bg-surface-hover rounded-lg border border-border-light shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">

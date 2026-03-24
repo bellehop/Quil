@@ -13,7 +13,7 @@ import AffiliateLinks from "../components/AffiliateLinks"
 import PlatformSearchButtons from "../components/PlatformSearchButtons"
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/metadata'
-import Image from 'next/image' // 👈 1. ADD THIS IMPORT
+import Image from 'next/image'
 
 function getPrimarySpecId(specs: any[]): string | null {
   if (!specs.length) return null
@@ -203,7 +203,10 @@ export default async function ProductDetail({
                   <AffiliateLinks links={activeSpec.affiliate_links} />
                 </div>
               )}
-              <PlatformSearchButtons productTitle={product.title} />
+              <PlatformSearchButtons 
+                productTitle={product.title} 
+                showTopBorder={activeSpec.affiliate_links && activeSpec.affiliate_links.length > 0}
+              />
             </div>
           </div>
 
@@ -312,7 +315,10 @@ export default async function ProductDetail({
                 <AffiliateLinks links={activeSpec.affiliate_links} />
               </div>
             )}
-            <PlatformSearchButtons productTitle={product.title} />
+            <PlatformSearchButtons 
+              productTitle={product.title} 
+              showTopBorder={activeSpec.affiliate_links && activeSpec.affiliate_links.length > 0}
+            />
           </div>
 
         </div>

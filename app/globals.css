@@ -1,45 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  /* Backgrounds */
-  --color-background: #271d1d;
-  --color-surface: #3a2c2c;
-  --color-surface-hover: #463737;
-  --color-surface-active: #5a4848;
-  --color-header: #1D120D;
-  --color-foreground: #FDEDD6;
-  --color-muted: #b0b0b0;
-  --color-primary: #e26139;
-  --color-primary-hover: #d4532e;
-  --color-selected: var(--color-primary);
-  --color-selected-hover: var(--color-primary-hover);
-  --color-border: #463737;
-  --color-border-light: #5a4848;
-
-  /* Special Filter Badges – RGB + text */
-  --color-filter-fragrance-rgb: 16, 185, 129;   /* green-500 */
-  --color-filter-sulfate-rgb: 59, 130, 246;     /* blue-500 */
-  --color-filter-silicone-rgb: 168, 85, 247;    /* purple-500 */
-  --color-filter-opacity: 0.3;                   /* translucent */
-  --color-filter-fragrance-text: #10B981;        /* green-500 */
-  --color-filter-sulfate-text: #3B82F6;          /* blue-500 */
-  --color-filter-silicone-text: #A855F7;         /* purple-500 */
-
-  /* Inactive filter button styles (used in SpecialFilters) */
-  --color-inactive-bg: #5a4848;
-  --color-inactive-border: #5a4848;
-  --color-inactive-text: #FDEDD6;
-
-  /* Active checkbox solid colors */
-  --color-check-fragrance: #10B981;
-  --color-check-sulfate: #3B82F6;
-  --color-check-silicone: #A855F7;
-
-  --font-sans: 'Inter', system-ui, sans-serif;
-}
-
-/* Slate Dark Theme */
-.theme-slate-dark {
+  /* DEFAULT THEME: SLATE DARK 
+     (Putting these here ensures the first paint is already dark gray) */
   --color-background: #171717;
   --color-surface: #222222;
   --color-surface-hover: #2E2E2E;
@@ -63,12 +26,85 @@
   --color-filter-sulfate-text: #FFFFFF;
   --color-filter-silicone-text: #FFFFFF;
 
-  /* Inactive filter button – neutral gray (FIXES BROWN ISSUE) */
+  /* Inactive filter button – neutral gray */
   --color-inactive-bg: #3a3a3a;
   --color-inactive-border: #4a4a4a;
   --color-inactive-text: #CCCCCC;
 
   /* Active checkbox – vibrant */
+  --color-check-fragrance: #10B981;
+  --color-check-sulfate: #3B82F6;
+  --color-check-silicone: #A855F7;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Brown Dark Theme (Moved from default to a class) */
+.theme-brown {
+  --color-background: #271d1d;
+  --color-surface: #3a2c2c;
+  --color-surface-hover: #463737;
+  --color-surface-active: #5a4848;
+  --color-header: #1D120D;
+  --color-foreground: #FDEDD6;
+  --color-muted: #b0b0b0;
+  --color-primary: #e26139;
+  --color-primary-hover: #d4532e;
+  --color-selected: var(--color-primary);
+  --color-selected-hover: var(--color-primary-hover);
+  --color-border: #463737;
+  --color-border-light: #5a4848;
+
+  /* Special Filter Badges – RGB + text */
+  --color-filter-fragrance-rgb: 16, 185, 129;   /* green-500 */
+  --color-filter-sulfate-rgb: 59, 130, 246;     /* blue-500 */
+  --color-filter-silicone-rgb: 168, 85, 247;    /* purple-500 */
+  --color-filter-opacity: 0.3;                   /* translucent */
+  --color-filter-fragrance-text: #10B981;        /* green-500 */
+  --color-filter-sulfate-text: #3B82F6;          /* blue-500 */
+  --color-filter-silicone-text: #A855F7;         /* purple-500 */
+
+  /* Inactive filter button styles */
+  --color-inactive-bg: #5a4848;
+  --color-inactive-border: #5a4848;
+  --color-inactive-text: #FDEDD6;
+
+  /* Active checkbox solid colors */
+  --color-check-fragrance: #10B981;
+  --color-check-sulfate: #3B82F6;
+  --color-check-silicone: #A855F7;
+}
+
+/* Slate Dark Theme (This class now matches the default, so adding it causes 0 flash) */
+.theme-slate-dark {
+  /* These values are identical to the @theme defaults above. 
+     Keeping this class allows you to explicitly switch back if you ever change defaults. */
+  --color-background: #171717;
+  --color-surface: #222222;
+  --color-surface-hover: #2E2E2E;
+  --color-surface-active: #333333;
+  --color-header: #1F1F1F;
+  --color-foreground: #FFFFFF;
+  --color-muted: #A0A0A0;
+  --color-primary: #0093FF;
+  --color-primary-hover: #0077CC;
+  --color-secondary: #FF6F75;
+  --color-secondary-hover: #E05A60;
+  --color-border: #3B3B3B;
+  --color-border-light: #5B5B5B;
+
+  --color-filter-fragrance-rgb: 16, 185, 129;
+  --color-filter-sulfate-rgb: 59, 130, 246;
+  --color-filter-silicone-rgb: 168, 85, 247;
+  --color-filter-opacity: 0.3;
+  --color-filter-fragrance-text: #FFFFFF;
+  --color-filter-sulfate-text: #FFFFFF;
+  --color-filter-silicone-text: #FFFFFF;
+
+  --color-inactive-bg: #3a3a3a;
+  --color-inactive-border: #4a4a4a;
+  --color-inactive-text: #CCCCCC;
+
   --color-check-fragrance: #10B981;
   --color-check-sulfate: #3B82F6;
   --color-check-silicone: #A855F7;
@@ -88,21 +124,18 @@
   --color-border: #E1D7C1;
   --color-border-light: #F7EFDE;
 
-  /* Special Filter Badges – PASTEL colors, dark text */
   --color-filter-fragrance-rgb: 165, 214, 167;   /* #A5D6A7 */
   --color-filter-sulfate-rgb: 179, 157, 219;     /* #B39DDB */
   --color-filter-silicone-rgb: 255, 171, 145;    /* #FFAB91 */
-  --color-filter-opacity: 0.4;                    /* slightly transparent */
-  --color-filter-fragrance-text: #2E7D32;         /* dark green */
-  --color-filter-sulfate-text: #4527A0;           /* deep purple */
-  --color-filter-silicone-text: #BF360C;          /* deep orange */
+  --color-filter-opacity: 0.4;
+  --color-filter-fragrance-text: #2E7D32;
+  --color-filter-sulfate-text: #4527A0;
+  --color-filter-silicone-text: #BF360C;
 
-  /* Inactive filter button – light gray */
   --color-inactive-bg: #E0D6C5;
   --color-inactive-border: #CBBFA8;
   --color-inactive-text: #5D4E3C;
 
-  /* Active checkbox – slightly deeper pastels for visibility */
   --color-check-fragrance: #66BB6A;
   --color-check-sulfate: #9575CD;
   --color-check-silicone: #FF8A65;
@@ -111,8 +144,8 @@
 @layer base {
   html {
     color-scheme: dark light;
-    overflow-y: scroll;      /* Prevents layout jump – keep this */
-    /* scroll-behavior: smooth;  removed – this was causing the animated movement */
+    overflow-y: scroll;
+    scrollbar-gutter: stable; /* ADDED THIS */
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -123,7 +156,6 @@
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
-/* Skeleton pulse animation – optional, doesn't move the page */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }

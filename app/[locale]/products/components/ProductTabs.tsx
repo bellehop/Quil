@@ -47,21 +47,20 @@ export default function ProductTabs({
   const t = useTranslations('ProductTabs')
   const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'similar'>('description')
 
+  // Filter ingredients for the active spec
+  const visibleIngredients = ingredients.filter(ing =>
+    !ing.spec_id || ing.spec_id === activeSpec.id
+  )
+
+  // Build tabs dynamically, hiding empty ones
   const tabs = [
     { id: 'description', label: t('description') },
-    { id: 'ingredients', label: t('ingredients') },
+    ...(visibleIngredients.length > 0 ? [{ id: 'ingredients', label: t('ingredients') }] : []),
+    ...(whiteLabelAlternatives.length > 0 ? [{ id: 'similar', label: t('similar') }] : []),
   ]
-
-  if (whiteLabelAlternatives.length > 0) {
-    tabs.push({ id: 'similar', label: t('similar') })
-  }
 
   const isValidTab = tabs.find(t => t.id === activeTab)
   const finalActiveTab = isValidTab ? activeTab : tabs[0].id
-
-  const visibleIngredients = ingredients.filter(ing =>
-    !ing.spec_id || ing.spec_id === activeSpec.id
-  );
 
   return (
     <div className="bg-surface rounded-xl overflow-hidden border border-border shadow-sm">
@@ -82,7 +81,7 @@ export default function ProductTabs({
       </div>
 
       <div className="p-6">
-        {/* Description Tab - only ProductSpecsTable now */}
+        {/* Description Tab */}
         <div className={finalActiveTab === 'description' ? '' : 'hidden'}>
           <ProductSpecsTable
             product={{
@@ -97,10 +96,10 @@ export default function ProductTabs({
           />
         </div>
 
-        {/* Ingredients Tab - ingredients only */}
-        <div className={finalActiveTab === 'ingredients' ? '' : 'hidden'}>
-          <div>
-            {visibleIngredients.length > 0 ? (
+        {/* Ingredients Tab (only rendered if tab exists) */}
+        {visibleIngredients.length > 0 && (
+          <div className={finalActiveTab === 'ingredients' ? '' : 'hidden'}>
+            <div>
               <ul className="space-y-2">
                 {visibleIngredients.map((ingredient, index) => (
                   <li key={`${ingredient.name}-${index}`} className="flex items-start gap-3 py-2">
@@ -109,15 +108,13 @@ export default function ProductTabs({
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-foreground/70 italic">{t('noIngredients')}</p>
-            )}
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Similar Items Tab - unchanged */}
-        <div className={finalActiveTab === 'similar' ? '' : 'hidden'}>
-          {whiteLabelAlternatives.length > 0 && (
+        {/* Similar Items Tab (only rendered if tab exists) */}
+        {whiteLabelAlternatives.length > 0 && (
+          <div className={finalActiveTab === 'similar' ? '' : 'hidden'}>
             <div className="space-y-6">
               <p className="text-foreground/90 mb-4">
                 {t('similarIntro')}
@@ -137,8 +134,8 @@ export default function ProductTabs({
                 ))}
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   )

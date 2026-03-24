@@ -3,11 +3,14 @@ import HeaderLogo from './HeaderLogo';
 import ThemeSwitcher from './ThemeSwitcher';
 import ShareButton from './ShareButton';
 import MobileSearchOverlay from './MobileSearchOverlay';
+import LanguageSwitcher from './LanguageSwitcher'; // new import
 import { Suspense } from 'react';
+
 interface HeaderBarProps {
   logoSize?: 'sm' | 'md' | 'lg';
   showLogo?: boolean;
 }
+
 export default function HeaderBar({ logoSize = 'lg', showLogo = true }: HeaderBarProps) {
   const sizeConfig = {
     sm: { container: 'w-48 h-12' },
@@ -15,6 +18,7 @@ export default function HeaderBar({ logoSize = 'lg', showLogo = true }: HeaderBa
     lg: { container: 'w-64 h-16' },
   };
   const config = sizeConfig[logoSize];
+
   return (
     <nav className="w-full bg-header border-b border-border shadow-sm relative">
       {/* Multi‑color hedgehog pattern */}
@@ -47,6 +51,7 @@ export default function HeaderBar({ logoSize = 'lg', showLogo = true }: HeaderBa
             <MobileSearchOverlay />
           </Suspense>
           <ShareButton />
+          <LanguageSwitcher />   {/* new – language switcher */}
           <ThemeSwitcher />
         </div>
       </div>
