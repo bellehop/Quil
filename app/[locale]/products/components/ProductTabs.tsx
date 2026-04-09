@@ -3,13 +3,11 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import ProductSpecsTable from './ProductSpecsTable'
 import SimilarItemResult from './SimilarItemResult'
-
 interface Ingredient {
   name: string
   order: number | null
   spec_id?: string | null
 }
-
 interface WhiteLabelItem {
   id: string
   title: string
@@ -18,7 +16,6 @@ interface WhiteLabelItem {
   primary_spec_id: string | null
   product_types?: string[]
 }
-
 interface ProductTabsProps {
   product: any
   activeSpec: any
@@ -31,7 +28,6 @@ interface ProductTabsProps {
   siliconeFree?: boolean
   unit?: 'metric' | 'imperial'
 }
-
 export default function ProductTabs({
   product,
   activeSpec,
@@ -46,22 +42,22 @@ export default function ProductTabs({
 }: ProductTabsProps) {
   const t = useTranslations('ProductTabs')
   const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'similar'>('description')
-
+  
+  // ✅ 1. ADD THIS STATE VARIABLE
+  const [showAllSimilar, setShowAllSimilar] = useState(false)
   // Filter ingredients for the active spec
   const visibleIngredients = ingredients.filter(ing =>
     !ing.spec_id || ing.spec_id === activeSpec.id
   )
-
   // Build tabs dynamically, hiding empty ones
   const tabs = [
     { id: 'description', label: t('description') },
     ...(visibleIngredients.length > 0 ? [{ id: 'ingredients', label: t('ingredients') }] : []),
     ...(whiteLabelAlternatives.length > 0 ? [{ id: 'similar', label: t('similar') }] : []),
   ]
-
-  const isValidTab = tabs.find(t => t.id === activeTab)
+  // ✅ 2. FIX: Changed `t =>` to `tab =>` to prevent shadowing the `useTranslations` variable
+  const isValidTab = tabs.find(tab => tab.id === activeTab)
   const finalActiveTab = isValidTab ? activeTab : tabs[0].id
-
   return (
     <div className="bg-surface rounded-xl overflow-hidden border border-border shadow-sm">
       <div className="flex border-b border-border">
@@ -79,7 +75,6 @@ export default function ProductTabs({
           </button>
         ))}
       </div>
-
       <div className="p-6">
         {/* Description Tab */}
         <div className={finalActiveTab === 'description' ? '' : 'hidden'}>
@@ -95,7 +90,6 @@ export default function ProductTabs({
             unit={unit}
           />
         </div>
-
         {/* Ingredients Tab (only rendered if tab exists) */}
         {visibleIngredients.length > 0 && (
           <div className={finalActiveTab === 'ingredients' ? '' : 'hidden'}>
@@ -111,28 +105,37 @@ export default function ProductTabs({
             </div>
           </div>
         )}
-
-        {/* Similar Items Tab (only rendered if tab exists) */}
+        {/* ✅ 3. ADD THE UPDATED SIMILAR ITEMS TAB HERE */}
         {whiteLabelAlternatives.length > 0 && (
           <div className={finalActiveTab === 'similar' ? '' : 'hidden'}>
             <div className="space-y-6">
               <p className="text-foreground/90 mb-4">
-                {t('similarIntro')}
+                {t('similarIntro', { count: whiteLabelAlternatives.length })}
               </p>
               <div className="space-y-4">
-                {whiteLabelAlternatives.map((item) => (
-                  <SimilarItemResult
-                    key={item.id}
-                    item={item}
-                    search={q || ''}
-                    types={type || []}
-                    fragranceFree={fragranceFree || false}
-                    sulfateFree={sulfateFree || false}
-                    siliconeFree={siliconeFree || false}
-                    unit={unit}
-                  />
-                ))}
+                {whiteLabelAlternatives
+                  .slice(0, showAllSimilar ? undefined : 5)
+                  .map((item) => (
+                    <SimilarItemResult
+                      key={item.id}
+                      item={item}
+                      search={q || ''}
+                      types={type || []}
+                      fragranceFree={fragranceFree || false}
+                      sulfateFree={sulfateFree || false}
+                      siliconeFree={siliconeFree || false}
+                      unit={unit}
+                    />
+                  ))}
               </div>
+              {whiteLabelAlternatives.length > 5 && (
+                <button
+                  onClick={() => setShowAllSimilar(!showAllSimilar)}
+                  className="mt-4 text-primary hover:text-primary-hover font-medium transition-colors"
+                >
+                  {showAllSimilar ? t('showLess') : t('showMore')}
+                </button>
+              )}
             </div>
           </div>
         )}

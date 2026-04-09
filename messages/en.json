@@ -115,7 +115,9 @@
     "description": "Description",
     "similar": "Similar Items",
     "noIngredients": "No ingredients listed for this product.",
-    "similarIntro": "Similar products from other brands:"
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "similarIntro": "{count, plural, one {# similar product found} other {# similar products found}}"
   },
   "ProductUpdateBanner": {
     "updateAvailable": "Update Available",

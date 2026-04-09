@@ -4,6 +4,7 @@ import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
 import ViewToggle from "./components/ViewToggle"
 import MobileFilterDrawer from "./components/MobileFilterDrawer"
+
 import { getProductTypes } from '@/lib/product-types'
 import { getTranslations } from 'next-intl/server'
 const ITEMS_PER_PAGE = 12
@@ -63,7 +64,8 @@ export default async function ProductsPage({
     if (siliconeFree) activeFilters.push(tFilters('siliconeFree'))
     const filterText = activeFilters.join(', ')
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">        
         {/* Header: stacked on mobile, row on desktop */}
         <div className="flex flex-col gap-8 lg:gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">
           <h1 
@@ -87,6 +89,7 @@ export default async function ProductsPage({
               </span>
             )}
           </h1>
+          
           {/* Controls spread on mobile, grouped right on desktop */}
           <div className="flex justify-between lg:justify-end items-center w-full lg:w-auto gap-2">
             <MobileFilterDrawer
@@ -145,6 +148,7 @@ export default async function ProductsPage({
                 />
               ))}
             </div>
+            
             {totalPages > 1 && (
               <div className="mt-12">
                 <Pagination
