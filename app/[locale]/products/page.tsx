@@ -1,14 +1,21 @@
+import type { Metadata } from 'next';
 import { supabase } from "@/lib/supabase"
 import SearchAndFilter from "./components/SearchAndFilter"
 import Pagination from "./components/Pagination"
 import ProductResult from "./components/ProductResult"
 import ViewToggle from "./components/ViewToggle"
 import MobileFilterDrawer from "./components/MobileFilterDrawer"
-
 import { getProductTypes } from '@/lib/product-types'
 import { getTranslations } from 'next-intl/server'
 const ITEMS_PER_PAGE = 12
 export const revalidate = 300
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Products' });
+  return {
+    title: t('title'), // This will automatically become "Products | Quillabel"
+  };
+}
 export default async function ProductsPage({
   params,
   searchParams
@@ -64,7 +71,6 @@ export default async function ProductsPage({
     if (siliconeFree) activeFilters.push(tFilters('siliconeFree'))
     const filterText = activeFilters.join(', ')
     return (
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">        
         {/* Header: stacked on mobile, row on desktop */}
         <div className="flex flex-col gap-8 lg:gap-4 lg:flex-row lg:items-center lg:justify-between mb-8">

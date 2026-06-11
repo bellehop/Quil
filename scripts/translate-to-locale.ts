@@ -34,9 +34,25 @@ async function run() {
 
   console.log(`Found ${products.length} products.`)
 
+  // --- NEW: Fetch existing translations so we can skip them ---
+  const { data: existingTranslations } = await supabase
+    .from('product_translations')
+    .select('product_id')
+    .eq('locale', targetLocale);
+    
+  const translatedProductIds = new Set(existingTranslations?.map(t => t.product_id) || []);
+  // ------------------------------------------------------------
+
   for (const [index, product] of products.entries()) {
     try {
       if (!product.title) continue
+
+      // --- NEW: Skip logic ---
+      if (translatedProductIds.has(product.id)) {
+        console.log(`⏭️ Skipping ${product.id} – already translated to ${targetLocale}`);
+        continue;
+      }
+      // -----------------------
 
       console.log(
         `[${index + 1}/${products.length}] Translating ID: ${product.id} - ${product.title.substring(0, 30)}...`
@@ -59,7 +75,7 @@ async function run() {
           {
             product_id: product.id,
             locale: targetLocale,
-            title: titleResult.text, // Now TypeScript knows .text exists
+            title: titleResult.text,
             description: descriptionText,
             updated_at: new Date().toISOString()
           },

@@ -3,13 +3,33 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { ChevronDown, Globe } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
-import { routing } from '@/i18n/routing'; // Imports your locales automatically
-// Simple map for display names
+import { routing } from '@/i18n/routing';
+
 const languageNames: Record<string, string> = {
   en: 'English',
-  zh: '中文',
-  // Add other names here when you re-enable them (e.g., es: 'Español')
+  ar: 'العربية',
+  cs: 'Čeština',
+  de: 'Deutsch',
+  es: 'Español',
+  et: 'Eesti',
+  fi: 'Suomi',
+  fr: 'Français',
+  hu: 'Magyar',
+  id: 'Bahasa Indonesia',
+  it: 'Italiano',
+  ja: '日本語',
+  ko: '한국어',
+  nl: 'Nederlands',
+  no: 'Norsk (bokmål)',
+  pl: 'Polski',
+  pt: 'Português (Europeu)',
+  ru: 'Русский',
+  sv: 'Svenska',
+  tr: 'Türkçe',
+  vi: 'Tiếng Việt',
+  zh: '中文 (简体)',
 };
+
 export default function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
@@ -17,10 +37,8 @@ export default function LanguageSwitcher() {
   const currentLocale = useLocale();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  // If you only have 1 locale in routing.ts, we can hide the dropdown entirely
-  // or just let it show the single option. Hiding is cleaner.
   const availableLocales = routing.locales;
-  
+
   const switchLanguage = (locale: string) => {
     if (locale === currentLocale) {
       setIsOpen(false);
@@ -29,7 +47,7 @@ export default function LanguageSwitcher() {
     router.push(pathname, { locale });
     setIsOpen(false);
   };
-  // Close dropdown when clicking outside
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -45,10 +63,11 @@ export default function LanguageSwitcher() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isOpen]);
-  // Optional: Don't render the switcher at all if there is only 1 language configured
+
   if (availableLocales.length <= 1) {
-    return null; 
+    return null;
   }
+
   return (
     <div className="relative">
       <button
@@ -63,7 +82,7 @@ export default function LanguageSwitcher() {
       {isOpen && (
         <div
           ref={dropdownRef}
-          className="absolute right-0 mt-2 w-40 bg-surface rounded-xl border border-border shadow-lg p-2 z-50"
+          className="absolute right-0 mt-2 w-48 bg-surface rounded-xl border border-border shadow-lg p-2 z-50 max-h-60 overflow-y-auto"
         >
           {availableLocales.map((locale) => (
             <button

@@ -1,78 +1,78 @@
 {
   "Home": {
-    "title": "Çeşitli saç bakım ürünlerini arayın, filtreleyin ve karşılaştırın.",
-    "searchPlaceholder": "Ürün ara...",
-    "tagline1": "Çeşitli saç bakım ürünlerini arayın, filtreleyin ve karşılaştırın.",
-    "tagline2": "Detaylı özelliklere, içerik listelerine, boyut seçeneklerine göz atın,",
-    "tagline3": "içermeyen ürün tercihleri ve daha fazlası.",
-    "tagline4": "Etkili arama için gelişmiş bir ürün dizini."
+    "title": "Çeşitli saç ürünlerini arayın, filtreleyin ve karşılaştırın.",
+    "searchPlaceholder": "Ürünleri arayın...",
+    "tagline1": "Çeşitli saç ürünlerini arayın, filtreleyin ve karşılaştırın.",
+    "tagline2": "Ayrıntılı teknik özelliklere, içerik listelerine, boyut seçeneklerine göz atın,",
+    "tagline3": "ücretsiz tercihler ve daha fazlası.",
+    "tagline4": "Etkili arama için gelişmiş bir ürün indeksi."
   },
   "Product": {
     "viewDetails": "Detayları Görüntüle",
-    "noImage": "Resim Yok"
+    "noImage": "Resim yok"
   },
   "Filters": {
-    "fragranceFree": "Parfümsüz",
-    "sulfateFree": "Sülfat İçermez",
-    "siliconeFree": "Silikon İçermez",
+    "fragranceFree": "Kokusuz",
+    "sulfateFree": "Sülfatsız",
+    "siliconeFree": "Silikonsuz",
     "specialFiltersLabel": "Özel Filtreler"
   },
   "Footer": {
     "copyright": "© {year} Quillabel. Tüm hakları saklıdır.",
-    "affiliateDisclosure": "Bu sitedeki bazı bağlantılar satış ortaklığı bağlantılarıdır.",
-    "learnMore": "Daha Fazla Bilgi",
+    "affiliateDisclosure": "Bu sitedeki bazı bağlantılar bağlı kuruluş bağlantılarıdır.",
+    "learnMore": "Daha fazla bilgi edinin",
     "disclaimer": "Ürün adları, logolar ve markalar ilgili sahiplerinin ticari markalarıdır.",
     "privacyPolicy": "Gizlilik Politikası",
-    "termsOfService": "Hizmet Şartları"
+    "termsOfService": "Hizmet Koşulları"
   },
   "ProductTypeFilter": {
-    "title": "Ürün Türüne Göre Göz At",
-    "noTypes": "Kullanılabilir ürün türü yok",
-    "selected": "Seçilen: {types}",
-    "clearAll": "Tümünü temizle"
+    "title": "Ürün Türlerine Göre Arama",
+    "noTypes": "Mevcut ürün türü yok",
+    "selected": "{count} seçildi: {types}",
+    "clearAll": "Tümünü Temizle"
   },
   "Products": {
     "title": "Ürünler",
     "titleWithFilter": "{filter} Ürünler",
     "titleWithSearch": "\"{search}\" ile eşleşen ürünler",
-    "titleWithFilterAndSearch": "{filter} - \"{search}\" ile eşleşen ürünler",
-    "productsFound": "({count} ürün bulundu)",
+    "titleWithFilterAndSearch": "{filter} \"{search}\" ile eşleşen ürünler",
+    "productsFound": " ({count} ürün bulundu)",
     "noProducts": "Filtrelerinizle eşleşen ürün yok",
     "noProductsDefault": "Ürün bulunamadı",
     "connectionError": "Bağlantı Hatası",
     "connectionErrorMessage": "Ürünler yüklenemedi. Lütfen internet bağlantınızı kontrol edin.",
-    "refreshHint": "Bağlantı yeniden sağlandığında sayfayı yenileyin."
+    "refreshHint": "Bağlantınız yeniden sağlandığında sayfayı yenileyin."
   },
   "ProductTypes": {
     "Hair Mask": "Saç Maskesi",
     "Hair Gel": "Saç Jölesi",
     "Hair Cream": "Saç Kremi",
-    "Hair Wax": "Saç Mumu",
+    "Hair Wax": "Saç Ağdası",
     "Leave-In Conditioner": "Durulanmayan Saç Kremi",
     "Heat Protectant": "Isı Koruyucu",
     "Dry Shampoo": "Kuru Şampuan",
-    "Mousse": "Köpük",
+    "Mousse": "Mousse",
     "Pomade": "Pomad",
-    "Hair Butter": "Saç Balmı",
+    "Hair Butter": "Saç Yağı",
     "Hair Oil": "Saç Yağı",
     "Shampoo": "Şampuan",
-    "Edge Control Gel": "Saç Çizgisi Kontrol Jeli",
-    "Hair Treatment": "Saç Bakım Tedavisi",
+    "Edge Control Gel": "Kenar Kontrol Jeli",
+    "Hair Treatment": "Saç Tedavisi",
     "Styling Spray": "Şekillendirici Sprey",
     "Hair Conditioner": "Saç Kremi",
-    "Hair Serum": "Serum"
+    "Hair Serum": "Saç Serumu"
   },
   "ProductDetail": {
     "unavailable": "Ürün Mevcut Değil",
     "unavailableMessage": "Bu ürün kaldırılmış olabilir.",
-    "browseAll": "Tüm Ürünlere Göz At",
-    "errorTitle": "Bir Hata Oluştu",
+    "browseAll": "Tüm Ürünlere Gözat",
+    "errorTitle": "Bir şeyler ters gitti",
     "errorMessage": "Bu ürünü yükleyemedik. Lütfen daha sonra tekrar deneyin.",
     "backToProducts": "Ürünlere Geri Dön",
-    "noImage": "Resim Yok"
+    "noImage": "Resim Mevcut Değil"
   },
   "Common": {
-    "search": "Ara",
+    "search": "Arama",
     "submit": "Gönder",
     "cancel": "İptal",
     "reset": "Sıfırla",
@@ -83,29 +83,31 @@
     "close": "Kapat",
     "products": "Ürünler",
     "viewDetails": "Detayları Görüntüle",
-    "noImage": "Resim Yok",
-    "error": "Bir Hata Oluştu",
-    "productSearchPlaceholder": "Ürün adı veya markaya göre ara...",
+    "noImage": "Resim yok",
+    "error": "Bir şeyler ters gitti",
+    "productSearchPlaceholder": "Ürün adı veya markaya göre arama yapın...",
+    "searchHint": "Aramaya başlamak için bir marka veya ürün adı yazın...",
     "activeFilters": "Aktif Filtreler",
-    "clearAll": "Tümünü Temizle",
-    "browseProducts": "Ürünlere Göz At",
+    "clearAll": "Tümünü temizle",
+    "browseProducts": "Ürünlere Gözat",
     "na": "N/A",
     "standard": "Standart",
-    "store": "Mağaza"
+    "store": "Mağaza",
+    "clear": "Clear"
   },
   "Pagination": {
     "previous": "Önceki",
     "next": "Sonraki",
-    "pageInfo": "Sayfa {current} / {total}"
+    "pageInfo": "Sayfa {total}'in {current}'i"
   },
   "SizeSelector": {
-    "selectSize": "Boyut Seç",
+    "selectSize": "Boyut Seçiniz",
     "size": "Boyut",
     "unit": "Birim",
     "metric": "Metrik",
     "imperial": "İmparatorluk",
     "unitSystem": "Birim Sistemi",
-    "selectVariant": "Varyant Seç"
+    "selectVariant": "Varyant Seçiniz"
   },
   "ProductTabs": {
     "ingredients": "İçindekiler",
@@ -113,38 +115,37 @@
     "details": "Detaylar",
     "description": "Açıklama",
     "similar": "Benzer Ürünler",
-    "noIngredients": "Bu ürün için içindekiler listelenmemiş.",
-    "similarIntro": "Diğer markalardan benzer ürünler:"
+    "noIngredients": "Bu ürün için listelenmiş içerik yok.",
+    "showMore": "Daha fazla göster",
+    "showLess": "Daha az göster",
+    "similarIntro": "{count, plural, one {# benzer ürün bulundu} other {# benzer ürün bulundu}}"
   },
   "ProductUpdateBanner": {
     "updateAvailable": "Güncelleme Mevcut",
     "viewUpdate": "Güncellemeyi Görüntüle",
-    "updateMessage": "{productTitle} için yeni bir güncelleme mevcut. Son değişiklikleri görmek için yenileyin.",
-    "apply": "Uygula"
-  },
-  "BackButton": {
-    "back": "Sonuçlara Geri Dön"
+    "updateMessage": "ProductTitle} için yeni bir güncelleme mevcut. En son değişiklikleri görmek için yenileyin.",
+    "apply": "Başvurmak"
   },
   "SearchAndFilter": {
-    "filterByTypeLabel": "Türe Göre Filtrele (Tıklandığında otomatik uygulanır)"
+    "filterByTypeLabel": "Ürün Türlerine Göre Arama (Tıklandığında Otomatik Uygula)"
   },
   "ProductSpecs": {
     "productDetails": "Ürün Detayları",
-    "type": "Tür",
+    "type": "Ürün Tipi",
     "size": "Boyut",
     "brand": "Marka",
-    "application": "Kullanım",
-    "seePackaging": "Ambalajı Gör",
-    "whereToBuy": "Nereden Satın Alınır",
+    "application": "Uygulama",
+    "seePackaging": "Ambalaja bakın",
+    "whereToBuy": "Nereden Alınır",
     "clickToVisit": "Mağazayı ziyaret etmek için tıklayın",
-    "shopNow": "Şimdi Satın Al",
-    "showLess": "Daha Az Göster",
-    "showMore": "{count} Daha Göster...",
-    "affiliateNote1": "✓ Bunlar doğrudan satış ortaklığı bağlantılarıdır; satın aldığınızda sitemizi desteklerler.",
-    "affiliateNote2": "✓ Her bağlantı farklı satıcı, fiyat veya kargo seçeneklerine sahip olabilir."
+    "shopNow": "Şimdi Alışveriş Yapın",
+    "showLess": "Daha az göster",
+    "showMore": "Show {count} more...",
+    "affiliateNote1": "✓ Bunlar, satın aldığınızda sitemizi destekleyen doğrudan bağlı kuruluş bağlantılarıdır.",
+    "affiliateNote2": "✓ Her bağlantıda farklı satıcılar, fiyatlar veya gönderim seçenekleri olabilir."
   },
   "SimilarItemResult": {
-    "noImage": "Resim Yok",
+    "noImage": "Resim yok",
     "brandLabel": "Marka:",
     "viewDetails": "Detayları Görüntüle"
   },
@@ -154,12 +155,12 @@
     "imperial": "İmparatorluk"
   },
   "PlatformSearch": {
-    "searchOnPlatforms": "Diğer Platformlarda Ara",
+    "searchOnPlatforms": "Diğer Platformlarda Arama",
     "show": "Göster",
     "hide": "Gizle",
     "platforms": "platformlar",
-    "lazadaChooseCountry": "Lazada (Ülke Seçin)",
-    "searchTitle": "{platform} üzerinde \"{product}\" ara",
+    "lazadaChooseCountry": "Lazada (Ülke Seçiniz)",
+    "searchTitle": "{platform} üzerinde \"{product}\" araması yapın",
     "singapore": "Singapur",
     "indonesia": "Endonezya",
     "philippines": "Filipinler",
@@ -168,64 +169,69 @@
     "malaysia": "Malezya"
   },
   "AffiliateDisclosure": {
-    "title": "Satış Ortaklığı Bildirimi",
-    "paragraph1": "Quillabel, ürünlerin reklamını yaparak ve bağlantı vererek reklam ücreti kazanma imkânı sağlayan çeşitli satış ortaklığı programlarına katılmaktadır. Bu şirketlere trafik ve iş yönlendirdiğimiz için tazminat alıyoruz.",
+    "title": "Ortaklık Açıklaması",
+    "intro": "Quillabel, sitelerin ürünlere reklam vererek ve bağlantı kurarak reklam ücretleri kazanmaları için bir araç sağlamak üzere tasarlanmış çeşitli bağlı kuruluş reklam programlarının bir katılımcısıdır. Bu şirketlere trafik ve iş yönlendirdiğimiz için tazminat alıyoruz.",
     "howItWorksTitle": "Nasıl Çalışır",
-    "howItWorksText": "Bu sitedeki bir satış ortaklığı bağlantısına tıklayıp satın alma yaptığınızda, küçük bir komisyon alabiliriz — **size ek bir maliyet olmadan**. Bu, Quillabel'in bakımına ve geliştirilmesine yardımcı olur.",
+    "howItWorksText": "Bu sitedeki bir satış ortağı bağlantısına tıkladığınızda ve bir satın alma işlemi yaptığınızda, size hiçbir ek ücret ödemeden küçük bir komisyon alabiliriz. Bu, Quillabel'in bakımını ve geliştirilmesini desteklemeye yardımcı olur.",
     "transparencyTitle": "Şeffaflık",
-    "transparencyText": "Önerilerimiz gerçek ürün bilgilerine ve kullanıcı araştırmalarına dayanmaktadır. Satış ortaklığı ilişkilerinin listelediğimiz ürünleri veya sağladığımız bilgileri etkilemesine izin vermiyoruz. Tüm ifade edilen görüşler bize aittir.",
+    "transparencyText": "Önerilerimiz gerçek ürün bilgilerine ve kullanıcı araştırmalarına dayanmaktadır. Satış ortaklığı ilişkilerinin listelediğimiz ürünleri veya sağladığımız bilgileri etkilemesine izin vermeyiz. İfade edilen tüm görüşler bize aittir.",
     "trademarkNoticeTitle": "Ticari Marka Bildirimi",
-    "trademarkNoticeText": "Bu sitede bahsedilen tüm ürün adları, logolar ve markalar ilgili sahiplerinin mülkiyetindedir. Bunlara atıfta bulunmak, onay veya bağlantı anlamına gelmez.",
-    "compliance": "Bu bildirim, Federal Ticaret Komisyonu'nun 16 CFR, Kısım 255: \"Reklamlarda Onay ve Tanıklıkların Kullanımına İlişkin Kılavuzlar\" uyarınca sağlanmaktadır."
+    "trademarkNoticeText": "Bu sitede adı geçen tüm ürün adları, logolar ve markalar ilgili sahiplerinin mülkiyetindedir. Bunlara yapılan atıflar onay veya bağlılık anlamına gelmez.",
+    "compliance": "Bu açıklama, Federal Ticaret Komisyonu'nun 16 CFR, Bölüm 255: \"Reklamlarda Onayların ve Referansların Kullanımına İlişkin Kılavuzlar\" ile uyumlu olarak sağlanmaktadır.",
+    "lastUpdated": "Son güncelleme: {date}"
   },
   "PrivacyPolicy": {
     "title": "Gizlilik Politikası",
     "lastUpdated": "Son güncelleme: {date}",
     "backToHome": "← Ana Sayfaya Dön",
     "introductionTitle": "1. Giriş",
-    "introductionText": "Quillabel'e hoş geldiniz. Gizliliğiniz bizim için önemlidir. Bu politika, hangi bilgileri topladığımızı, bunları nasıl kullandığımızı ve haklarınızı açıklar. Web sitemizi kullanarak, burada açıklanan uygulamaları kabul etmiş olursunuz.",
+    "introductionText": "Quillabel'e hoş geldiniz. Gizliliğiniz bizim için önemlidir. Bu politika hangi bilgileri topladığımızı, bunları nasıl kullandığımızı ve haklarınızı açıklamaktadır. Web sitemizi kullanarak, burada açıklanan uygulamaları kabul etmiş olursunuz.",
     "collectTitle": "2. Hangi Bilgileri Topluyoruz",
-    "collectLead": "Sitemizi işletmek ve iyileştirmek için minimum bilgi topluyoruz:",
-    "collectItem1": "**Anonimleştirilmiş kullanım verileri** – sayfa görüntüleme, tarayıcı türü ve ekran boyutu gibi – ziyaretçilerin sitemizle nasıl etkileşim kurduğunu anlamak için. Bu veriler sizi tanımlamak için kullanılamaz.",
-    "collectItem2": "**Çerez yok, kişisel tanımlayıcı yok, IP depolama yok.** Cihazınızda bilgi depolayan herhangi bir izleme teknolojisi kullanmıyoruz.",
-    "collectNote": "Ad, e‑posta adresi, posta adresi, telefon numarası, ödeme bilgileri veya diğer kişisel olarak tanımlanabilir bilgileri toplamıyoruz.",
+    "collectLead": "Sitemizi işletmek ve geliştirmek için asgari düzeyde bilgi topluyoruz:",
+    "collectItem1": "Ziyaretçilerin sitemizle nasıl etkileşimde bulunduğunu anlamak için sayfa görüntülemeleri, tarayıcı türü ve ekran boyutu gibi **Anonimleştirilmiş kullanım verileri**. Bu veriler sizi tanımlamak için kullanılamaz.",
+    "collectItem2": "**Kişisel tanımlayıcı yok, IP depolama yok ** Kişisel olarak tanımlanabilir herhangi bir bilgi saklamıyoruz.",
+    "collectNote": "İsimler, e-posta adresleri, posta adresleri, telefon numaraları, ödeme bilgileri veya diğer kişisel olarak tanımlanabilir bilgileri **toplamıyoruz**.",
     "useTitle": "3. Bilgileri Nasıl Kullanıyoruz",
-    "useText": "Anonimleştirilmiş veriler yalnızca web sitemizi iyileştirmek için kullanılır – örneğin hangi ürünlerin popüler olduğunu ve kullanıcıların sitede nasıl gezindiğini görmek için. Bunları pazarlama, profilleme veya otomatik karar verme için kullanmıyoruz.",
+    "useText": "Anonimleştirilmiş veriler yalnızca web sitemizi geliştirmek için kullanılır - örneğin, hangi ürünlerin popüler olduğunu ve kullanıcıların sitede nasıl gezindiğini görmek için. Pazarlama, profil oluşturma veya otomatik karar verme için kullanmıyoruz.",
     "affiliateLinksTitle": "4. Satış Ortaklığı Bağlantıları",
-    "affiliateLinksText": "Quillabel'deki bazı bağlantılar satış ortaklığı bağlantılarıdır. Tıklayıp satın alırsanız, size ek bir maliyet olmaksızın küçük bir komisyon kazanabiliriz. Bu, <affiliateLink>Satış Ortaklığı Bildirimi</affiliateLink> bölümümüzde belirtilmiştir.",
-    "affiliateDisclosureLinkText": "Satış Ortaklığı Bildirimi",
+    "affiliateLinksText": "Quillabel'deki bazı bağlantılar bağlı kuruluş bağlantılarıdır. Birine tıklar ve bir satın alma işlemi yaparsanız, size ekstra bir ücret ödemeden küçük bir komisyon kazanabiliriz. Bu, <affiliateLink>Affiliate Disclosure</affiliateLink> sayfamızda açıklanmıştır.",
+    "affiliateDisclosureLinkText": "Ortaklık Açıklaması",
     "cookiesTitle": "5. Çerezler ve İzleme",
-    "cookiesText": "Çerezler, localStorage veya kalıcı izleme teknolojileri kullanmıyoruz. Web sitemiz istemci tarafı depolama olmadan çalışır.",
+    "cookiesText": "Tema tercihiniz (açık/koyu mod) ve dil seçiminiz gibi tercihlerinizi hatırlamak için temel çerezleri kullanırız. Bu çerezler tamamen işlevseldir ve sizi takip etmez veya herhangi bir kişisel bilgi toplamaz. Web sitemizde başka hiçbir çerez veya kalıcı izleme teknolojisi kullanılmamaktadır.",
     "sharingTitle": "6. Veri Paylaşımı ve Üçüncü Taraflar",
-    "sharingText": "Bilgilerinizi satmıyor, kiralamıyor veya takas etmiyoruz. Pazarlama amaçları için verilerinizi hiçbir üçüncü tarafla paylaşmıyoruz. Üçüncü taraf hizmetleri kullanırsak (örn. analitik), sıkı gizlilik ve veri işleme anlaşmalarına tabi olacaklardır.",
-    "rightsTitle": "7. Haklarınız",
-    "rightsText": "Konumunuza bağlı olarak (örn. GDPR kapsamında AB, CCPA kapsamında Kaliforniya), kişisel verilerinize erişme, düzeltme veya silme haklarına sahip olabilirsiniz. Kişisel veri toplamadığımız için bu haklar genellikle geçerli değildir. Sorularınız varsa {email} adresinden bizimle iletişime geçin.",
+    "sharingText": "Bilgilerinizi satmıyor, kiralamıyor veya ticaretini yapmıyoruz. Verilerinizi pazarlama amacıyla herhangi bir üçüncü tarafla paylaşmayız. Üçüncü taraf hizmetleri kullanırsak (örneğin, analiz için), sıkı gizlilik ve veri işleme anlaşmalarına bağlı olacaklardır.",
+    "rightsTitle": "7. Sizin Haklarınız",
+    "rightsText": "Bulunduğunuz yere bağlı olarak (örneğin, GDPR kapsamında AB, CCPA kapsamında Kaliforniya), kişisel verilerinize erişme, bunları düzeltme veya silme haklarınız olabilir. Kişisel veri toplamadığımız için bu haklar büyük ölçüde geçerli değildir. Ancak, sorularınız varsa, aşağıdaki e-posta adresinden bizimle iletişime geçin.",
     "changesTitle": "8. Bu Politikadaki Değişiklikler",
-    "changesText": "Bu politikayı zaman zaman güncelleyebiliriz. En son sürüm her zaman burada \"Son güncelleme\" tarihiyle yayınlanacaktır. Önemli değişiklikler web sitemizde duyurulabilir.",
+    "changesText": "Bu politikayı zaman zaman güncelleyebiliriz. En son sürüm her zaman \"Son güncelleme\" tarihiyle birlikte burada yayınlanacaktır. Önemli değişiklikler web sitemizde duyurulabilir.",
     "contactTitle": "9. Bize Ulaşın",
-    "contactText": "Herhangi bir sorunuz veya endişeniz varsa, lütfen bize e‑posta gönderin: {email}."
+    "contactText": "Herhangi bir sorunuz veya endişeniz varsa, lütfen bize e-posta gönderin: {e-posta}."
   },
   "TermsOfService": {
-    "title": "Hizmet Şartları",
-    "acceptanceTitle": "Şartların Kabulü",
-    "acceptanceText": "Quillabel'e erişerek ve kullanarak, bu Hizmet Şartları ile bağlı olmayı kabul edersiniz. Kabul etmiyorsanız, lütfen hizmetimizi kullanmayın.",
+    "title": "Hizmet Koşulları",
+    "acceptanceTitle": "Şartların Kabul Edilmesi",
+    "acceptanceText": "Quillabel'e erişerek ve kullanarak, bu Hizmet Şartları'na bağlı kalmayı kabul etmiş olursunuz. Kabul etmiyorsanız, lütfen hizmetimizi kullanmayın.",
     "serviceDescriptionTitle": "Hizmet Açıklaması",
-    "serviceDescriptionText": "Quillabel, kullanıcıların birden fazla e‑ticaret platformunda saç bakım ürünlerini keşfetmesine ve karşılaştırmasına yardımcı olan bir ürün karşılaştırma platformudur. Ürün bilgileri, özellikler ve üçüncü taraf perakendecilere satış ortaklığı bağlantıları sağlıyoruz.",
-    "affiliateDisclosureTitle": "Satış Ortaklığı Bildirimi",
-    "affiliateDisclosureText": "Hizmetimiz, AliExpress, Alibaba, Temu ve Lazada gibi perakendecilere yönelik satış ortaklığı bağlantıları içerebilir. Bu bağlantılar aracılığıyla yapılan nitelikli satın alımlardan komisyon kazanabiliriz, bu size ek bir maliyet getirmez.",
-    "prohibitedUsesTitle": "Yasaklı Kullanımlar",
-    "prohibitedUsesIntro": "Aşağıdakileri yapmayacağınızı kabul edersiniz:",
-    "prohibitedUsesItem1": "Quillabel'den veri kazımak, taramak veya otomatik araçlarla veri çıkarmak.",
-    "prohibitedUsesItem2": "Verilerimizi kullanarak rakip bir ürün veya hizmet oluşturmak.",
-    "prohibitedUsesItem3": "Hizmetimizin herhangi bir bölümünü tersine mühendislik, derleme veya parçalama işlemine tabi tutmak.",
-    "prohibitedUsesItem4": "Uyguladığımız teknik önlemleri veya hız sınırlamalarını aşmak.",
-    "prohibitedUsesItem5": "Hizmetimizi yapay zeka modelleri için eğitim verisi oluşturmak amacıyla kullanmak.",
-    "prohibitedUsesWarning": "İhlaller, erişimin sonlandırılmasına ve yasal işlemlere yol açabilir.",
+    "serviceDescriptionText": "Quillabel, kullanıcıların birden fazla e-ticaret platformunda saç bakım ürünlerini keşfetmelerine ve karşılaştırmalarına yardımcı olan bir ürün karşılaştırma platformudur. Üçüncü taraf perakendecilere ürün bilgileri, teknik özellikler ve bağlı kuruluş bağlantıları sağlıyoruz.",
+    "affiliateDisclosureTitle": "Ortaklık Açıklaması",
+    "affiliateDisclosureText": "Hizmetimiz AliExpress, Alibaba, Temu ve Lazada gibi perakendecilere bağlı kuruluş bağlantıları içerir. Bu bağlantılar aracılığıyla yapılan uygun satın alımlardan size ek bir ücret ödemeden komisyon kazanabiliriz.",
+    "prohibitedUsesTitle": "Yasaklanmış Kullanımlar",
+    "prohibitedUsesIntro": "Yapmamayı kabul ediyorsunuz:",
+    "prohibitedUsesItem1": "Quillabel'den veri çıkarmak için kazıyın, tarayın veya otomatik araçlar kullanın",
+    "prohibitedUsesItem2": "Rakip bir ürün veya hizmet oluşturmak için verilerimizi kullanmak",
+    "prohibitedUsesItem3": "Hizmetimizin herhangi bir bölümünü tersine mühendislik, kaynak koda dönüştürme veya parçalarına ayırma",
+    "prohibitedUsesItem4": "Uyguladığımız teknik önlemleri veya oran sınırlarını atlamak",
+    "prohibitedUsesItem5": "Yapay zeka modelleri için eğitim verileri oluşturmak üzere hizmetimizi kullanın",
+    "prohibitedUsesWarning": "İhlaller erişimin sonlandırılmasına ve yasal işlemlere neden olabilir.",
     "intellectualPropertyTitle": "Fikri Mülkiyet",
-    "intellectualPropertyText1": "Quillabel veritabanı, ürün bilgileri ve web sitesi tasarımı özel mülkiyettir. İzinsiz kopyalayamaz, çoğaltamaz veya türev çalışmalar oluşturamazsınız.",
-    "intellectualPropertyText2": "Görüntülenen ürün adları, logolar ve markalar ilgili sahiplerinin ticari markalarıdır.",
+    "intellectualPropertyText1": "Quillabel veritabanı, ürün bilgileri ve web sitesi tasarımı özel mülkiyete tabidir. İzin almadan kopyalayamaz, çoğaltamaz veya türev çalışmalar oluşturamazsınız.",
+    "intellectualPropertyText2": "Gösterilen ürün adları, logolar ve markalar ilgili sahiplerinin ticari markalarıdır.",
     "liabilityTitle": "Sorumluluğun Sınırlandırılması",
-    "liabilityText": "Quillabel \"olduğu gibi\" sağlanır ve hiçbir garanti vermez. Ürün bilgilerinin doğruluğu, fiyatlar, bulunabilirlik veya üçüncü taraf perakendeciler aracılığıyla yapılan işlemlerden sorumlu değiliz.",
+    "liabilityText": "Quillabel, herhangi bir garanti olmaksızın \"olduğu gibi\" sağlanmaktadır. Ürün bilgilerinin doğruluğundan, fiyatlandırmadan, bulunabilirlikten veya üçüncü taraf perakendeciler aracılığıyla yapılan işlemlerden sorumlu değiliz.",
     "lastUpdated": "Son güncelleme: {date}"
+  },
+  "Metadata": {
+    "defaultTitle": "Quillabel",
+    "defaultProductTitle": "Product Details"
   }
 }

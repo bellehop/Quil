@@ -6,44 +6,21 @@ import pLimit from 'p-limit';
 
 dotenv.config({ path: '.env.local' });
 
-// Use Translator (not DeepLClient) – consistent with earlier working scripts
 const translator = new deepl.Translator(process.env.DEEPL_API_KEY!);
-const limit = pLimit(5); // max 5 concurrent requests
+const limit = pLimit(5);
 
-// List of all your non‑English locales (from `ls messages/ | grep -v en.json`)
 const targetLocales = [
   'ar', 'bn', 'cs', 'de', 'es', 'et', 'fa', 'fi', 'fr', 'hi', 'hu', 'id',
   'it', 'ja', 'ko', 'ml', 'ms', 'ne', 'nl', 'no', 'pl', 'pt', 'ru', 'sr',
   'sv', 'ta', 'th', 'tl', 'tr', 'ur', 'vi', 'yue', 'zh'
 ];
 
-// DeepL target language codes – lowercase as required by the type
 const localeToDeepL: Record<string, deepl.TargetLanguageCode> = {
-  ar: 'ar',
-  cs: 'cs',
-  de: 'de',
-  es: 'es',
-  et: 'et',
-  fi: 'fi',
-  fr: 'fr',
-  hu: 'hu',
-  id: 'id',
-  it: 'it',
-  ja: 'ja',
-  ko: 'ko',
-  nl: 'nl',
-  no: 'nb',                // Norwegian Bokmål
-  pl: 'pl',
-  pt: 'pt-PT',             // or 'pt-BR' if you prefer Brazilian
-  ru: 'ru',
-  sv: 'sv',
-  tr: 'tr',
-  vi: 'vi',
-  zh: 'zh',                // simplified Chinese
-  // For unsupported locales, we'll fall back to English
+  ar: 'ar', cs: 'cs', de: 'de', es: 'es', et: 'et', fi: 'fi', fr: 'fr',
+  hu: 'hu', id: 'id', it: 'it', ja: 'ja', ko: 'ko', nl: 'nl', no: 'nb',
+  pl: 'pl', pt: 'pt-PT', ru: 'ru', sv: 'sv', tr: 'tr', vi: 'vi', zh: 'zh',
 };
 
-// Helper: retry a promise with exponential backoff
 async function withRetry<T>(fn: () => Promise<T>, retries = 3): Promise<T> {
   for (let i = 0; i < retries; i++) {
     try {
@@ -58,40 +35,86 @@ async function withRetry<T>(fn: () => Promise<T>, retries = 3): Promise<T> {
   throw new Error('Unreachable');
 }
 
-// Recursively translate an object, batching strings where possible
+/**
+ * PROTECT ICU SYNTAX: Wraps variables and syntax keywords in <intl> tags
+ * so DeepL ignores them.
+ */
+function protectIcu(text: string): string {
+  // 1. Protect simple variables like {count} or {userName}
+  text = text.replace(/\{([a-zA-Z0-9_.]+)\}/g, '<intl>{$1}</intl>');
+
+  // 2. Protect complex blocks like plurals and selects
+  let prev = '';
+  while (prev !== text) {
+    prev = text;
+    text = text.replace(/\{([^{}]*)\}/g, (match, inner) => {
+      let newInner = inner;
+      
+      // Protect the variable before the first comma (e.g. "count" in "count, plural")
+      newInner = newInner.replace(/^\s*([a-zA-Z0-9_]+)\s*,/, '<intl>$1</intl>,');
+      
+      // Protect type keywords
+      const types = ['plural', 'select', 'selectordinal'];
+      for (const t of types) {
+        newInner = newInner.replace(new RegExp(`\\b${t}\\b`, 'g'), `<intl>${t}</intl>`);
+      }
+      
+      // Protect standard clause keywords (e.g. "one", "other") when followed by {
+      const clauses = ['zero', 'one', 'two', 'few', 'many', 'other', 'male', 'female', 'true', 'false'];
+      for (const c of clauses) {
+        newInner = newInner.replace(new RegExp(`\\b${c}\\b(?=\\s*\\{)`, 'g'), `<intl>${c}</intl>`);
+      }
+      
+      // Protect =N patterns before { (e.g. "=1 {")
+      newInner = newInner.replace(/(=\d+)(\s*\{)/g, '<intl>$1</intl>$2');
+      
+      return `{${newInner}}`;
+    });
+  }
+  return text;
+}
+
+/**
+ * UNPROTECT ICU SYNTAX: Removes the temporary <intl> tags after translation
+ */
+function unprotectIcu(text: string): string {
+  return text.replaceAll('<intl>', '').replaceAll('</intl>', '');
+}
+
 async function translateObject(obj: any, targetLocale: string): Promise<any> {
   const deepLCode = localeToDeepL[targetLocale];
   if (!deepLCode) {
     console.warn(`Unsupported locale ${targetLocale}, keeping English`);
-    return obj; // fallback to original (English)
+    return obj;
   }
 
   const result: any = {};
   const stringValues: string[] = [];
   const stringKeys: string[] = [];
 
-  // First pass: collect all string values for batching
   for (const key in obj) {
     if (typeof obj[key] === 'string') {
       stringKeys.push(key);
-      stringValues.push(obj[key]);
+      // PROTECT THE STRING BEFORE SENDING TO DEEPL
+      stringValues.push(protectIcu(obj[key]));
     } else if (typeof obj[key] === 'object' && obj[key] !== null) {
-      // Recursively translate nested objects
       result[key] = await translateObject(obj[key], targetLocale);
     } else {
       result[key] = obj[key];
     }
   }
 
-  // Batch translate all collected strings
   if (stringValues.length > 0) {
     const translations = await limit(() =>
-      withRetry(() => translator.translateText(stringValues, 'en', deepLCode))
-    ) as deepl.TextResult[]; // Ensure TypeScript knows it's an array
+      withRetry(() => translator.translateText(stringValues, 'en', deepLCode, {
+        tagHandling: 'xml',       // REQUIRED: Tells DeepL to parse XML tags
+        ignoreTags: ['intl']      // REQUIRED: Tells DeepL NOT to translate inside <intl>
+      }))
+    ) as deepl.TextResult[];
 
-    // Map back to keys
     for (let i = 0; i < stringKeys.length; i++) {
-      result[stringKeys[i]] = translations[i].text;
+      // UNPROTECT THE STRING AFTER TRANSLATION
+      result[stringKeys[i]] = unprotectIcu(translations[i].text);
     }
   }
 

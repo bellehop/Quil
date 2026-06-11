@@ -13,7 +13,6 @@ const supabase = createClient(
 const translator = new deepl.Translator(process.env.DEEPL_API_KEY!);
 const limit = pLimit(5);
 
-// Same locale list and mapping as above
 const targetLocales = [
   'ar', 'bn', 'cs', 'de', 'es', 'et', 'fa', 'fi', 'fr', 'hi', 'hu', 'id',
   'it', 'ja', 'ko', 'ml', 'ms', 'ne', 'nl', 'no', 'pl', 'pt', 'ru', 'sr',
@@ -21,28 +20,10 @@ const targetLocales = [
 ];
 
 const localeToDeepL: Record<string, deepl.TargetLanguageCode> = {
-  ar: 'ar',
-  cs: 'cs',
-  de: 'de',
-  es: 'es',
-  et: 'et',
-  fi: 'fi',
-  fr: 'fr',
-  hu: 'hu',
-  id: 'id',
-  it: 'it',
-  ja: 'ja',
-  ko: 'ko',
-  nl: 'nl',
-  no: 'nb',
-  pl: 'pl',
-  pt: 'pt-PT',
-  ru: 'ru',
-  sv: 'sv',
-  tr: 'tr',
-  vi: 'vi',
-  zh: 'zh',
-  // Unsupported locales will be skipped automatically because they lack mapping
+  ar: 'ar', cs: 'cs', de: 'de', es: 'es', et: 'et', fi: 'fi',
+  fr: 'fr', hu: 'hu', id: 'id', it: 'it', ja: 'ja', ko: 'ko',
+  nl: 'nl', no: 'nb', pl: 'pl', pt: 'pt-PT', ru: 'ru', sv: 'sv',
+  tr: 'tr', vi: 'vi', zh: 'zh',
 };
 
 async function withRetry<T>(fn: () => Promise<T>, retries = 3): Promise<T> {
@@ -68,28 +49,34 @@ async function translateIngredients() {
     return;
   }
 
-  console.log(`Translating ${ingredients.length} ingredients...`);
+  console.log(`Translating ${ingredients.length} ingredients across ${targetLocales.length} locales...`);
 
-  for (const ing of ingredients) {
-    for (const locale of targetLocales) {
-      const deepLCode = localeToDeepL[locale];
-      if (!deepLCode) {
-        // Unsupported locale – skip
+  // Loop by LOCALE first so we only have to fetch existing translations once per language
+  for (const locale of targetLocales) {
+    const deepLCode = localeToDeepL[locale];
+    if (!deepLCode) continue;
+
+    console.log(`\n🌍 Processing locale: ${locale}`);
+
+    // Fetch existing translations for this specific locale
+    const { data: existingIng } = await supabase
+      .from('ingredient_translations')
+      .select('ingredient_id')
+      .eq('locale', locale);
+      
+    const translatedIngIds = new Set(existingIng?.map(t => t.ingredient_id) || []);
+
+    // Loop through ingredients
+    for (const ing of ingredients) {
+      // Skip if already translated
+      if (translatedIngIds.has(ing.id)) {
+        // Silently skipping here to keep the terminal clean, 
+        // but you can uncomment the next line if you want to see the skips
+        // console.log(`⏭️ Skipping ${ing.name_en} (${locale}) – already exists`);
         continue;
       }
 
-      // Check if translation already exists
-      const { data: existing } = await supabase
-        .from('ingredient_translations')
-        .select('id')
-        .eq('ingredient_id', ing.id)
-        .eq('locale', locale)
-        .maybeSingle();
-
-      if (existing) continue;
-
       try {
-        // Translate a single string – returns a single TextResult, not an array
         const result = await limit(() =>
           withRetry(() => translator.translateText(ing.name_en, 'en', deepLCode))
         ) as deepl.TextResult;
@@ -102,15 +89,26 @@ async function translateIngredients() {
             name: result.text,
           });
 
-        if (insertError) throw insertError;
-        console.log(`✅ ${ing.name_en} -> ${locale}`);
-      } catch (err) {
+        // Safely check for duplicate key violation (just in case of race conditions)
+        if (insertError && !insertError.message?.includes('duplicate key')) {
+          throw insertError;
+        }
+
+        if (!insertError) {
+          console.log(`✅ ${ing.name_en} (${locale})`);
+        }
+      } catch (err: any) {
+        // Stop immediately if DeepL quota is exhausted
+        if (err.message?.includes('Quota') || err.message?.includes('Exceeded')) {
+          console.error('🚨 DeepL quota exhausted. Stopping script.');
+          return; // This exits the entire function
+        }
         console.error(`❌ Failed for ${ing.name_en} (${locale}):`, err);
       }
     }
   }
 
-  console.log('Ingredient translation complete.');
+  console.log('\n✅ Ingredient translation complete.');
 }
 
 translateIngredients().catch(console.error);

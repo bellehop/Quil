@@ -81,6 +81,7 @@
     "next": "Next",
     "back": "Back",
     "close": "Close",
+    "clear": "Clear",
     "products": "Products",
     "viewDetails": "View Details",
     "noImage": "No Image",
@@ -228,5 +229,9 @@
     "liabilityTitle": "Limitation of Liability",
     "liabilityText": "Quillabel is provided \"as is\" without warranties of any kind. We are not responsible for the accuracy of product information, pricing, availability, or any transactions made through third-party retailers.",
     "lastUpdated": "Last updated: {date}"
+  },
+  "Metadata": {
+    "defaultTitle": "Quillabel",
+    "defaultProductTitle": "Product Details"
   }
 }

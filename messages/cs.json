@@ -1,34 +1,34 @@
 {
   "Home": {
-    "title": "Vyhledávejte, filtrovat a porovnávat různé vlasové produkty.",
-    "searchPlaceholder": "Hledat produkty...",
-    "tagline1": "Vyhledávejte, filtrovat a porovnávat různé vlasové produkty.",
-    "tagline2": "Prohlížejte podrobné specifikace, seznamy složek, možnosti velikostí,",
-    "tagline3": "preference \"bez\" a další.",
-    "tagline4": "Pokročilý index produktů pro efektivní vyhledávání."
+    "title": "Vyhledávejte, filtrujte a porovnávejte různé produkty na vlasy.",
+    "searchPlaceholder": "Vyhledávání produktů...",
+    "tagline1": "Vyhledávejte, filtrujte a porovnávejte různé produkty na vlasy.",
+    "tagline2": "Projděte si podrobné specifikace, seznamy složek a možnosti velikosti,",
+    "tagline3": "preference free-from a další.",
+    "tagline4": "Rozšířený rejstřík produktů pro efektivní vyhledávání."
   },
   "Product": {
-    "viewDetails": "Zobrazit detaily",
-    "noImage": "Bez obrázku"
+    "viewDetails": "Zobrazit podrobnosti",
+    "noImage": "Žádný obrázek"
   },
   "Filters": {
-    "fragranceFree": "Bez parfemace",
+    "fragranceFree": "Bez vůně",
     "sulfateFree": "Bez sulfátů",
     "siliconeFree": "Bez silikonů",
     "specialFiltersLabel": "Speciální filtry"
   },
   "Footer": {
     "copyright": "© {year} Quillabel. Všechna práva vyhrazena.",
-    "affiliateDisclosure": "Některé odkazy na tomto webu jsou affiliate odkazy.",
-    "learnMore": "Zjistit více",
-    "disclaimer": "Názvy produktů, loga a značky jsou ochrannými známkami jejich příslušných vlastníků.",
+    "affiliateDisclosure": "Některé odkazy na tomto webu jsou partnerské odkazy.",
+    "learnMore": "Zjistěte více",
+    "disclaimer": "Názvy produktů, loga a značky jsou ochrannými známkami příslušných vlastníků.",
     "privacyPolicy": "Zásady ochrany osobních údajů",
     "termsOfService": "Podmínky služby"
   },
   "ProductTypeFilter": {
-    "title": "Procházet podle typu produktu",
-    "noTypes": "Žádné dostupné typy produktů",
-    "selected": "Vybráno: {types}",
+    "title": "Vyhledávání podle typů produktů",
+    "noTypes": "Nejsou k dispozici žádné typy produktů",
+    "selected": "{count} vybráno: {types}",
     "clearAll": "Vymazat vše"
   },
   "Products": {
@@ -36,130 +36,131 @@
     "titleWithFilter": "{filter} Produkty",
     "titleWithSearch": "Produkty odpovídající \"{search}\"",
     "titleWithFilterAndSearch": "{filter} Produkty odpovídající \"{search}\"",
-    "productsFound": "(nalezeno {count} produktů)",
+    "productsFound": " ({count} nalezených produktů)",
     "noProducts": "Žádné produkty neodpovídají vašim filtrům",
-    "noProductsDefault": "Žádné produkty nalezeny",
+    "noProductsDefault": "Nebyly nalezeny žádné produkty",
     "connectionError": "Chyba připojení",
-    "connectionErrorMessage": "Nelze načíst produkty. Zkontrolujte internetové připojení.",
-    "refreshHint": "Aktualizujte stránku, až se připojení obnoví."
+    "connectionErrorMessage": "Nelze načíst produkty. Zkontrolujte prosím své internetové připojení.",
+    "refreshHint": "Po obnovení připojení obnovte stránku."
   },
   "ProductTypes": {
     "Hair Mask": "Maska na vlasy",
-    "Hair Gel": "Gél na vlasy",
+    "Hair Gel": "Gel na vlasy",
     "Hair Cream": "Krém na vlasy",
     "Hair Wax": "Vosk na vlasy",
     "Leave-In Conditioner": "Bezoplachový kondicionér",
-    "Heat Protectant": "Tepelná ochrana",
+    "Heat Protectant": "Ochranný prostředek proti teplu",
     "Dry Shampoo": "Suchý šampon",
     "Mousse": "Pěna",
     "Pomade": "Pomáda",
     "Hair Butter": "Máslo na vlasy",
     "Hair Oil": "Olej na vlasy",
     "Shampoo": "Šampon",
-    "Edge Control Gel": "Gél na okraje vlasů",
+    "Edge Control Gel": "Gel pro kontrolu hran",
     "Hair Treatment": "Ošetření vlasů",
     "Styling Spray": "Stylingový sprej",
-    "Hair Conditioner": "Kondicionér",
-    "Hair Serum": "Sérum"
+    "Hair Conditioner": "Kondicionér na vlasy",
+    "Hair Serum": "Sérum na vlasy"
   },
   "ProductDetail": {
-    "unavailable": "Produkt není dostupný",
+    "unavailable": "Produkt není k dispozici",
     "unavailableMessage": "Tento produkt mohl být odstraněn.",
-    "browseAll": "Prohlédnout všechny produkty",
+    "browseAll": "Procházet všechny produkty",
     "errorTitle": "Něco se pokazilo",
-    "errorMessage": "Nepodařilo se nám načíst tento produkt. Zkuste to prosím později.",
+    "errorMessage": "Tento produkt se nám nepodařilo načíst. Zkuste to prosím později.",
     "backToProducts": "Zpět na produkty",
-    "noImage": "Obrázek není k dispozici"
+    "noImage": "Není k dispozici žádný obrázek"
   },
   "Common": {
-    "search": "Hledat",
+    "search": "Vyhledávání",
     "submit": "Odeslat",
     "cancel": "Zrušit",
-    "reset": "Resetovat",
+    "reset": "Obnovení",
     "loading": "Načítání...",
     "previous": "Předchozí",
     "next": "Další",
     "back": "Zpět",
     "close": "Zavřít",
     "products": "Produkty",
-    "viewDetails": "Zobrazit detaily",
-    "noImage": "Bez obrázku",
+    "viewDetails": "Zobrazit podrobnosti",
+    "noImage": "Žádný obrázek",
     "error": "Něco se pokazilo",
-    "productSearchPlaceholder": "Hledejte podle názvu produktu nebo značky...",
+    "productSearchPlaceholder": "Vyhledávání podle názvu produktu nebo značky...",
+    "searchHint": "Zadejte značku nebo název produktu a začněte hledat...",
     "activeFilters": "Aktivní filtry",
     "clearAll": "Vymazat vše",
     "browseProducts": "Procházet produkty",
-    "na": "N/A",
-    "standard": "Standard",
-    "store": "Obchod"
+    "na": "NEUPLATŇUJE SE",
+    "standard": "Standardní",
+    "store": "Obchod",
+    "clear": "Clear"
   },
   "Pagination": {
     "previous": "Předchozí",
     "next": "Další",
-    "pageInfo": "Strana {current} z {total}"
+    "pageInfo": "Stránka {current} z {total}"
   },
   "SizeSelector": {
-    "selectSize": "Vybrat velikost",
+    "selectSize": "Vyberte velikost",
     "size": "Velikost",
     "unit": "Jednotka",
     "metric": "Metrické",
-    "imperial": "Imperiální",
+    "imperial": "Imperial",
     "unitSystem": "Systém jednotek",
-    "selectVariant": "Vybrat variantu"
+    "selectVariant": "Vyberte variantu"
   },
   "ProductTabs": {
     "ingredients": "Složení",
     "alternatives": "Alternativy",
-    "details": "Detaily",
+    "details": "Podrobnosti na",
     "description": "Popis",
     "similar": "Podobné položky",
-    "noIngredients": "Pro tento produkt nejsou uvedeny žádné složky.",
-    "similarIntro": "Podobné produkty od jiných značek:"
+    "noIngredients": "U tohoto výrobku nejsou uvedeny žádné složky.",
+    "showMore": "Zobrazit více",
+    "showLess": "Zobrazit méně",
+    "similarIntro": "{count, plural, one {# nalezených podobných výrobků} other {# nalezených podobných výrobků}}"
   },
   "ProductUpdateBanner": {
-    "updateAvailable": "Aktualizace k dispozici",
-    "viewUpdate": "Zobrazit aktualizaci",
-    "updateMessage": "Pro {productTitle} je k dispozici nová aktualizace. Obnovte, abyste viděli poslední změny.",
+    "updateAvailable": "K dispozici je aktualizace",
+    "viewUpdate": "Zobrazit aktualizace",
+    "updateMessage": "Pro {productTitle} je k dispozici nová aktualizace. Aktualizujte, abyste viděli nejnovější změny.",
     "apply": "Použít"
   },
-  "BackButton": {
-    "back": "Zpět na výsledky"
-  },
   "SearchAndFilter": {
-    "filterByTypeLabel": "Filtrovat podle typu (automatické použití při kliknutí)"
+    "filterByTypeLabel": "Vyhledávání podle typů produktů (automatické použití po kliknutí)"
   },
   "ProductSpecs": {
-    "productDetails": "Detaily produktu",
-    "type": "Typ",
+    "productDetails": "Podrobnosti o produktu",
+    "type": "Typ výrobku",
     "size": "Velikost",
     "brand": "Značka",
-    "application": "Použití",
-    "seePackaging": "Podívat se na balení",
+    "application": "Aplikace",
+    "seePackaging": "Viz balení",
     "whereToBuy": "Kde koupit",
     "clickToVisit": "Klikněte pro návštěvu obchodu",
-    "shopNow": "Koupit nyní",
+    "shopNow": "Nakupujte nyní",
     "showLess": "Zobrazit méně",
-    "showMore": "Zobrazit dalších {count}...",
-    "affiliateNote1": "✓ Toto jsou přímé affiliate odkazy, které podporují náš web, když nakoupíte.",
-    "affiliateNote2": "✓ Každý odkaz může mít různé prodejce, ceny nebo možnosti dopravy."
+    "showMore": "Zobrazit {count} více...",
+    "affiliateNote1": "✓ Jedná se o přímé partnerské odkazy, které při nákupu podporují naše stránky.",
+    "affiliateNote2": "✓ Každý odkaz může mít jiné prodejce, ceny nebo možnosti dopravy."
   },
   "SimilarItemResult": {
-    "noImage": "Bez obrázku",
+    "noImage": "Žádný obrázek",
     "brandLabel": "Značka:",
-    "viewDetails": "Zobrazit detaily"
+    "viewDetails": "Zobrazit podrobnosti"
   },
   "UnitToggle": {
     "units": "Jednotky",
     "metric": "Metrické",
-    "imperial": "Imperiální"
+    "imperial": "Imperial"
   },
   "PlatformSearch": {
-    "searchOnPlatforms": "Hledat na jiných platformách",
+    "searchOnPlatforms": "Vyhledávání na jiných platformách",
     "show": "Zobrazit",
     "hide": "Skrýt",
     "platforms": "platformy",
     "lazadaChooseCountry": "Lazada (Vyberte zemi)",
-    "searchTitle": "Hledat \"{product}\" na {platform}",
+    "searchTitle": "Hledat \"{product}\" na {platformě}",
     "singapore": "Singapur",
     "indonesia": "Indonésie",
     "philippines": "Filipíny",
@@ -168,64 +169,69 @@
     "malaysia": "Malajsie"
   },
   "AffiliateDisclosure": {
-    "title": "Affiliate oznámení",
-    "paragraph1": "Quillabel se účastní různých affiliate reklamních programů, které umožňují webům vydělávat reklamní poplatky propagací a odkazováním na produkty. Jsme kompenzováni za směrování provozu a obchodů těmto společnostem.",
+    "title": "Zpřístupnění partnerských informací",
+    "intro": "Společnost Quillabel je účastníkem různých partnerských reklamních programů, jejichž cílem je poskytovat webům prostředky k získávání reklamních poplatků prostřednictvím reklamy a odkazů na produkty. Jsme odměňováni za to, že těmto společnostem předáváme návštěvnost a obchody.",
     "howItWorksTitle": "Jak to funguje",
-    "howItWorksText": "Když kliknete na affiliate odkaz na tomto webu a provedete nákup, můžeme obdržet malou provizi — **bez dalších nákladů pro vás**. To pomáhá podporovat údržbu a vývoj Quillabel.",
+    "howItWorksText": "Když kliknete na partnerský odkaz na těchto stránkách a provedete nákup, můžeme získat malou provizi - bez dalších nákladů pro vás. To pomáhá podpořit údržbu a vývoj Quillabel.",
     "transparencyTitle": "Transparentnost",
-    "transparencyText": "Naše doporučení jsou založená na skutečných informacích o produktech a uživatelském výzkumu. Affiliate vztahy neovlivňují produkty, které uvádíme, ani informace, které poskytujeme. Všechny vyjádřené názory jsou naše vlastní.",
-    "trademarkNoticeTitle": "Upozornění na ochranné známky",
-    "trademarkNoticeText": "Všechny názvy produktů, loga a značky uvedené na této stránce jsou majetkem jejich příslušných vlastníků. Odkaz na ně neznamená schválení nebo afiliaci.",
-    "compliance": "Toto oznámení je poskytováno v souladu s Federal Trade Commission’s 16 CFR, Part 255: \"Guides Concerning the Use of Endorsements and Testimonials in Advertising.\""
+    "transparencyText": "Naše doporučení jsou založena na skutečných informacích o produktech a průzkumu uživatelů. Nedovolujeme, aby partnerské vztahy ovlivňovaly produkty, které uvádíme, nebo informace, které poskytujeme. Všechny vyjádřené názory jsou naše vlastní.",
+    "trademarkNoticeTitle": "Oznámení o ochranné známce",
+    "trademarkNoticeText": "Všechny názvy produktů, loga a značky uvedené na těchto stránkách jsou majetkem příslušných vlastníků. Odkazy na ně neznamenají jejich schválení nebo přidružení.",
+    "compliance": "Toto zveřejnění je poskytováno v souladu se směrnicí Federální obchodní komise 16 CFR, část 255: \"Pokyny týkající se používání potvrzení a referencí v reklamě\".",
+    "lastUpdated": "Poslední aktualizace: {date}"
   },
   "PrivacyPolicy": {
     "title": "Zásady ochrany osobních údajů",
-    "lastUpdated": "Naposledy aktualizováno: {date}",
-    "backToHome": "← Zpět na domovskou stránku",
+    "lastUpdated": "Poslední aktualizace: {date}",
+    "backToHome": "← Zpět na úvod",
     "introductionTitle": "1. Úvod",
-    "introductionText": "Vítejte na Quillabel. Vaše soukromí je pro nás důležité. Tato zásada vysvětluje, jaké informace shromažďujeme, jak je používáme a jaká máte práva. Používáním našeho webu souhlasíte s postupy zde popsanými.",
+    "introductionText": "Vítejte ve společnosti Quillabel. Vaše soukromí je pro nás důležité. Tyto zásady vysvětlují, jaké informace shromažďujeme, jak je používáme a jaká máte práva. Používáním našich webových stránek souhlasíte s postupy zde popsanými.",
     "collectTitle": "2. Jaké informace shromažďujeme",
-    "collectLead": "Shromažďujeme minimální množství informací potřebných pro provoz a zlepšování našeho webu:",
-    "collectItem1": "**Anonymizovaná data o používání** – například zobrazení stránek, typ prohlížeče a velikost obrazovky – pomáhají porozumět, jak návštěvníci interagují s naší stránkou. Tato data nelze použít k vaší identifikaci.",
-    "collectItem2": "**Žádné cookies, žádné osobní identifikátory, žádné ukládání IP.** Nepoužíváme žádné sledovací technologie, které by ukládaly informace na vašem zařízení.",
-    "collectNote": "Neshromažďujeme **jména, e‑maily, poštovní adresy, telefonní čísla, platební informace ani jiné osobně identifikovatelné údaje.**",
+    "collectLead": "Shromažďujeme minimální informace, abychom mohli provozovat a zlepšovat naše stránky:",
+    "collectItem1": "**Anonymizované údaje o používání** - například zobrazení stránek, typ prohlížeče a velikost obrazovky - abychom zjistili, jak návštěvníci s našimi stránkami pracují. Tyto údaje nelze použít k vaší identifikaci.",
+    "collectItem2": "**Žádné osobní identifikátory, žádné ukládání IP adres.** Neukládáme žádné osobní údaje.",
+    "collectNote": "Neshromažďujeme **jména, e-mailové adresy, poštovní adresy, telefonní čísla, platební údaje ani žádné jiné osobní údaje.",
     "useTitle": "3. Jak používáme informace",
-    "useText": "Anonymizovaná data se používají pouze ke zlepšení našeho webu – například k zjištění, které produkty jsou populární a jak uživatelé navigují. Nepoužíváme je pro marketing, profilování nebo automatizované rozhodování.",
-    "affiliateLinksTitle": "4. Affiliate odkazy",
-    "affiliateLinksText": "Některé odkazy na Quillabel jsou affiliate odkazy. Pokud na ně kliknete a provedete nákup, můžeme získat malou provizi bez dodatečných nákladů pro vás. Toto je zveřejněno v našem <affiliateLink>Affiliate oznámení</affiliateLink>.",
-    "affiliateDisclosureLinkText": "Affiliate oznámení",
-    "cookiesTitle": "5. Cookies a sledování",
-    "cookiesText": "Nepoužíváme cookies, localStorage nebo žádné trvalé sledovací technologie. Naše stránka funguje bez klientské úložné vrstvy.",
-    "sharingTitle": "6. Sdílení dat a třetí strany",
-    "sharingText": "Neprodáváme, nepronajímáme ani nevyměňujeme vaše údaje. Nesdílíme vaše data s třetími stranami pro marketingové účely. Pokud použijeme služby třetích stran (např. analytiku), budou podléhat přísným dohodám o důvěrnosti a zpracování dat.",
+    "useText": "Anonymizované údaje se používají pouze ke zlepšení našich webových stránek - například ke zjištění, které produkty jsou oblíbené a jak se uživatelé na stránkách pohybují. Nepoužíváme je k marketingu, profilování ani k automatizovanému rozhodování.",
+    "affiliateLinksTitle": "4. Partnerské odkazy",
+    "affiliateLinksText": "Některé odkazy na Quillabel jsou partnerské odkazy. Pokud na něj kliknete a nakoupíte, můžeme získat malou provizi bez dalších nákladů. Tato skutečnost je uvedena v našem <affiliateLink>Zveřejnění informací o affiliate</affiliateLink>.",
+    "affiliateDisclosureLinkText": "Zpřístupnění partnerských informací",
+    "cookiesTitle": "5. Soubory cookie a sledování",
+    "cookiesText": "Základní soubory cookie používáme k zapamatování vašich preferencí, jako je například předvolba motivu (světlý/tmavý režim) a výběr jazyka. Tyto soubory cookie jsou čistě funkční a nesledují vás ani neshromažďují žádné osobní údaje. Na našich webových stránkách se nepoužívají žádné jiné soubory cookie ani technologie trvalého sledování.",
+    "sharingTitle": "6. Sdílení údajů a třetí strany",
+    "sharingText": "Vaše údaje neprodáváme, nepronajímáme ani s nimi neobchodujeme. Vaše údaje neposkytujeme třetím stranám pro marketingové účely. Pokud někdy využijeme služeb třetích stran (např. pro analytické účely), budou tyto služby vázány přísnými dohodami o důvěrnosti a zpracování údajů.",
     "rightsTitle": "7. Vaše práva",
-    "rightsText": "V závislosti na vaší poloze (např. EU pod GDPR, Kalifornie pod CCPA) můžete mít právo přístupu, opravy nebo vymazání vašich osobních údajů. Jelikož nesbíráme osobní údaje, tato práva se většinou neuplatňují. Pokud máte dotazy, kontaktujte nás na níže uvedeném e‑mailu.",
-    "changesTitle": "8. Změny této zásady",
-    "changesText": "Tuto zásadu můžeme čas od času aktualizovat. Nejnovější verze bude vždy zveřejněna zde s datem \"Naposledy aktualizováno\". Významné změny mohou být oznámeny na našem webu.",
+    "rightsText": "V závislosti na místě, kde se nacházíte (např. EU podle GDPR, Kalifornie podle CCPA), můžete mít právo na přístup ke svým osobním údajům, jejich opravu nebo vymazání. Vzhledem k tomu, že neshromažďujeme žádné osobní údaje, tato práva se většinou neuplatňují. Pokud však máte dotazy, kontaktujte nás na níže uvedeném e-mailu.",
+    "changesTitle": "8. Změny těchto zásad",
+    "changesText": "Tyto zásady můžeme příležitostně aktualizovat. Nejnovější verze bude vždy zveřejněna zde s datem \"Poslední aktualizace\". Významné změny mohou být oznámeny na našich webových stránkách.",
     "contactTitle": "9. Kontaktujte nás",
-    "contactText": "Máte‑li jakékoli dotazy nebo připomínky, napište nám na: {email}."
+    "contactText": "Máte-li jakékoli dotazy nebo připomínky, napište nám na e-mailovou adresu: V případě jakýchkoli dotazů vám můžeme napsat: {email}."
   },
   "TermsOfService": {
     "title": "Podmínky služby",
     "acceptanceTitle": "Přijetí podmínek",
-    "acceptanceText": "Přístupem a používáním Quillabel souhlasíte s těmito Podmínkami služby. Pokud nesouhlasíte, nepoužívejte naši službu.",
+    "acceptanceText": "Přístupem ke službě Quillabel a jejím používáním přijímáte a souhlasíte s těmito podmínkami služby. Pokud s tím nesouhlasíte, nepoužívejte prosím naši službu.",
     "serviceDescriptionTitle": "Popis služby",
-    "serviceDescriptionText": "Quillabel je platforma pro porovnávání produktů, která pomáhá uživatelům objevovat a porovnávat vlasové produkty napříč více e‑commerce platformami. Poskytujeme informace o produktech, specifikace a affiliate odkazy na prodejce třetích stran.",
-    "affiliateDisclosureTitle": "Affiliate oznámení",
-    "affiliateDisclosureText": "Naše služba obsahuje affiliate odkazy na prodejce jako AliExpress, Alibaba, Temu a Lazada. Můžeme získat provize z kvalifikovaných nákupů provedených přes tyto odkazy, bez dodatečných nákladů pro vás.",
-    "prohibitedUsesTitle": "Zakázané použití",
-    "prohibitedUsesIntro": "Souhlasíte, že nebudete:",
-    "prohibitedUsesItem1": "Stahovat, indexovat (crawlovat) nebo používat automatizované prostředky k získávání dat z Quillabel",
-    "prohibitedUsesItem2": "Používat naše data k vytvoření konkurenceschopného produktu nebo služby",
-    "prohibitedUsesItem3": "Provádět reverzní inženýrství, dekompilovat nebo rozložit jakoukoli část naší služby",
-    "prohibitedUsesItem4": "Obcházet technická opatření nebo limity rychlosti, která zavádíme",
-    "prohibitedUsesItem5": "Používat naši službu k generování trénovacích dat pro AI modely",
-    "prohibitedUsesWarning": "Porušení může vést k ukončení přístupu a právním krokům.",
+    "serviceDescriptionText": "Quillabel je platforma pro porovnávání produktů, která pomáhá uživatelům objevovat a porovnávat produkty péče o vlasy na různých platformách elektronického obchodu. Poskytujeme informace o produktech, jejich specifikace a partnerské odkazy na prodejce třetích stran.",
+    "affiliateDisclosureTitle": "Zpřístupnění partnerských informací",
+    "affiliateDisclosureText": "Naše služba obsahuje partnerské odkazy na prodejce, jako jsou AliExpress, Alibaba, Temu a Lazada. Z kvalifikovaných nákupů uskutečněných prostřednictvím těchto odkazů můžeme získat provize, aniž byste za to museli platit další náklady.",
+    "prohibitedUsesTitle": "Zakázaná použití",
+    "prohibitedUsesIntro": "Souhlasíte s tím, že nebudete:",
+    "prohibitedUsesItem1": "škrábání, procházení nebo použití automatizovaných prostředků k získávání dat ze štítku Quillabel.",
+    "prohibitedUsesItem2": "použít naše data k vytvoření konkurenčního produktu nebo služby.",
+    "prohibitedUsesItem3": "zpětně analyzovat, dekompilovat nebo rozebírat jakoukoli část naší služby.",
+    "prohibitedUsesItem4": "obejít veškerá technická opatření nebo omezení sazeb, která zavedeme.",
+    "prohibitedUsesItem5": "Využijte naši službu pro generování tréninkových dat pro modely AI",
+    "prohibitedUsesWarning": "Porušení může mít za následek ukončení přístupu a právní kroky.",
     "intellectualPropertyTitle": "Duševní vlastnictví",
-    "intellectualPropertyText1": "Databáze Quillabel, informace o produktech a návrh webu jsou vlastnickým majetkem. Není dovoleno kopírovat, reprodukovat nebo vytvářet odvozená díla bez svolení.",
-    "intellectualPropertyText2": "Názvy produktů, loga a značky uvedené jsou ochrannými známkami jejich příslušných vlastníků.",
+    "intellectualPropertyText1": "Databáze Quillabel, informace o produktech a design webových stránek jsou chráněné. Bez svolení je nesmíte kopírovat, reprodukovat ani vytvářet odvozená díla.",
+    "intellectualPropertyText2": "Zobrazené názvy produktů, loga a značky jsou ochrannými známkami příslušných vlastníků.",
     "liabilityTitle": "Omezení odpovědnosti",
-    "liabilityText": "Quillabel je poskytován \"jak je\" bez záruk jakéhokoli druhu. Nejsme odpovědní za přesnost informací o produktech, ceny, dostupnost nebo transakce prostřednictvím prodejců třetích stran.",
-    "lastUpdated": "Naposledy aktualizováno: {date}"
+    "liabilityText": "Quillabel je poskytován \"tak, jak je\", bez jakýchkoli záruk. Neodpovídáme za správnost informací o produktech, ceny, dostupnost ani za transakce provedené prostřednictvím prodejců třetích stran.",
+    "lastUpdated": "Poslední aktualizace: {date}"
+  },
+  "Metadata": {
+    "defaultTitle": "Quillabel",
+    "defaultProductTitle": "Product Details"
   }
 }
