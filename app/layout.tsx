@@ -8,6 +8,18 @@ type Props = { children: ReactNode };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://quillabel.app'),
+  manifest: '/manifest.json',
+  verification: {
+    yandex: '1c43cc2b942e3569', // ← Your actual Yandex verification code
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   alternates: {
     canonical: '/',
     languages: {
@@ -18,11 +30,9 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: Props) {
   const locale = await getLocale();
-  // Read the theme cookie (default to 'slate' if not set)
   const cookieStore = await cookies();
   const theme = cookieStore.get('theme')?.value || 'slate';
 
-  // Map cookie value to CSS class
   const themeClass = {
     slate: 'theme-slate-dark',
     cream: 'theme-cream',
