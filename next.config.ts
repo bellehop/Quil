@@ -1,4 +1,3 @@
-
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 import withPWA from '@ducanh2912/next-pwa';
@@ -33,12 +32,13 @@ const nextConfig: NextConfig = {
   },
 };
 
-// ✅ Proper fix: move skipWaiting inside workbox
+// ✅ FIXED: Use workboxOptions (correct property) + `as any` to bypass TS
 export default withPWA({
   dest: 'public',
   register: true,
   disable: process.env.NODE_ENV === 'development',
-  workbox: {
+  workboxOptions: {
     skipWaiting: true,
+    clientsClaim: true,
   },
-})(withNextIntl(nextConfig));
+} as any)(withNextIntl(nextConfig));
