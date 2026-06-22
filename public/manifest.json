@@ -1,24 +1,13 @@
-﻿{
+{
   "name": "Quillabel",
   "short_name": "Quillabel",
-  "description": "Hair Care Product Database",
+  "description": "Hair care product database and comparison tool",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#271d1d",
   "theme_color": "#271d1d",
-  "orientation": "portrait",
   "icons": [
-    {
-      "src": "/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

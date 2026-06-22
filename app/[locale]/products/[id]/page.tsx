@@ -1,5 +1,4 @@
 export const revalidate = 300 // 5 minutes cache
-
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
 import { redirect } from "next/navigation"
@@ -19,25 +18,36 @@ function getPrimarySpecId(specs: any[]): string | null {
   if (!specs.length) return null
   return specs.sort((a, b) => (a.size_clean || 0) - (b.size_clean || 0))[0].id
 }
+// ✅ FIX 1: Updated generateMetadata for better SEO
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params
-  // 1. Fetch the translated product data (we need the title & description for SEO)
+  
+  // 1. Fetch the translated product data
   const { data: product } = await supabase
     .rpc('get_product_detail', {
       p_product_id: id,
       p_locale: locale
     })
+    
   // 2. Fetch available locales for the hreflang alternate links
   const { data: baseProduct } = await supabase
     .from('products')
     .select('available_locales')
     .eq('id', id)
     .maybeSingle()
-  if (!product) return {}
+  // Return 404 metadata if product doesn't exist
+  if (!product) {
+    return {
+      title: 'Product Not Found',
+      description: 'The requested product could not be found.',
+      robots: { index: false },
+    }
+  }
+  // Provide fallback description if null
+  const defaultDescription = `Discover ${product.title} on Quillabel. View ingredients, specs, and where to buy.`
   return {
-    // The layout template will automatically turn this into "Product Name | Quillabel"
     title: product.title, 
-    description: product.description || undefined,
+    description: product.description || defaultDescription,
     ...generatePageMetadata({
       locale,
       path: `/products/${id}`,
@@ -79,17 +89,21 @@ export default async function ProductDetail({
   const unitSystem = unit === 'imperial' ? 'imperial' : 'metric'
   const currentPage = page || '1'
   const tDetail = await getTranslations('ProductDetail')
+  
   const { data: product, error } = await supabase
     .rpc('get_product_detail', {
       p_product_id: id,
       p_locale: locale
     })
+    
   if (error || !product) {
     console.error('Error fetching product:', error)
     notFound()
   }
+  
   const allSpecs = product.specs || []
   const requestedSpec = specId ? allSpecs.find((s: any) => s.id === specId) : null
+  
   let activeSpec
   if (requestedSpec) {
     activeSpec = requestedSpec
@@ -110,6 +124,7 @@ export default async function ProductDetail({
     if (page) params.set('page', page)
     redirect(`/${locale}/products/${id}?${params.toString()}`)
   }
+  
   let whiteLabelAlternatives: any[] = []
   const { data: rpcData, error: rpcError } = await supabase
     .rpc('get_white_label_alternatives', {
@@ -117,6 +132,7 @@ export default async function ProductDetail({
       p_locale: locale
     })
     .throwOnError()
+    
   if (rpcError) {
     console.error("!!! RPC Error in get_white_label_alternatives:", rpcError)
   } else if (rpcData) {
@@ -137,7 +153,9 @@ export default async function ProductDetail({
         return true
       })
   }
+  
   const displayImage = activeSpec.image_url || product.image_url
+  
   return (
     <div className="min-h-screen bg-background text-foreground">
       <ProductUpdateBanner productId={id} productTitle={product.title} />
@@ -234,6 +252,7 @@ export default async function ProductDetail({
               />
             </div>
           </div>
+          
           {/* --- MOBILE ONLY (ordered via flex, hidden on desktop) --- */}
           <h1 className="lg:hidden text-3xl md:text-4xl font-bold">{product.title}</h1>
           <div className="lg:hidden bg-surface rounded-xl overflow-hidden border border-border">
@@ -261,13 +280,15 @@ export default async function ProductDetail({
               />
             </div>
           </div>
+          
+          {/* ✅ FIX 2: Updated mobile padding from p-6 to p-4 sm:p-6 */}
           {product.description && (
-            <div className="lg:hidden bg-surface rounded-xl p-6 border border-border">
+            <div className="lg:hidden bg-surface rounded-xl p-4 sm:p-6 border border-border">
               <p className="text-foreground/90 leading-relaxed">{product.description}</p>
             </div>
           )}
           {/* Tabs appear after description on mobile */}
-          <div className="lg:hidden bg-surface rounded-xl p-6 border border-border shadow-sm">
+          <div className="lg:hidden bg-surface rounded-xl p-4 sm:p-6 border border-border shadow-sm">
             <ProductTabs
               product={{ ...product, description: null }}
               activeSpec={activeSpec}
@@ -282,7 +303,7 @@ export default async function ProductDetail({
             />
           </div>
           {/* Size Selector appears after tabs on mobile */}
-          <div className="lg:hidden bg-surface rounded-xl p-6 border border-border shadow-sm">
+          <div className="lg:hidden bg-surface rounded-xl p-4 sm:p-6 border border-border shadow-sm">
             <SizeSelector
               productId={id}
               currentSpecId={activeSpec.id}
@@ -296,7 +317,7 @@ export default async function ProductDetail({
             />
           </div>
           {/* Where to Buy appears last on mobile */}
-          <div className="lg:hidden bg-surface rounded-xl p-6 border border-border space-y-6">
+          <div className="lg:hidden bg-surface rounded-xl p-4 sm:p-6 border border-border space-y-6">
             {activeSpec.affiliate_links && activeSpec.affiliate_links.length > 0 && (
               <div className="mb-6">
                 <AffiliateLinks links={activeSpec.affiliate_links} />
