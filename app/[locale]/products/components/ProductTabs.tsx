@@ -95,7 +95,7 @@ export default function ProductTabs({
           product_types: item.product_types || [],
         }));
         const uniqueMap = new Map<string, WhiteLabelItem>();
-        mapped.forEach(item => {
+        mapped.forEach((item: WhiteLabelItem) => {
           if (!uniqueMap.has(item.id)) {
             uniqueMap.set(item.id, item);
           }
