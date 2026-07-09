@@ -18,7 +18,7 @@
     "specialFiltersLabel": "特殊过滤器"
   },
   "Footer": {
-    "copyright": "©{year}Quillabel.保留所有权利。",
+    "copyright": "©{year} Quillabel. 保留所有权利。",
     "affiliateDisclosure": "本网站上的某些链接为联盟链接。",
     "learnMore": "了解更多",
     "disclaimer": "产品名称、徽标和品牌均为其各自所有者的商标。",
@@ -33,10 +33,10 @@
   },
   "Products": {
     "title": "产品",
-    "titleWithFilter": "{过滤器｝产品",
-    "titleWithSearch": "与\"{search}\"匹配的产品",
-    "titleWithFilterAndSearch": "{筛选器} 匹配\"{search}\"的产品与\"{search}\"匹配的产品",
-    "productsFound": "(找到的产品数量",
+    "titleWithFilter": "{filter} 产品",
+    "titleWithSearch": "与 \"{search}\" 匹配的产品",
+    "titleWithFilterAndSearch": "{filter} 与 \"{search}\" 匹配的产品",
+    "productsFound": "(找到 {count} 个产品)",
     "noProducts": "没有符合您筛选条件的产品",
     "noProductsDefault": "未找到产品",
     "connectionError": "连接错误",
@@ -52,7 +52,7 @@
     "Heat Protectant": "热保护剂",
     "Dry Shampoo": "干洗发水",
     "Mousse": "慕斯",
-    "Pomade": "化妆水",
+    "Pomade": "定型发蜡",
     "Hair Butter": "发膏",
     "Hair Oil": "发油",
     "Shampoo": "洗发水",
@@ -87,25 +87,25 @@
     "error": "出了问题",
     "productSearchPlaceholder": "按产品名称或品牌搜索...",
     "searchHint": "键入品牌或产品名称开始搜索...",
-    "activeFilters": "有源滤波器",
+    "activeFilters": "已选筛选",
     "clearAll": "全部清除",
     "browseProducts": "浏览产品",
     "na": "不适用",
     "standard": "标准",
     "store": "商店",
-    "clear": "Clear"
+    "clear": "清除"
   },
   "Pagination": {
     "previous": "上一页",
     "next": "下一页",
-    "pageInfo": "{total}的第{current}页"
+    "pageInfo": "第 {current} 页，共 {total} 页"
   },
   "SizeSelector": {
     "selectSize": "选择尺寸",
     "size": "尺寸",
     "unit": "单位",
     "metric": "公制",
-    "imperial": "帝国",
+    "imperial": "英制",
     "unitSystem": "单位系统",
     "selectVariant": "选择变体"
   },
@@ -117,8 +117,8 @@
     "similar": "类似项目",
     "noIngredients": "本产品未列出任何成分。",
     "showMore": "显示更多",
-    "showLess": "显示更少",
-    "similarIntro": "{count, plural, other {找到 # 个类似产品}}"
+    "loadingMore": "正在加载更多...",
+    "showLess": "显示更少"
   },
   "ProductUpdateBanner": {
     "updateAvailable": "可提供的更新",
@@ -152,7 +152,7 @@
   "UnitToggle": {
     "units": "单位",
     "metric": "公制",
-    "imperial": "帝国"
+    "imperial": "英制"
   },
   "PlatformSearch": {
     "searchOnPlatforms": "在其他平台上搜索",
@@ -160,7 +160,7 @@
     "hide": "隐藏",
     "platforms": "平台",
     "lazadaChooseCountry": "Lazada （选择国家）",
-    "searchTitle": "在{platform}上搜索\"{product}\"",
+    "searchTitle": "在 {platform} 上搜索 \"{product}\"",
     "singapore": "新加坡",
     "indonesia": "印度尼西亚",
     "philippines": "菲律宾",
@@ -170,7 +170,7 @@
   },
   "AffiliateDisclosure": {
     "title": "关联公司披露",
-    "intro": "Quillabel是各种联盟广告计划的参与者，这些计划旨在为网站提供一种通过广告和产品链接赚取广告费的方式。我们通过向这些公司推荐流量和业务获得报酬。",
+    "intro": "Quillabel 是各种联盟广告计划的参与者，这些计划旨在为网站提供一种通过广告和产品链接赚取广告费的方式。我们通过向这些公司推荐流量和业务获得报酬。",
     "howItWorksTitle": "如何使用",
     "howItWorksText": "当您点击本网站上的联盟链接并进行购买时，我们可能会收取少量佣金，您无需支付额外费用。这有助于支持 Quillabel 的维护和发展。",
     "transparencyTitle": "透明度",
@@ -178,34 +178,34 @@
     "trademarkNoticeTitle": "商标公告",
     "trademarkNoticeText": "本网站提及的所有产品名称、徽标和品牌均为其各自所有者的财产。提及它们并不意味着认可或隶属关系。",
     "compliance": "本披露内容符合联邦贸易委员会《联邦法规汇编》第 16 卷第 255 部分：\"关于在广告中使用认可和推荐的指南 \"的规定。",
-    "lastUpdated": "最后更新{日期｝"
+    "lastUpdated": "最后更新 {date}"
   },
   "PrivacyPolicy": {
     "title": "隐私政策",
-    "lastUpdated": "最后更新{日期｝",
+    "lastUpdated": "最后更新 {date}",
     "backToHome": "← 返回首页",
-    "introductionTitle": "1.导言",
+    "introductionTitle": "1. 导言",
     "introductionText": "欢迎访问 Quillabel。我们非常重视您的隐私。本政策解释了我们收集哪些信息、如何使用这些信息以及您的权利。使用我们的网站，即表示您同意此处所述的做法。",
-    "collectTitle": "2.我们收集哪些信息",
+    "collectTitle": "2. 我们收集哪些信息",
     "collectLead": "我们收集极少量的信息，用于运营和改进我们的网站：",
-    "collectItem1": "**匿名使用数据**--如页面浏览量、浏览器类型和屏幕尺寸--以了解访问者如何与我们的网站互动。这些数据不能用于识别您的身份。",
+    "collectItem1": "**匿名使用数据**——如页面浏览量、浏览器类型和屏幕尺寸——以了解访问者如何与我们的网站互动。这些数据不能用于识别您的身份。",
     "collectItem2": "**我们不存储任何个人身份信息。",
-    "collectNote": "我们***不收集姓名、电子邮件地址、邮政地址、电话号码、付款信息或任何其他个人身份信息。",
-    "useTitle": "3.我们如何使用信息",
+    "collectNote": "我们 **不** 收集姓名、电子邮件地址、邮政地址、电话号码、付款信息或任何其他个人身份信息。",
+    "useTitle": "3. 我们如何使用信息",
     "useText": "匿名数据仅用于改进我们的网站，例如，了解哪些产品受欢迎以及用户如何浏览网站。我们不会将其用于市场营销、分析或自动决策。",
-    "affiliateLinksTitle": "4.关联链接",
-    "affiliateLinksText": "Quillabel 上的某些链接是联盟链接。如果您点击链接并进行购买，我们可能会赚取少量佣金，您无需支付额外费用。我们在<affiliateLink>联盟披露</affiliateLink>中对此进行了披露。",
+    "affiliateLinksTitle": "4. 关联链接",
+    "affiliateLinksText": "Quillabel 上的某些链接是联盟链接。如果您点击链接并进行购买，我们可能会赚取少量佣金，您无需支付额外费用。我们在 <affiliateLink>联盟披露</affiliateLink> 中对此进行了披露。",
     "affiliateDisclosureLinkText": "关联公司披露",
-    "cookiesTitle": "5.Cookies 和跟踪",
+    "cookiesTitle": "5. Cookies 和跟踪",
     "cookiesText": "我们使用基本 cookie 来记住您的偏好，例如您的主题偏好（亮/暗模式）和语言选择。这些 cookie 纯粹是功能性的，不会跟踪您或收集任何个人信息。我们的网站不使用其他 cookie 或持久跟踪技术。",
-    "sharingTitle": "6.数据共享和第三方",
+    "sharingTitle": "6. 数据共享和第三方",
     "sharingText": "我们不会出售、出租或交易您的信息。我们不会出于营销目的与任何第三方共享您的数据。如果我们使用第三方服务（如分析），他们将受到严格的保密和数据处理协议的约束。",
-    "rightsTitle": "7.您的权利",
+    "rightsTitle": "7. 您的权利",
     "rightsText": "根据您所在的地区（例如，欧盟根据 GDPR，加州根据 CCPA），您可能有权访问、更正或删除您的个人数据。由于我们不收集个人数据，因此这些权利基本不适用。但是，如果您有任何疑问，请通过以下电子邮件联系我们。",
-    "changesTitle": "8.本政策的变更",
-    "changesText": "我们可能会偶尔更新本政策。最新版本将始终在此公布，并注明 \"最后更新 \"日期。重大变更可能会在我们的网站上公布。",
-    "contactTitle": "9.联系我们",
-    "contactText": "如果您有任何问题或疑虑，请发送电子邮件至{email}。"
+    "changesTitle": "8. 本政策的变更",
+    "changesText": "我们可能会偶尔更新本政策。最新版本将始终在此公布，并注明 \"最后更新\" 日期。重大变更可能会在我们的网站上公布。",
+    "contactTitle": "9. 联系我们",
+    "contactText": "如果您有任何问题或疑虑，请发送电子邮件至 {email}。"
   },
   "TermsOfService": {
     "title": "服务条款",
@@ -227,11 +227,11 @@
     "intellectualPropertyText1": "Quillabel 数据库、产品信息和网站设计均属专有。未经许可，不得拷贝、复制或制作衍生作品。",
     "intellectualPropertyText2": "所显示的产品名称、徽标和品牌均为其各自所有者的商标。",
     "liabilityTitle": "责任限制",
-    "liabilityText": "Quillabel 按 \"原样 \"提供，不做任何保证。我们不对产品信息、定价、可用性或通过第三方零售商进行的任何交易的准确性负责。",
-    "lastUpdated": "最后更新{日期｝"
+    "liabilityText": "Quillabel 按 \"原样\" 提供，不做任何保证。我们不对产品信息、定价、可用性或通过第三方零售商进行的任何交易的准确性负责。",
+    "lastUpdated": "最后更新 {date}"
   },
   "Metadata": {
     "defaultTitle": "Quillabel",
-    "defaultProductTitle": "Product Details"
+    "defaultProductTitle": "产品详情"
   }
 }
