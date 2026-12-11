@@ -4,7 +4,7 @@ import { routing } from '@/i18n/routing';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://quillabel.app';
-  const locales = routing.locales; // ['en', 'zh', 'ru']
+  const locales = routing.locales; // ['en']
   const defaultLocale = routing.defaultLocale; // 'en'
 
   // Helper to build URL with optional locale prefix

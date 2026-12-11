@@ -2,7 +2,6 @@
 import HomeForm from '@/app/components/HomeForm'
 import BrowseProductsButton from '@/app/components/BrowseProductsButton'
 import ThemeSwitcher from '@/app/components/ThemeSwitcher'
-import LanguageSwitcher from '@/app/components/LanguageSwitcher'
 import { getProductTypes } from '@/lib/product-types'
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -28,7 +27,6 @@ export default async function Home() {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Top bar with controls aligned right */}
       <div className="w-full flex justify-end items-center gap-2 p-4">
-        <LanguageSwitcher />
         <ThemeSwitcher initialTheme={initialTheme as 'brown' | 'slate' | 'cream'} />
       </div>
       <div className="flex-1 flex flex-col justify-center items-center px-4 py-8">

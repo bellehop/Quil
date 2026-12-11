@@ -3,7 +3,6 @@ import HeaderLogo from './HeaderLogo';
 import ThemeSwitcher from './ThemeSwitcher';
 import ShareButton from './ShareButton';
 import MobileSearchOverlay from './MobileSearchOverlay';
-import LanguageSwitcher from './LanguageSwitcher';
 import { Suspense } from 'react';
 interface HeaderBarProps {
   logoSize?: 'sm' | 'md' | 'lg';
@@ -53,7 +52,6 @@ export default function HeaderBar({ logoSize = 'lg', showLogo = true }: HeaderBa
             <MobileSearchOverlay />
           </Suspense>
           <ShareButton />
-          <LanguageSwitcher />
           <ThemeSwitcher />
         </div>
       </div>

@@ -8,7 +8,7 @@ inventory), so the project is now maintained as a reusable skeleton.
 ## What's included
 
 - **Next.js App Router + TypeScript** - file-based routing, server components, typed end to end
-- **i18n in 30+ locales** - next-intl with per-locale JSON in `messages/` (ar, bn, cs, de, en, es, et, fa, fi, fr, hi, hu, id, it, ja, ko, ml, ms, ne, nl, no, pl, pt, ru, sr, sv, ta, th, tl, tr, ur, vi, yue, zh)
+- **i18n-ready** - next-intl, currently English-only; add locales in `i18n/routing.ts`
 - **Supabase data layer** - `lib/supabase.ts` client, product types in `lib/product-types.ts`
 - **Product UI components** - search, filtering, pagination, grid/list view toggle, size selector, unit conversion, spec tables, tabs, similar items, affiliate link handling
 - **SEO plumbing** - `app/sitemap.ts`, `robots.txt`, `llms.txt`, IndexNow workflow (`.github/workflows/indexnow.yml`), JSON-LD product schema, per-locale metadata
